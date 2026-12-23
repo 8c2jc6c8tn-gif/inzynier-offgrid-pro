@@ -1,15 +1,26 @@
 {
   "id": "rozliczenia-pl-2026",
-  "wersjaDanych": "1.0.0",
-  "stanNa": "2026-09-28",
-  "waznoscDo": "2026-12-31",
-  "uwaga": "Tylko wartości ✅ (odczyt pierwotny 28.09.2026, bramka DANE-1). Kwoty netto (bez VAT), zł. Źródła: 03_M14_Dom_i_Firma_Siec.md §2, docs/zrodla/Opracowanie_M14_Z_Sieci_Na_OffGrid_DRAFT.md §2.3, §2.4a, §3.1, §8.2–8.4. Niczego nie wpisywać z pamięci.",
+  "wersjaDanych": "1.1.0",
+  "stanNa": "2026-12-23",
+  "waznoscDo": "2027-12-31",
+  "uwaga": "Tylko wartości ✅ (odczyt pierwotny 28.09.2026, bramka DANE-1). Kwoty netto (bez VAT), zł. Źródła: 03_M14_Dom_i_Firma_Siec.md §2, docs/zrodla/Opracowanie_M14_Z_Sieci_Na_OffGrid_DRAFT.md §2.3, §2.4a, §3.1, §8.2–8.4. Niczego nie wpisywać z pamięci. Dane 2027 (23.12.2026): źródła pierwotne — taryfy OSD zatwierdzone 17.12.2026 (Biuletyn Branżowy URE), Informacje Prezesa URE nr 51/2026 i 52/2026.",
   "krajowe": {
     "vat": {
       "jednostka": "ułamek",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 0.23 }],
-      "zrodlo": "ustawa o VAT — 23% na energię elektryczną",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0.23
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0.23
+        }
+      ],
+      "zrodlo": "ustawa o VAT — 23% na energię elektryczną | 2027: ustawa o VAT, stawka podstawowa 23% (brak uchwalonej zmiany stawki na energię elektryczną od 1.01.2027; sprawdzone 23.12.2026)",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "oplataMocowaRyczalt": {
@@ -19,74 +30,228 @@
           "odDnia": "2026-01-01",
           "doDnia": "2026-12-31",
           "wartosc": [
-            { "powyzejKwh": null, "doKwh": 500, "doWlacznie": false, "zlMies": 4.29 },
-            { "powyzejKwh": null, "doKwh": 1200, "doWlacznie": true, "zlMies": 10.31 },
-            { "powyzejKwh": 1200, "doKwh": 2800, "doWlacznie": true, "zlMies": 17.18 },
-            { "powyzejKwh": 2800, "doKwh": null, "doWlacznie": true, "zlMies": 24.05 }
+            {
+              "powyzejKwh": null,
+              "doKwh": 500,
+              "doWlacznie": false,
+              "zlMies": 4.29
+            },
+            {
+              "powyzejKwh": null,
+              "doKwh": 1200,
+              "doWlacznie": true,
+              "zlMies": 10.31
+            },
+            {
+              "powyzejKwh": 1200,
+              "doKwh": 2800,
+              "doWlacznie": true,
+              "zlMies": 17.18
+            },
+            {
+              "powyzejKwh": 2800,
+              "doKwh": null,
+              "doWlacznie": true,
+              "zlMies": 24.05
+            }
+          ]
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": [
+            {
+              "powyzejKwh": null,
+              "doKwh": 500,
+              "doWlacznie": false,
+              "zlMies": 4.29
+            },
+            {
+              "powyzejKwh": null,
+              "doKwh": 1200,
+              "doWlacznie": true,
+              "zlMies": 10.31
+            },
+            {
+              "powyzejKwh": 1200,
+              "doKwh": 2800,
+              "doWlacznie": true,
+              "zlMies": 17.18
+            },
+            {
+              "powyzejKwh": 2800,
+              "doKwh": null,
+              "doWlacznie": true,
+              "zlMies": 24.05
+            }
           ]
         }
       ],
-      "zrodlo": "Informacja Prezesa URE nr 58/2025 (30.10.2025), pkt 1–4; progi wg art. 89b ust. 3 pkt 1–4 ustawy o rynku mocy (poniżej 500 / od 500 do 1 200 / powyżej 1 200 do 2 800 / powyżej 2 800 kWh rocznie). Plik docs/zrodla/URE-Informacja-58-2025-stawki-oplaty-mocowej-2026.pdf",
-      "stanNa": "2026-09-28",
+      "zrodlo": "Informacja Prezesa URE nr 58/2025 (30.10.2025), pkt 1–4; progi wg art. 89b ust. 3 pkt 1–4 ustawy o rynku mocy (poniżej 500 / od 500 do 1 200 / powyżej 1 200 do 2 800 / powyżej 2 800 kWh rocznie). Plik docs/zrodla/URE-Informacja-58-2025-stawki-oplaty-mocowej-2026.pdf | 2027: Informacja Prezesa URE nr 51/2026 (30.10.2026), pkt I.1–4 — progi i kwoty bez zmian (4,29 / 10,31 / 17,18 / 24,05 zł/mies.). Plik docs/zrodla/URE-Informacja-51-2026-stawki-oplaty-mocowej-2027.pdf",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "oplataMocowaPozostali": {
       "jednostka": "zł/kWh (dni robocze 7:00–22:00)",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 0.2194 }],
-      "zrodlo": "Informacja Prezesa URE nr 58/2025, pkt 5 (art. 89a ust. 1 pkt 2 ustawy o rynku mocy); godziny wg Informacji nr 57/2025",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0.2194
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-03-31",
+          "wartosc": 0.1925
+        },
+        {
+          "odDnia": "2027-04-01",
+          "doDnia": "2027-06-30",
+          "wartosc": 0.2141
+        },
+        {
+          "odDnia": "2027-07-01",
+          "doDnia": "2027-09-30",
+          "wartosc": 0.1984
+        },
+        {
+          "odDnia": "2027-10-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0.195
+        }
+      ],
+      "zrodlo": "Informacja Prezesa URE nr 58/2025, pkt 5 (art. 89a ust. 1 pkt 2 ustawy o rynku mocy); godziny wg Informacji nr 57/2025 | 2027: Informacja Prezesa URE nr 51/2026, pkt II: stawki kwartalne (I kw. 0,1925, II kw. 0,2141, III kw. 0,1984, IV kw. 0,1950 zł/kWh); godziny naliczania: 15 kolejnych godzin dni roboczych od 7:00 do 22:00 (Informacja nr 50/2026)",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "stawkaJakosciowaNn": {
       "jednostka": "zł/kWh",
       "okresy": [
-        { "odDnia": "2026-01-01", "doDnia": "2026-01-31", "wartosc": 0.0331 },
-        { "odDnia": "2026-02-01", "doDnia": "2026-12-31", "wartosc": 0.0332 }
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-01-31",
+          "wartosc": 0.0331
+        },
+        {
+          "odDnia": "2026-02-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0.0332
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0.0358
+        }
       ],
-      "zrodlo": "Taryfa OSP (PSE), zmiana kok decyzją Prezesa URE z 16.01.2026 (DRE.WPR.4211.1.4.2026.BTS); komunikaty Tauron i Enea, tabela 7.7 taryfy Stoen",
-      "stanNa": "2026-09-28",
+      "zrodlo": "Taryfa OSP (PSE), zmiana kok decyzją Prezesa URE z 16.01.2026 (DRE.WPR.4211.1.4.2026.BTS); komunikaty Tauron i Enea, tabela 7.7 taryfy Stoen | 2027: 0,0358 zł/kWh dla odbiorców z art. 89a ust. 1 pkt 1 ustawy o rynku mocy (G z sieci nN, R, C o mocy umownej ≤ 16 kW) — taryfy OSD 2027: Energa pkt 8.2, Stoen pkt 7.7, Tauron pkt 7.4, Enea, PGE pkt 7.10; dla pozostałych stawka strefowa (osobne pole `stawkaJakosciowaStrefowa`)",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "oplataOze": {
       "jednostka": "zł/kWh",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 0.0073 }],
-      "zrodlo": "7,30 zł/MWh — taryfy OSD 2026: Energa-Operator pkt 9.3, Stoen pkt 7.8, Tauron pkt 7.5",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0.0073
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0.0064
+        }
+      ],
+      "zrodlo": "7,30 zł/MWh — taryfy OSD 2026: Energa-Operator pkt 9.3, Stoen pkt 7.8, Tauron pkt 7.5 | 2027: 6,40 zł/MWh — Informacja Prezesa URE nr 52/2026 (04.11.2026), taryfy OSD 2027: Energa pkt 8.3, Stoen pkt 7.8, Tauron pkt 7.5",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "oplataKogeneracyjna": {
       "jednostka": "zł/kWh",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 0.003 }],
-      "zrodlo": "3,00 zł/MWh — taryfy OSD 2026: Energa pkt 9.4, Stoen pkt 7.9, Tauron pkt 7.6",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0.003
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0.00341
+        }
+      ],
+      "zrodlo": "3,00 zł/MWh — taryfy OSD 2026: Energa pkt 9.4, Stoen pkt 7.9, Tauron pkt 7.6 | 2027: 3,41 zł/MWh — rozporządzenie Ministra Energii, taryfy OSD 2027: Energa pkt 8.4, Stoen pkt 7.9, Tauron pkt 7.6",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "oplataPrzejsciowa": {
       "jednostka": "zł/kWh",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 0 }],
-      "zrodlo": "Zniesiona od 1.01.2026 — komunikat Ministerstwa Energii z 28.11.2025; brak stawki w taryfach OSD 2026. Pole zostaje dla faktur z 2025 r. (tryb „moje dane z faktury”).",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0
+        }
+      ],
+      "zrodlo": "Zniesiona od 1.01.2026 — komunikat Ministerstwa Energii z 28.11.2025; brak stawki w taryfach OSD 2026. Pole zostaje dla faktur z 2025 r. (tryb „moje dane z faktury”). | 2027: nadal brak stawki w taryfach OSD 2027 (Energa, Stoen)",
+      "stanNa": "2026-12-23",
+      "pewnosc": "potwierdzone"
+    },
+    "stawkaJakosciowaStrefowa": {
+      "jednostka": "zł/kWh",
+      "odDnia": "2027-01-01",
+      "doDnia": "2027-12-31",
+      "progMocyUmownejKw": 16,
+      "strefy": {
+        "srednichCen": 0.0371,
+        "wysokichCen": 0.0485,
+        "niskichCen": 0.0277
+      },
+      "zrodlo": "Taryfy OSD 2027 (Energa pkt 8.2, Stoen pkt 7.7, Tauron pkt 7.4.1; strefy Oszczędzaj / Ograniczaj / Zużywaj): odbiorcy inni niż z art. 89a ust. 1 pkt 1 ustawy o rynku mocy, tj. grupy C o mocy umownej > 16 kW. Godziny stref określa taryfa PSE — aplikacja ich nie ma, więc dla tych odbiorców stawkę wpisuje się z faktury.",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     }
   },
   "prosument": {
     "wspolczynnikDepozytu": {
       "jednostka": "mnożnik",
-      "okresy": [{ "odDnia": "2025-02-01", "doDnia": null, "wartosc": 1.23 }],
+      "okresy": [
+        {
+          "odDnia": "2025-02-01",
+          "doDnia": null,
+          "wartosc": 1.23
+        }
+      ],
       "zrodlo": "Ustawa o OZE (t.j. Dz.U. 2026 poz. 68) art. 4c ust. 4; w brzmieniu od 1.02.2025 (Dz.U. 2024 poz. 1847, art. 31)",
       "stanNa": "2026-09-28",
       "pewnosc": "potwierdzone"
     },
     "zwrotDepozytuMaksRcem": {
       "jednostka": "ułamek wartości energii wprowadzonej w miesiącu",
-      "okresy": [{ "odDnia": "2025-02-01", "doDnia": null, "wartosc": 0.2 }],
+      "okresy": [
+        {
+          "odDnia": "2025-02-01",
+          "doDnia": null,
+          "wartosc": 0.2
+        }
+      ],
       "zrodlo": "Ustawa o OZE art. 4 ust. 11a (rozliczenie ceną RCEm)",
       "stanNa": "2026-09-28",
       "pewnosc": "potwierdzone"
     },
     "zwrotDepozytuMaksRce": {
       "jednostka": "ułamek wartości energii wprowadzonej w miesiącu",
-      "okresy": [{ "odDnia": "2025-02-01", "doDnia": null, "wartosc": 0.3 }],
+      "okresy": [
+        {
+          "odDnia": "2025-02-01",
+          "doDnia": null,
+          "wartosc": 0.3
+        }
+      ],
       "zrodlo": "Ustawa o OZE art. 4 ust. 11a (rozliczenie ceną RCE)",
       "stanNa": "2026-09-28",
       "pewnosc": "potwierdzone"
@@ -95,37 +260,82 @@
   "mocBierna": {
     "krotnoscKNn": {
       "jednostka": "—",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 3 }],
-      "zrodlo": "Taryfy OSD 2026 zgodnie: Tauron pkt 3.4.x, Energa pkt 4.3.x, Stoen pkt 3.4.x (k = 3,00 nN)",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 3
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 3
+        }
+      ],
+      "zrodlo": "Taryfy OSD 2026 zgodnie: Tauron pkt 3.4.x, Energa pkt 4.3.x, Stoen pkt 3.4.x (k = 3,00 nN) | 2027: taryfy OSD 2027: Energa pkt 4.3.4 i 4.3.9, Stoen pkt 3.3.4 i 3.3.9 (k nN = 3,00; tgφ₀ = 0,4, nie mniej niż 0,2)",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "tgFi0Domyslny": {
       "jednostka": "—",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 0.4 }],
-      "zrodlo": "Taryfy OSD 2026 (np. Energa pkt 4.3.4): tgφ₀ = 0,4, chyba że umowa stanowi inaczej",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0.4
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0.4
+        }
+      ],
+      "zrodlo": "Taryfy OSD 2026 (np. Energa pkt 4.3.4): tgφ₀ = 0,4, chyba że umowa stanowi inaczej | 2027: taryfy OSD 2027: Energa pkt 4.3.4 i 4.3.9, Stoen pkt 3.3.4 i 3.3.9 (k nN = 3,00; tgφ₀ = 0,4, nie mniej niż 0,2)",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     "tgFi0Minimalny": {
       "jednostka": "—",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": "2026-12-31", "wartosc": 0.2 }],
-      "zrodlo": "Taryfy OSD 2026 (np. Energa pkt 4.3.4): nie mniej niż 0,2",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": "2026-12-31",
+          "wartosc": 0.2
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "wartosc": 0.2
+        }
+      ],
+      "zrodlo": "Taryfy OSD 2026 (np. Energa pkt 4.3.4): nie mniej niż 0,2 | 2027: taryfy OSD 2027: Energa pkt 4.3.4 i 4.3.9, Stoen pkt 3.3.4 i 3.3.9 (k nN = 3,00; tgφ₀ = 0,4, nie mniej niż 0,2)",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     }
   },
   "inflacja": {
     "sredniaGus15Lat": {
       "jednostka": "ułamek/rok",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": null, "wartosc": 0.0358 }],
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": null,
+          "wartosc": 0.0358
+        }
+      ],
       "zrodlo": "GUS, „Roczne wskaźniki cen towarów i usług konsumpcyjnych od 1950 roku” (CSV), średnia geometryczna 2011–2025 = 3,5768% → 3,58% (D43)",
       "stanNa": "2026-09-28",
       "pewnosc": "potwierdzone"
     },
     "celNbp": {
       "jednostka": "ułamek/rok",
-      "okresy": [{ "odDnia": "2026-01-01", "doDnia": null, "wartosc": 0.025 }],
+      "okresy": [
+        {
+          "odDnia": "2026-01-01",
+          "doDnia": null,
+          "wartosc": 0.025
+        }
+      ],
       "zrodlo": "Uchwała nr 7/2025 RPP z 2.09.2025, M.P. 2025 poz. 1013 — cel 2,5% ±1 pkt proc.",
       "stanNa": "2026-09-28",
       "pewnosc": "potwierdzone"
@@ -134,13 +344,34 @@
   "sciezkaUe": {
     "jednostka": "€'15/MWh (do aplikacji wchodzi tylko dynamika, nigdy poziom)",
     "punkty": [
-      { "rok": 2020, "wartosc": 123.57 },
-      { "rok": 2025, "wartosc": 133.59 },
-      { "rok": 2030, "wartosc": 145.49 },
-      { "rok": 2035, "wartosc": 146.6 },
-      { "rok": 2040, "wartosc": 155.5 },
-      { "rok": 2045, "wartosc": 157.34 },
-      { "rok": 2050, "wartosc": 158.87 }
+      {
+        "rok": 2020,
+        "wartosc": 123.57
+      },
+      {
+        "rok": 2025,
+        "wartosc": 133.59
+      },
+      {
+        "rok": 2030,
+        "wartosc": 145.49
+      },
+      {
+        "rok": 2035,
+        "wartosc": 146.6
+      },
+      {
+        "rok": 2040,
+        "wartosc": 155.5
+      },
+      {
+        "rok": 2045,
+        "wartosc": 157.34
+      },
+      {
+        "rok": 2050,
+        "wartosc": 158.87
+      }
     ],
     "zrodlo": "Komisja Europejska, DG ENER, EU Reference Scenario 2020 (REF2020), arkusz „main results…”, zakładka PL_A, wiersz „Average Price of Electricity in Final demand sectors (€'15/MWh)”, PRIMES, lipiec 2021 (D40)",
     "stanNa": "2026-09-28",
@@ -155,20 +386,254 @@
           "odDnia": "2026-01-01",
           "doDnia": "2026-12-31",
           "grupy": {
-            "G11": { "strefy": { "calodobowa": 0.2464 }, "stalaG": { "jednofazowa": 7.38, "trojfazowa": 10.86 }, "abonament": { "1": 4.56, "2": 2.28, "6": 0.76, "12": 0.38 } },
-            "G12": { "strefy": { "dzien": 0.2841, "noc": 0.0558 }, "stalaG": { "jednofazowa": 7.38, "trojfazowa": 10.86 }, "abonament": { "1": 4.56, "2": 2.28, "6": 0.76, "12": 0.38 } },
-            "G12w": { "strefy": { "szczyt": 0.3298, "pozaszczyt": 0.0512 }, "stalaG": { "jednofazowa": 7.38, "trojfazowa": 10.86 }, "abonament": { "1": 4.56, "2": 2.28, "6": 0.76, "12": 0.38 } },
-            "C11": { "strefy": { "calodobowa": 0.2283 }, "stalaCZlKw": 5.73, "abonament": { "1": 4.56, "2": 2.28, "6": 0.76, "12": 0.38 } },
-            "C12a": { "strefy": { "szczyt": 0.2333, "pozaszczyt": 0.1762 }, "stalaCZlKw": 5.73, "abonament": { "1": 4.56, "2": 2.28, "6": 0.76, "12": 0.38 } },
-            "C12b": { "strefy": { "dzien": 0.2152, "noc": 0.1651 }, "stalaCZlKw": 5.73, "abonament": { "1": 4.56, "2": 2.28, "6": 0.76, "12": 0.38 } },
-            "C21": { "strefy": { "calodobowa": 0.2153 }, "stalaCZlKw": 17.52, "abonament": { "1": 9.5 } },
-            "C22a": { "strefy": { "szczyt": 0.2758, "pozaszczyt": 0.1968 }, "stalaCZlKw": 17.52, "abonament": { "1": 9.5 } },
-            "C22b": { "strefy": { "dzien": 0.2755, "noc": 0.0954 }, "stalaCZlKw": 17.52, "abonament": { "1": 9.5 } }
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.2464
+              },
+              "stalaG": {
+                "jednofazowa": 7.38,
+                "trojfazowa": 10.86
+              },
+              "abonament": {
+                "1": 4.56,
+                "2": 2.28,
+                "6": 0.76,
+                "12": 0.38
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.2841,
+                "noc": 0.0558
+              },
+              "stalaG": {
+                "jednofazowa": 7.38,
+                "trojfazowa": 10.86
+              },
+              "abonament": {
+                "1": 4.56,
+                "2": 2.28,
+                "6": 0.76,
+                "12": 0.38
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.3298,
+                "pozaszczyt": 0.0512
+              },
+              "stalaG": {
+                "jednofazowa": 7.38,
+                "trojfazowa": 10.86
+              },
+              "abonament": {
+                "1": 4.56,
+                "2": 2.28,
+                "6": 0.76,
+                "12": 0.38
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.2283
+              },
+              "stalaCZlKw": 5.73,
+              "abonament": {
+                "1": 4.56,
+                "2": 2.28,
+                "6": 0.76,
+                "12": 0.38
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.2333,
+                "pozaszczyt": 0.1762
+              },
+              "stalaCZlKw": 5.73,
+              "abonament": {
+                "1": 4.56,
+                "2": 2.28,
+                "6": 0.76,
+                "12": 0.38
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.2152,
+                "noc": 0.1651
+              },
+              "stalaCZlKw": 5.73,
+              "abonament": {
+                "1": 4.56,
+                "2": 2.28,
+                "6": 0.76,
+                "12": 0.38
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.2153
+              },
+              "stalaCZlKw": 17.52,
+              "abonament": {
+                "1": 9.5
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.2758,
+                "pozaszczyt": 0.1968
+              },
+              "stalaCZlKw": 17.52,
+              "abonament": {
+                "1": 9.5
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.2755,
+                "noc": 0.0954
+              },
+              "stalaCZlKw": 17.52,
+              "abonament": {
+                "1": 9.5
+              }
+            }
+          }
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "grupy": {
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.236
+              },
+              "stalaG": {
+                "jednofazowa": 8.98,
+                "trojfazowa": 13.2
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.2758,
+                "noc": 0.0524
+              },
+              "stalaG": {
+                "jednofazowa": 8.98,
+                "trojfazowa": 13.2
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.3217,
+                "pozaszczyt": 0.0491
+              },
+              "stalaG": {
+                "jednofazowa": 8.98,
+                "trojfazowa": 13.2
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.2334
+              },
+              "stalaCZlKw": 6.96,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.2389,
+                "pozaszczyt": 0.1804
+              },
+              "stalaCZlKw": 6.96,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.2261,
+                "noc": 0.1698
+              },
+              "stalaCZlKw": 6.96,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.2125
+              },
+              "stalaCZlKw": 21.29,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.2722,
+                "pozaszczyt": 0.1948
+              },
+              "stalaCZlKw": 21.29,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.2784,
+                "noc": 0.1015
+              },
+              "stalaCZlKw": 21.29,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            }
           }
         }
       ],
-      "zrodlo": "Taryfa Tauron Dystrybucja 2026 (DRE.WRE.4211.54.8.2025.ASa1, 17.12.2025), tabele 7.1, 7.4 i wyciąg grupy G. Abonament C z tabeli stawek opłaty abonamentowej (s. 45, odczyt 29.09.2026): C11/C12a/C12b 4,56/2,28/0,76/0,38 zł/m-c (1/2/6/12 mies.), C21/C22a/C22b 9,50 zł/m-c (tylko 1 mies.).",
-      "stanNa": "2026-09-29",
+      "zrodlo": "Taryfa Tauron Dystrybucja 2026 (DRE.WRE.4211.54.8.2025.ASa1, 17.12.2025), tabele 7.1, 7.4 i wyciąg grupy G. Abonament C z tabeli stawek opłaty abonamentowej (s. 45, odczyt 29.09.2026): C11/C12a/C12b 4,56/2,28/0,76/0,38 zł/m-c (1/2/6/12 mies.), C21/C22a/C22b 9,50 zł/m-c (tylko 1 mies.). | 2027: Taryfa Tauron Dystrybucja na 2027 (decyzja Prezesa URE z 17.12.2026, Biuletyn Branżowy URE nr 225 (5039)), tabela 7.1 (skan, odczyt wizualny 23.12.2026) i pkt 7.4. Od 1.01.2027 taryfy dystrybucyjne nie mają opłaty abonamentowej (rozporządzenie taryfowe z 3.09.2026, informacja URE z 18.12.2026) — abonament wpisany jako 0; opłata abonamentowa sprzedawcy należy do składników sprzedaży (pole „opłata handlowa”).",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     {
@@ -179,20 +644,239 @@
           "odDnia": "2026-01-01",
           "doDnia": "2026-12-31",
           "grupy": {
-            "G11": { "strefy": { "calodobowa": 0.3485 }, "stalaG": { "jednofazowa": 7.83, "trojfazowa": 11.77 }, "abonament": { "1": 4.64, "2": 2.32 } },
-            "G12": { "strefy": { "dzien": 0.3844, "noc": 0.0827 }, "stalaG": { "jednofazowa": 14.35, "trojfazowa": 20.17 }, "abonament": { "1": 4.64, "2": 2.32 } },
-            "G12w": { "strefy": { "szczyt": 0.4017, "pozaszczyt": 0.0851 }, "stalaG": { "jednofazowa": 14.35, "trojfazowa": 20.17 }, "abonament": { "1": 4.64, "2": 2.32 } },
-            "C11": { "strefy": { "calodobowa": 0.4045 }, "stalaCZlKw": 8.08, "abonament": { "1": 5.92 } },
-            "C12a": { "strefy": { "szczyt": 0.5094, "pozaszczyt": 0.1482 }, "stalaCZlKw": 8.08, "abonament": { "1": 5.92 } },
-            "C12b": { "strefy": { "dzien": 0.4433, "noc": 0.0983 }, "stalaCZlKw": 8.08, "abonament": { "1": 5.92 } },
-            "C21": { "strefy": { "calodobowa": 0.2912 }, "stalaCZlKw": 34.84, "abonament": { "1": 7.4 } },
-            "C22a": { "strefy": { "szczyt": 0.3432, "pozaszczyt": 0.2338 }, "stalaCZlKw": 34.84, "abonament": { "1": 7.4 } },
-            "C22b": { "strefy": { "dzien": 0.296, "noc": 0.1328 }, "stalaCZlKw": 34.84, "abonament": { "1": 7.4 } }
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.3485
+              },
+              "stalaG": {
+                "jednofazowa": 7.83,
+                "trojfazowa": 11.77
+              },
+              "abonament": {
+                "1": 4.64,
+                "2": 2.32
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.3844,
+                "noc": 0.0827
+              },
+              "stalaG": {
+                "jednofazowa": 14.35,
+                "trojfazowa": 20.17
+              },
+              "abonament": {
+                "1": 4.64,
+                "2": 2.32
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.4017,
+                "pozaszczyt": 0.0851
+              },
+              "stalaG": {
+                "jednofazowa": 14.35,
+                "trojfazowa": 20.17
+              },
+              "abonament": {
+                "1": 4.64,
+                "2": 2.32
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.4045
+              },
+              "stalaCZlKw": 8.08,
+              "abonament": {
+                "1": 5.92
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.5094,
+                "pozaszczyt": 0.1482
+              },
+              "stalaCZlKw": 8.08,
+              "abonament": {
+                "1": 5.92
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.4433,
+                "noc": 0.0983
+              },
+              "stalaCZlKw": 8.08,
+              "abonament": {
+                "1": 5.92
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.2912
+              },
+              "stalaCZlKw": 34.84,
+              "abonament": {
+                "1": 7.4
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.3432,
+                "pozaszczyt": 0.2338
+              },
+              "stalaCZlKw": 34.84,
+              "abonament": {
+                "1": 7.4
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.296,
+                "noc": 0.1328
+              },
+              "stalaCZlKw": 34.84,
+              "abonament": {
+                "1": 7.4
+              }
+            }
+          }
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "grupy": {
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.3422
+              },
+              "stalaG": {
+                "jednofazowa": 8.53,
+                "trojfazowa": 12.47
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.3775,
+                "noc": 0.0812
+              },
+              "stalaG": {
+                "jednofazowa": 15.05,
+                "trojfazowa": 20.87
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.3944,
+                "pozaszczyt": 0.0836
+              },
+              "stalaG": {
+                "jednofazowa": 15.05,
+                "trojfazowa": 20.87
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.4017
+              },
+              "stalaCZlKw": 8.2,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.5053,
+                "pozaszczyt": 0.147
+              },
+              "stalaCZlKw": 8.2,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.4398,
+                "noc": 0.0975
+              },
+              "stalaCZlKw": 8.2,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.2874
+              },
+              "stalaCZlKw": 35.24,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.34,
+                "pozaszczyt": 0.2317
+              },
+              "stalaCZlKw": 35.24,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.2933,
+                "noc": 0.1316
+              },
+              "stalaCZlKw": 35.24,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            }
           }
         }
       ],
-      "zrodlo": "Taryfa Energa-Operator 2026 (plik z 17.12.2025), tabele 8, 9.1–9.5",
-      "stanNa": "2026-09-28",
+      "zrodlo": "Taryfa Energa-Operator 2026 (plik z 17.12.2025), tabele 8, 9.1–9.5 | 2027: Taryfa Energa-Operator na 2027 (decyzja Prezesa URE z 17.12.2026, Biuletyn Branżowy URE nr 222 (5036)), tabela 8.1. Od 1.01.2027 taryfy dystrybucyjne nie mają opłaty abonamentowej (rozporządzenie taryfowe z 3.09.2026, informacja URE z 18.12.2026) — abonament wpisany jako 0; opłata abonamentowa sprzedawcy należy do składników sprzedaży (pole „opłata handlowa”).",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     {
@@ -203,28 +887,380 @@
           "odDnia": "2026-01-01",
           "doDnia": "2026-12-31",
           "grupy": {
-            "G11": { "strefy": { "calodobowa": 0.2342 }, "stalaG": { "jednofazowa": 11.46, "trojfazowa": 18.53 }, "abonament": { "1": 2.88, "6": 0.48, "12": 0.24 } },
-            "G12": { "strefy": { "dzien": 0.2545, "noc": 0.0555 }, "stalaG": { "jednofazowa": 11.46, "trojfazowa": 18.53 }, "abonament": { "1": 2.88, "6": 0.48, "12": 0.24 } },
-            "G12w": { "strefy": { "szczyt": 0.257, "pozaszczyt": 0.1079 }, "stalaG": { "jednofazowa": 11.46, "trojfazowa": 18.53 }, "abonament": { "1": 2.88, "6": 0.48, "12": 0.24 } },
-            "C11": { "strefy": { "calodobowa": 0.2562 }, "stalaCZlKw": 7.72, "abonament": { "1": 3.12 } },
-            "C12a": { "strefy": { "szczyt": 0.3027, "pozaszczyt": 0.1611 }, "stalaCZlKw": 7.72, "abonament": { "1": 3.12 } },
-            "C12b": { "strefy": { "dzien": 0.3226, "noc": 0.1005 }, "stalaCZlKw": 7.72, "abonament": { "1": 3.12 } },
-            "C21": { "strefy": { "calodobowa": 0.1481 }, "stalaCZlKw": 18.33, "abonament": { "1": 7.83 } },
-            "C22a": { "strefy": { "szczyt": 0.1481, "pozaszczyt": 0.1481 }, "stalaCZlKw": 18.33, "abonament": { "1": 7.83 } },
-            "C22b": { "strefy": { "dzien": 0.1481, "noc": 0.1481 }, "stalaCZlKw": 18.33, "abonament": { "1": 7.83 } }
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.2342
+              },
+              "stalaG": {
+                "jednofazowa": 11.46,
+                "trojfazowa": 18.53
+              },
+              "abonament": {
+                "1": 2.88,
+                "6": 0.48,
+                "12": 0.24
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.2545,
+                "noc": 0.0555
+              },
+              "stalaG": {
+                "jednofazowa": 11.46,
+                "trojfazowa": 18.53
+              },
+              "abonament": {
+                "1": 2.88,
+                "6": 0.48,
+                "12": 0.24
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.257,
+                "pozaszczyt": 0.1079
+              },
+              "stalaG": {
+                "jednofazowa": 11.46,
+                "trojfazowa": 18.53
+              },
+              "abonament": {
+                "1": 2.88,
+                "6": 0.48,
+                "12": 0.24
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.2562
+              },
+              "stalaCZlKw": 7.72,
+              "abonament": {
+                "1": 3.12
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.3027,
+                "pozaszczyt": 0.1611
+              },
+              "stalaCZlKw": 7.72,
+              "abonament": {
+                "1": 3.12
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.3226,
+                "noc": 0.1005
+              },
+              "stalaCZlKw": 7.72,
+              "abonament": {
+                "1": 3.12
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.1481
+              },
+              "stalaCZlKw": 18.33,
+              "abonament": {
+                "1": 7.83
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.1481,
+                "pozaszczyt": 0.1481
+              },
+              "stalaCZlKw": 18.33,
+              "abonament": {
+                "1": 7.83
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.1481,
+                "noc": 0.1481
+              },
+              "stalaCZlKw": 18.33,
+              "abonament": {
+                "1": 7.83
+              }
+            }
+          }
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "grupy": {
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.228
+              },
+              "stalaG": {
+                "jednofazowa": 12.08,
+                "trojfazowa": 19.54
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.2438,
+                "noc": 0.0532
+              },
+              "stalaG": {
+                "jednofazowa": 12.08,
+                "trojfazowa": 19.54
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.257,
+                "pozaszczyt": 0.1079
+              },
+              "stalaG": {
+                "jednofazowa": 12.08,
+                "trojfazowa": 19.54
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.2623
+              },
+              "stalaCZlKw": 8.63,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.3099,
+                "pozaszczyt": 0.165
+              },
+              "stalaCZlKw": 8.63,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.3303,
+                "noc": 0.1029
+              },
+              "stalaCZlKw": 8.63,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.1516
+              },
+              "stalaCZlKw": 19.95,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.1516,
+                "pozaszczyt": 0.1516
+              },
+              "stalaCZlKw": 19.95,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.1516,
+                "noc": 0.1516
+              },
+              "stalaCZlKw": 19.95,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            }
           }
         }
       ],
-      "zrodlo": "Taryfa Stoen Operator 2026 (tekst z 25.02.2026), tabele 7.3–7.10. C22a/C22b (tab. 7.3, odczyt wizualny 29.09.2026): taryfa podaje dla nich tylko składnik zmienny „jednostrefowy” 0,1481 zł/kWh — ta sama stawka wpisana dla obu stref. Abonament G 6/12 mies. z tab. 7.5.",
-      "stanNa": "2026-09-29",
+      "zrodlo": "Taryfa Stoen Operator 2026 (tekst z 25.02.2026), tabele 7.3–7.10. C22a/C22b (tab. 7.3, odczyt wizualny 29.09.2026): taryfa podaje dla nich tylko składnik zmienny „jednostrefowy” 0,1481 zł/kWh — ta sama stawka wpisana dla obu stref. Abonament G 6/12 mies. z tab. 7.5. | 2027: Taryfa Stoen Operator na 2027 (decyzja Prezesa URE z 17.12.2026, Biuletyn Branżowy URE nr 224 (5038)), tabele 7.3–7.5 (G12as i pozostałe grupy poza modelem). Od 1.01.2027 taryfy dystrybucyjne nie mają opłaty abonamentowej (rozporządzenie taryfowe z 3.09.2026, informacja URE z 18.12.2026) — abonament wpisany jako 0; opłata abonamentowa sprzedawcy należy do składników sprzedaży (pole „opłata handlowa”).",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     {
       "id": "pge",
       "nazwa": "PGE Dystrybucja",
-      "okresy": [],
-      "zrodlo": "Taryfa 2026 niepobrana (W3-PGE) — tylko tryb „moje dane z faktury”.",
-      "stanNa": "2026-09-28",
+      "okresy": [
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "grupy": {
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.3375
+              },
+              "stalaG": {
+                "jednofazowa": 6.21,
+                "trojfazowa": 11.26
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.3905,
+                "noc": 0.0744
+              },
+              "stalaG": {
+                "jednofazowa": 9.59,
+                "trojfazowa": 16.25
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.416,
+                "pozaszczyt": 0.0822
+              },
+              "stalaG": {
+                "jednofazowa": 10.32,
+                "trojfazowa": 16.9
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.2506
+              },
+              "stalaCZlKw": 6.2,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.3096,
+                "pozaszczyt": 0.181
+              },
+              "stalaCZlKw": 8.46,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.3266,
+                "noc": 0.0843
+              },
+              "stalaCZlKw": 8.46,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.2146
+              },
+              "stalaCZlKw": 24.43,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.2776,
+                "pozaszczyt": 0.1856
+              },
+              "stalaCZlKw": 29.04,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.2572,
+                "noc": 0.0861
+              },
+              "stalaCZlKw": 29.04,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            }
+          }
+        }
+      ],
+      "zrodlo": "Taryfa PGE Dystrybucja na 2027 (decyzja Prezesa URE z 17.12.2026, Biuletyn Branżowy URE nr 226 (5040)), tabele 7.3, 7.4, 7.9 (skan, odczyt wizualny 23.12.2026); G12w = stawka dzienna/nocna. Od 1.01.2027 taryfy dystrybucyjne nie mają opłaty abonamentowej (rozporządzenie taryfowe z 3.09.2026, informacja URE z 18.12.2026) — abonament wpisany jako 0; opłata abonamentowa sprzedawcy należy do składników sprzedaży (pole „opłata handlowa”).",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     {
@@ -235,20 +1271,254 @@
           "odDnia": "2026-01-01",
           "doDnia": "2026-12-31",
           "grupy": {
-            "G11": { "strefy": { "calodobowa": 0.2456 }, "stalaG": { "jednofazowa": 7.45, "trojfazowa": 10.41 }, "abonament": { "1": 3.84, "2": 1.92, "6": 0.64, "12": 0.32 } },
-            "G12": { "strefy": { "dzien": 0.2779, "noc": 0.0913 }, "stalaG": { "jednofazowa": 9.59, "trojfazowa": 14.56 }, "abonament": { "1": 3.84, "2": 1.92, "6": 0.64, "12": 0.32 } },
-            "G12w": { "strefy": { "szczyt": 0.2702, "pozaszczyt": 0.0813 }, "stalaG": { "jednofazowa": 16.85, "trojfazowa": 26.23 }, "abonament": { "1": 3.84, "2": 1.92, "6": 0.64, "12": 0.32 } },
-            "C11": { "strefy": { "calodobowa": 0.2304 }, "stalaCZlKw": 7.41, "abonament": { "1": 3.84, "2": 1.92, "6": 0.64, "12": 0.32 } },
-            "C12a": { "strefy": { "szczyt": 0.1967, "pozaszczyt": 0.1967 }, "stalaCZlKw": 7.41, "abonament": { "1": 3.84, "2": 1.92, "6": 0.64, "12": 0.32 } },
-            "C12b": { "strefy": { "dzien": 0.1967, "noc": 0.1967 }, "stalaCZlKw": 7.41, "abonament": { "1": 3.84, "2": 1.92, "6": 0.64, "12": 0.32 } },
-            "C21": { "strefy": { "calodobowa": 0.1538 }, "stalaCZlKw": 24.84, "abonament": { "1": 10 } },
-            "C22a": { "strefy": { "szczyt": 0.1538, "pozaszczyt": 0.1538 }, "stalaCZlKw": 24.84, "abonament": { "1": 10 } },
-            "C22b": { "strefy": { "dzien": 0.1538, "noc": 0.1538 }, "stalaCZlKw": 24.84, "abonament": { "1": 10 } }
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.2456
+              },
+              "stalaG": {
+                "jednofazowa": 7.45,
+                "trojfazowa": 10.41
+              },
+              "abonament": {
+                "1": 3.84,
+                "2": 1.92,
+                "6": 0.64,
+                "12": 0.32
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.2779,
+                "noc": 0.0913
+              },
+              "stalaG": {
+                "jednofazowa": 9.59,
+                "trojfazowa": 14.56
+              },
+              "abonament": {
+                "1": 3.84,
+                "2": 1.92,
+                "6": 0.64,
+                "12": 0.32
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.2702,
+                "pozaszczyt": 0.0813
+              },
+              "stalaG": {
+                "jednofazowa": 16.85,
+                "trojfazowa": 26.23
+              },
+              "abonament": {
+                "1": 3.84,
+                "2": 1.92,
+                "6": 0.64,
+                "12": 0.32
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.2304
+              },
+              "stalaCZlKw": 7.41,
+              "abonament": {
+                "1": 3.84,
+                "2": 1.92,
+                "6": 0.64,
+                "12": 0.32
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.1967,
+                "pozaszczyt": 0.1967
+              },
+              "stalaCZlKw": 7.41,
+              "abonament": {
+                "1": 3.84,
+                "2": 1.92,
+                "6": 0.64,
+                "12": 0.32
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.1967,
+                "noc": 0.1967
+              },
+              "stalaCZlKw": 7.41,
+              "abonament": {
+                "1": 3.84,
+                "2": 1.92,
+                "6": 0.64,
+                "12": 0.32
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.1538
+              },
+              "stalaCZlKw": 24.84,
+              "abonament": {
+                "1": 10
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.1538,
+                "pozaszczyt": 0.1538
+              },
+              "stalaCZlKw": 24.84,
+              "abonament": {
+                "1": 10
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.1538,
+                "noc": 0.1538
+              },
+              "stalaCZlKw": 24.84,
+              "abonament": {
+                "1": 10
+              }
+            }
+          }
+        },
+        {
+          "odDnia": "2027-01-01",
+          "doDnia": "2027-12-31",
+          "grupy": {
+            "G11": {
+              "strefy": {
+                "calodobowa": 0.2406
+              },
+              "stalaG": {
+                "jednofazowa": 9.06,
+                "trojfazowa": 11.96
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12": {
+              "strefy": {
+                "dzien": 0.2723,
+                "noc": 0.0895
+              },
+              "stalaG": {
+                "jednofazowa": 11.16,
+                "trojfazowa": 16.03
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "G12w": {
+              "strefy": {
+                "szczyt": 0.2647,
+                "pozaszczyt": 0.0797
+              },
+              "stalaG": {
+                "jednofazowa": 18.28,
+                "trojfazowa": 27.48
+              },
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C11": {
+              "strefy": {
+                "calodobowa": 0.2302
+              },
+              "stalaCZlKw": 7.58,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12a": {
+              "strefy": {
+                "szczyt": 0.1966,
+                "pozaszczyt": 0.1966
+              },
+              "stalaCZlKw": 7.58,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C12b": {
+              "strefy": {
+                "dzien": 0.1966,
+                "noc": 0.1966
+              },
+              "stalaCZlKw": 7.58,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C21": {
+              "strefy": {
+                "calodobowa": 0.1552
+              },
+              "stalaCZlKw": 25.18,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22a": {
+              "strefy": {
+                "szczyt": 0.1552,
+                "pozaszczyt": 0.1552
+              },
+              "stalaCZlKw": 25.18,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            },
+            "C22b": {
+              "strefy": {
+                "dzien": 0.1552,
+                "noc": 0.1552
+              },
+              "stalaCZlKw": 25.18,
+              "abonament": {
+                "1": 0,
+                "2": 0,
+                "6": 0,
+                "12": 0
+              }
+            }
           }
         }
       ],
-      "zrodlo": "Taryfa Enea Operator 2026 — załącznik do decyzji Prezesa URE DRE.WRE.4211.52.11.2025.TG (Biuletyn Branżowy nr 272 (4802) z 17.12.2025), skan; tabele 7.1 (grupy C), 7.2 (grupy G), 7.3 (abonament), odczyt wizualny 29.09.2026. Grupy C12a/C12b/C22a/C22b mają w taryfie jedną stawkę zmienną sieciową dla całej energii — wpisana dla obu stref. Grupy G zgodne z informacją OSD o stawkach brutto (netto × 1,23).",
-      "stanNa": "2026-09-29",
+      "zrodlo": "Taryfa Enea Operator 2026 — załącznik do decyzji Prezesa URE DRE.WRE.4211.52.11.2025.TG (Biuletyn Branżowy nr 272 (4802) z 17.12.2025), skan; tabele 7.1 (grupy C), 7.2 (grupy G), 7.3 (abonament), odczyt wizualny 29.09.2026. Grupy C12a/C12b/C22a/C22b mają w taryfie jedną stawkę zmienną sieciową dla całej energii — wpisana dla obu stref. Grupy G zgodne z informacją OSD o stawkach brutto (netto × 1,23). | 2027: Taryfa Enea Operator na 2027 (decyzja Prezesa URE z 17.12.2026, Biuletyn Branżowy URE nr 223 (5037)), tabele 7.1–7.2 (skan, odczyt wizualny 23.12.2026); w grupach C12a/C12b/C22a/C22b taryfa podaje jedną stawkę zmienną dla obu stref. Od 1.01.2027 taryfy dystrybucyjne nie mają opłaty abonamentowej (rozporządzenie taryfowe z 3.09.2026, informacja URE z 18.12.2026) — abonament wpisany jako 0; opłata abonamentowa sprzedawcy należy do składników sprzedaży (pole „opłata handlowa”).",
+      "stanNa": "2026-12-23",
       "pewnosc": "potwierdzone"
     },
     {

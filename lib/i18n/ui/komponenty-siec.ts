@@ -31,7 +31,7 @@ export const pl = {
   "UI-FORRAC-MIES-NETTO": "{waluta}/mies. netto",
   "UI-FORRAC-ENERGIA-POBRANA-DNI": "Energia pobrana w dni robocze 7:00–22:00",
   "UI-FORRAC-WPISZE-STAWKI-DYSTRYBUCYJNE":
-    "Wpiszę stawki dystrybucyjne z mojej faktury (puste pole = stawka z taryfy 2026)",
+    "Wpiszę stawki dystrybucyjne z mojej faktury (puste pole = stawka z taryfy na wybrany rok)",
   "UI-FORRAC-OPLATA-SIECIOWA-ZMIENNA": "Opłata sieciowa zmienna — {p}",
   "UI-FORRAC-OPLATA-SIECIOWA-STALA": "Opłata sieciowa stała",
   "UI-FORRAC-MIES": "{waluta}/kW/mies.",
@@ -93,7 +93,7 @@ export const pl = {
   "UI-SKLADNIK-KOGENERACYJNA": "Opłata kogeneracyjna",
   "UI-PORTAR-POWOD-MOC": "niedostępna przy tej mocy umownej",
   "UI-PORTAR-POWOD-SEGMENT": "nie dla tego kafla",
-  "UI-PORTAR-POWOD-BRAK-STAWEK": "brak stawek 2026 tego OSD w aplikacji",
+  "UI-PORTAR-POWOD-BRAK-STAWEK": "brak stawek tego OSD na ten rok w aplikacji",
   "UI-PORTAR-POWOD-NIEKOMPLETNE": "brakuje danych (zużycie lub ceny energii)",
   "UI-PORTAR-POWOD-BLAD": "błędne dane",
 } as const

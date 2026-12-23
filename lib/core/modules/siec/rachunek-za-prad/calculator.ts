@@ -2,6 +2,7 @@ import type { Assumption, CalcResult, Warning } from "@/lib/core/calc-result"
 import {
   DANE_ROZLICZEN,
   czyPoWaznosci,
+  jakosciowaStrefowa,
   oplataMocowaRyczaltZlMies,
   stawkaRoczna,
   stawkiOsd,
@@ -13,9 +14,9 @@ import {
 import type { RachunekInput } from "./input"
 import { STREFY_GRUPY, czyGrupaG } from "./constants"
 import { validateInput } from "./validation"
-import { brakDanych, stawkaNajdluzej, stawkiPoWaznosci } from "./warnings"
+import { brakDanych, jakosciowaStrefowaZFaktury, stawkaNajdluzej, stawkiPoWaznosci } from "./warnings"
 
-export const CALCULATOR_VERSION = "1.0.0"
+export const CALCULATOR_VERSION = "1.1.0"
 
 export type KodSkladnika =
   | "energia"
@@ -148,7 +149,13 @@ export function calculateRachunek(
     "abonament",
   )
   const kraj = dane.krajowe
-  const jakosciowa = wymagaj(zFaktury(wlasne.jakosciowaZlKwh) ?? krajowa(kraj.stawkaJakosciowaNn, "jakosciowa"), "jakosciowa")
+  // Group C above 16 kW (from 2027): zone-differentiated quality rate with PSE zone hours the app does not have — invoice only.
+  const jakosciowaZeStref = jakosciowaStrefowa(!g, input.mocUmownaKw, input.dataRozliczenia, dane)
+  if (jakosciowaZeStref && wlasne.jakosciowaZlKwh === undefined) warnings.push(jakosciowaStrefowaZFaktury())
+  const jakosciowa = wymagaj(
+    zFaktury(wlasne.jakosciowaZlKwh) ?? (jakosciowaZeStref ? null : krajowa(kraj.stawkaJakosciowaNn, "jakosciowa")),
+    "jakosciowa",
+  )
   const oze = wymagaj(zFaktury(wlasne.ozeZlKwh) ?? krajowa(kraj.oplataOze, "oze"), "oze")
   const kogen = wymagaj(zFaktury(wlasne.kogeneracyjnaZlKwh) ?? krajowa(kraj.oplataKogeneracyjna, "kogeneracyjna"), "kogeneracyjna")
 

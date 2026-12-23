@@ -33,7 +33,7 @@ export const en: Record<Klucz, string> = {
   "UI-FORRAC-MIES-NETTO": "{waluta}/month net",
   "UI-FORRAC-ENERGIA-POBRANA-DNI": "Energy drawn on working days 7:00–22:00",
   "UI-FORRAC-WPISZE-STAWKI-DYSTRYBUCYJNE":
-    "I will enter the distribution rates from my invoice (empty field = rate from the 2026 tariff)",
+    "I will enter the distribution rates from my invoice (empty field = rate from the tariff for the selected year)",
   "UI-FORRAC-OPLATA-SIECIOWA-ZMIENNA": "Variable network charge — {p}",
   "UI-FORRAC-OPLATA-SIECIOWA-STALA": "Fixed network charge",
   "UI-FORRAC-MIES": "{waluta}/kW/month",
@@ -95,7 +95,7 @@ export const en: Record<Klucz, string> = {
   "UI-SKLADNIK-KOGENERACYJNA": "Cogeneration charge",
   "UI-PORTAR-POWOD-MOC": "not available at this contracted capacity",
   "UI-PORTAR-POWOD-SEGMENT": "not for this tile",
-  "UI-PORTAR-POWOD-BRAK-STAWEK": "no 2026 rates of this DSO in the app",
+  "UI-PORTAR-POWOD-BRAK-STAWEK": "no rates of this DSO for this year in the app",
   "UI-PORTAR-POWOD-NIEKOMPLETNE": "data missing (consumption or energy prices)",
   "UI-PORTAR-POWOD-BLAD": "invalid data",
 }

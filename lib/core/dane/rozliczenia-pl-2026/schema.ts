@@ -1,7 +1,8 @@
 import { z } from "zod"
 
 /**
- * Schema of the M14 rates file `rozliczenia-pl-2026` (D36, `03_M14_Dom_i_Firma_Siec.md` §2).
+ * Schema of the M14 rates file `rozliczenia-pl-2026` (D36, `03_M14_Dom_i_Firma_Siec.md` §2). The file name stays
+ * (imports everywhere); since 23.12.2026 it holds the periods of 2026 and 2027.
  *
  * Every rate is a list of validity periods `{ odDnia, doDnia, wartosc }`, never a (year, value)
  * pair — the quality rate changed on 1.02.2026 (opracowanie §2.3), and the same trap applies to
@@ -81,6 +82,24 @@ export const OsdSchema = z.object({
   pewnosc: PewnoscSchema,
 })
 
+/**
+ * Quality rate zone-differentiated by PSE tariff zones (from 2027): for consumers other than the flat-rate ones
+ * of art. 89a ust. 1 pkt 1 ustawy o rynku mocy, i.e. group C with contracted power above `progMocyUmownejKw`.
+ * The zone hours come from the PSE tariff and the app does not have them — such a bill takes the rate from the invoice.
+ */
+export const StawkaJakosciowaStrefowaSchema = z
+  .object({
+    jednostka: z.string().min(1),
+    odDnia: DataIso,
+    doDnia: DataIso,
+    progMocyUmownejKw: Nieujemna,
+    strefy: z.object({ srednichCen: Nieujemna, wysokichCen: Nieujemna, niskichCen: Nieujemna }),
+    zrodlo: z.string().min(1),
+    stanNa: DataIso,
+    pewnosc: PewnoscSchema,
+  })
+  .refine((o) => o.odDnia <= o.doDnia, "odDnia po doDnia")
+
 export const RozliczeniaSchema = z.object({
   id: z.literal("rozliczenia-pl-2026"),
   wersjaDanych: z.string().min(1),
@@ -92,7 +111,9 @@ export const RozliczeniaSchema = z.object({
     vat: StawkaLiczbowaSchema,
     oplataMocowaRyczalt: stawka(z.array(ProgMocowejSchema).min(1)),
     oplataMocowaPozostali: StawkaLiczbowaSchema,
+    /** Flat-rate consumers (G from nN, R, C ≤ 16 kW); from 2027 the others pay `stawkaJakosciowaStrefowa`. */
     stawkaJakosciowaNn: StawkaLiczbowaSchema,
+    stawkaJakosciowaStrefowa: StawkaJakosciowaStrefowaSchema.optional(),
     oplataOze: StawkaLiczbowaSchema,
     oplataKogeneracyjna: StawkaLiczbowaSchema,
     oplataPrzejsciowa: StawkaLiczbowaSchema,
@@ -122,6 +143,7 @@ export const RozliczeniaSchema = z.object({
 })
 
 export type Rozliczenia = z.infer<typeof RozliczeniaSchema>
+export type StawkaJakosciowaStrefowa = z.infer<typeof StawkaJakosciowaStrefowaSchema>
 export type StawkaLiczbowa = z.infer<typeof StawkaLiczbowaSchema>
 export type ProgMocowej = z.infer<typeof ProgMocowejSchema>
 export type Strefa = z.infer<typeof StrefaSchema>

@@ -1,11 +1,11 @@
 import type { Assumption, CalcResult, Warning } from "@/lib/core/calc-result"
-import { DANE_ROZLICZEN, type Rozliczenia, wartoscWDniu } from "@/lib/core/dane/rozliczenia-pl-2026"
-import { brakDanych } from "../rachunek-za-prad/warnings"
+import { DANE_ROZLICZEN, type Rozliczenia, stawkaRoczna } from "@/lib/core/dane/rozliczenia-pl-2026"
+import { brakDanych, stawkaNajdluzej } from "../rachunek-za-prad/warnings"
 import type { StrumienieBessInput } from "./input"
 import { validateInput } from "./validation"
 import { mocUmownaC1x, strumienStratny, uslugiSystemowe } from "./warnings"
 
-export const CALCULATOR_VERSION = "1.0.0"
+export const CALCULATOR_VERSION = "1.1.0"
 
 export type IdStrumienia = "autokonsumpcja" | "arbitraz" | "mocowa" | "mocUmowna"
 
@@ -41,7 +41,9 @@ export function calculateStrumienieBess(
   if (input.kosztCykluZlKwh === null) brak.push(brakDanych("kosztCyklu"))
   if (input.autokonsumpcjaKwhRok > 0 && input.autokonsumpcjaZyskZlKwh === null) brak.push(brakDanych("zyskAutokonsumpcji"))
   if (input.arbitrazKwhRok > 0 && input.arbitrazZyskZlKwh === null) brak.push(brakDanych("zyskArbitrazu"))
-  const stawkaMocowa = wartoscWDniu(dane.krajowe.oplataMocowaPozostali.okresy, input.dataRozliczenia)
+  // Yearly energy × one rate: the rate valid for the longest part of the year (quarterly rates from 2027, D36).
+  const mocowaRoczna = stawkaRoczna(dane.krajowe.oplataMocowaPozostali, Number(input.dataRozliczenia.slice(0, 4)), null)
+  const stawkaMocowa = mocowaRoczna?.wartosc ?? null
   if (input.mocowaKwhRok > 0 && stawkaMocowa === null) brak.push(brakDanych("mocowa"))
   if (input.autokonsumpcjaKwhRok + input.arbitrazKwhRok === 0 && !input.mocUmownaZlRok) brak.push(brakDanych("przeplyw"))
   if (brak.length > 0) return nie("INCOMPLETE", brak)
@@ -49,6 +51,7 @@ export function calculateStrumienieBess(
   const k = input.kosztCykluZlKwh as number
   const cMoc = stawkaMocowa ?? 0
   const warnings: Warning[] = []
+  if (input.mocowaKwhRok > 0 && mocowaRoczna?.zmiennaWRoku) warnings.push(stawkaNajdluzej("mocowa"))
   const strumienie: StrumienWynik[] = []
   if (input.autokonsumpcjaKwhRok > 0) {
     const z = input.autokonsumpcjaZyskZlKwh as number

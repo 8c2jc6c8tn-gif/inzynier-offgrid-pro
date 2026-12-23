@@ -4,7 +4,9 @@ import {
   DANE_ROZLICZEN,
   RozliczeniaSchema,
   czyPoWaznosci,
+  jakosciowaStrefowa,
   oplataMocowaRyczaltZlMies,
+  rokDanych,
   stawkaRoczna,
   stawkiOsd,
   stawkiOsdWRoku,
@@ -28,7 +30,7 @@ describe("rozliczenia-pl-2026 — schemat (DANE-1)", () => {
     expect(RozliczeniaSchema.safeParse(zly).success).toBe(false)
   })
 
-  it("PGE, inny OSD — brak stawek (tylko tryb faktury)", () => {
+  it("PGE (bez taryfy 2026) i inny OSD — brak stawek 2026 (tylko tryb faktury)", () => {
     for (const id of ["pge", "inny"] as const) {
       expect(stawkiOsd(id, "G11", "2026-06-01")).toBeNull()
     }
@@ -77,7 +79,8 @@ describe("rozliczenia-pl-2026 — okresy ważności", () => {
   it("stawka jakościowa: 0,0331 w styczniu, 0,0332 od 1.02.2026", () => {
     expect(wartoscWDniu(jakosciowa.okresy, "2026-01-31")).toBe(0.0331)
     expect(wartoscWDniu(jakosciowa.okresy, "2026-02-01")).toBe(0.0332)
-    expect(wartoscWDniu(jakosciowa.okresy, "2027-01-01")).toBeNull()
+    expect(wartoscWDniu(jakosciowa.okresy, "2027-01-01")).toBe(0.0358)
+    expect(wartoscWDniu(jakosciowa.okresy, "2028-01-01")).toBeNull()
   })
 
   it("bez danych miesięcznych — stawka obowiązująca najdłużej (0,0332)", () => {
@@ -96,9 +99,10 @@ describe("rozliczenia-pl-2026 — okresy ważności", () => {
     expect(stawkaRoczna(DANE_ROZLICZEN.krajowe.oplataOze, 2026, null)?.zmiennaWRoku).toBe(false)
   })
 
-  it("po waznoscDo (31.12.2026) — ostrzeżenie", () => {
-    expect(czyPoWaznosci("2026-12-31")).toBe(false)
-    expect(czyPoWaznosci("2027-01-01")).toBe(true)
+  it("po waznoscDo (31.12.2027) — ostrzeżenie", () => {
+    expect(rokDanych()).toBe(2027)
+    expect(czyPoWaznosci("2027-12-31")).toBe(false)
+    expect(czyPoWaznosci("2028-01-01")).toBe(true)
   })
 })
 
@@ -115,5 +119,70 @@ describe("opłata mocowa — ryczałt G, progi 1:1 wg art. 89b ust. 3", () => {
     [10000, 24.05],
   ])("%s kWh/rok → %s zł/mies.", (kwh, zl) => {
     expect(oplataMocowaRyczaltZlMies(kwh, progi)).toBe(zl)
+  })
+})
+
+describe("rozliczenia-pl-2026 — okres 2027 (taryfy OSD zatwierdzone 17.12.2026, Biuletyn Branżowy URE)", () => {
+  const D = "2027-06-01"
+
+  it("każdy z pięciu OSD ma w 2027 komplet dziewięciu grup, a abonament dystrybucyjny to 0 (zlikwidowany od 1.01.2027)", () => {
+    for (const id of ["tauron", "energa", "stoen", "enea", "pge"] as const) {
+      for (const g of ["G11", "G12", "G12w", "C11", "C12a", "C12b", "C21", "C22a", "C22b"] as const) {
+        const st = stawkiOsd(id, g, D)
+        expect(st, `${id} ${g}`).not.toBeNull()
+        expect(st?.abonament).toEqual({ "1": 0, "2": 0, "6": 0, "12": 0 })
+      }
+    }
+  })
+
+  it("odczyt tabel: Tauron (skan), Energa, Stoen, Enea (skan), PGE (skan)", () => {
+    const t = stawkiOsd("tauron", "G11", D)
+    expect(t?.strefy.calodobowa).toBe(0.236)
+    expect(t?.stalaG).toEqual({ jednofazowa: 8.98, trojfazowa: 13.2 })
+    expect(stawkiOsd("tauron", "C22b", D)?.strefy).toEqual({ dzien: 0.2784, noc: 0.1015 })
+    expect(stawkiOsd("energa", "G12", D)?.strefy).toEqual({ dzien: 0.3775, noc: 0.0812 })
+    expect(stawkiOsd("energa", "G12", D)?.stalaG).toEqual({ jednofazowa: 15.05, trojfazowa: 20.87 })
+    expect(stawkiOsd("energa", "C21", D)?.stalaCZlKw).toBe(35.24)
+    expect(stawkiOsd("stoen", "G12w", D)?.strefy).toEqual({ szczyt: 0.257, pozaszczyt: 0.1079 })
+    expect(stawkiOsd("stoen", "G12w", D)?.stalaG).toEqual({ jednofazowa: 12.08, trojfazowa: 19.54 })
+    expect(stawkiOsd("enea", "G12w", D)?.stalaG).toEqual({ jednofazowa: 18.28, trojfazowa: 27.48 })
+    expect(stawkiOsd("enea", "C22a", D)?.strefy).toEqual({ szczyt: 0.1552, pozaszczyt: 0.1552 })
+    expect(stawkiOsd("pge", "G11", D)?.strefy.calodobowa).toBe(0.3375)
+    expect(stawkiOsd("pge", "G11", D)?.stalaG).toEqual({ jednofazowa: 6.21, trojfazowa: 11.26 })
+    expect(stawkiOsd("pge", "C22a", D)?.stalaCZlKw).toBe(29.04)
+  })
+
+  it("stawki 2026 zostają nietknięte (okresy obok siebie)", () => {
+    expect(stawkiOsd("tauron", "G11", "2026-12-31")?.strefy.calodobowa).toBe(0.2464)
+    expect(stawkiOsd("tauron", "G11", "2026-12-31")?.abonament?.["1"]).toBe(4.56)
+    expect(stawkiOsd("pge", "G11", "2026-12-31")).toBeNull()
+  })
+
+  it("krajowe: OZE 6,40, kogeneracyjna 3,41 zł/MWh, jakościowa 0,0358 zł/kWh", () => {
+    const k = DANE_ROZLICZEN.krajowe
+    expect(wartoscWDniu(k.oplataOze.okresy, D)).toBe(0.0064)
+    expect(wartoscWDniu(k.oplataKogeneracyjna.okresy, D)).toBe(0.00341)
+    expect(wartoscWDniu(k.stawkaJakosciowaNn.okresy, D)).toBe(0.0358)
+    expect(wartoscWDniu(k.vat.okresy, D)).toBe(0.23)
+  })
+
+  it("opłata mocowa 2027: ryczałt bez zmian, pozostali — cztery stawki kwartalne (Informacja URE 51/2026)", () => {
+    const k = DANE_ROZLICZEN.krajowe
+    const progi = wartoscWDniu(k.oplataMocowaRyczalt.okresy, D)!
+    expect(oplataMocowaRyczaltZlMies(1500, progi)).toBe(17.18)
+    expect(wartoscWDniu(k.oplataMocowaPozostali.okresy, "2027-03-31")).toBe(0.1925)
+    expect(wartoscWDniu(k.oplataMocowaPozostali.okresy, "2027-04-01")).toBe(0.2141)
+    expect(wartoscWDniu(k.oplataMocowaPozostali.okresy, "2027-09-30")).toBe(0.1984)
+    expect(wartoscWDniu(k.oplataMocowaPozostali.okresy, "2027-12-31")).toBe(0.195)
+    // Bez zużycia miesięcznego: stawka obowiązująca najdłużej (III i IV kw. po 92 dni — pierwsza z nich).
+    expect(stawkaRoczna(k.oplataMocowaPozostali, 2027, null)).toEqual({ wartosc: 0.1984, metoda: "najdluzej", zmiennaWRoku: true })
+  })
+
+  it("stawka jakościowa strefowa tylko dla grup C powyżej 16 kW i tylko w 2027", () => {
+    expect(jakosciowaStrefowa(true, 50, "2027-05-01")).toBe(true)
+    expect(jakosciowaStrefowa(true, 16, "2027-05-01")).toBe(false)
+    expect(jakosciowaStrefowa(false, 50, "2027-05-01")).toBe(false)
+    expect(jakosciowaStrefowa(true, 50, "2026-05-01")).toBe(false)
+    expect(DANE_ROZLICZEN.krajowe.stawkaJakosciowaStrefowa?.strefy).toEqual({ srednichCen: 0.0371, wysokichCen: 0.0485, niskichCen: 0.0277 })
   })
 })

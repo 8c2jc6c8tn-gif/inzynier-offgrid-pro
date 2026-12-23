@@ -1,10 +1,11 @@
 import type { Assumption, CalcResult } from "@/lib/core/calc-result"
-import { DANE_ROZLICZEN, wartoscWDniu, type Rozliczenia } from "@/lib/core/dane/rozliczenia-pl-2026"
+import { DANE_ROZLICZEN, stawkaRoczna, type Rozliczenia } from "@/lib/core/dane/rozliczenia-pl-2026"
+import { stawkaNajdluzej } from "../rachunek-za-prad/warnings"
 import type { OplataMocowaInput } from "./input"
 import { validateInput } from "./validation"
 import { brakStawkiMocowej } from "./warnings"
 
-export const CALCULATOR_VERSION = "1.0.0"
+export const CALCULATOR_VERSION = "1.1.0"
 
 export type OplataMocowaResult = {
   stawkaZlKwh: number
@@ -29,8 +30,11 @@ export function calculateOplataMocowa(
   const errors = validateInput(input)
   if (errors.length > 0) return { ...base, value: pusty, status: "INVALID_INPUT", assumptions: [], warnings: errors }
 
-  const stawka =
-    input.stawkaWlasnaZlKwh ?? wartoscWDniu(dane.krajowe.oplataMocowaPozostali.okresy, input.dataRozliczenia) ?? undefined
+  // The rate may change within the year (quarterly from 2027) and the energy is given for the whole year (D36: the rate
+  // valid for the longest part of the year, with a note).
+  const rok = Number(input.dataRozliczenia.slice(0, 4))
+  const roczna = stawkaRoczna(dane.krajowe.oplataMocowaPozostali, rok, null)
+  const stawka = input.stawkaWlasnaZlKwh ?? roczna?.wartosc ?? undefined
   if (stawka === undefined) return { ...base, value: pusty, status: "INCOMPLETE", assumptions: [], warnings: [brakStawkiMocowej()] }
   if (input.energiaRocznaKwh === 0 || input.energiaWGodzinachKwh === null) {
     return { ...base, value: pusty, status: "INCOMPLETE", assumptions: [], warnings: [] }
@@ -54,6 +58,6 @@ export function calculateOplataMocowa(
     },
     status: "VALID",
     assumptions,
-    warnings: [],
+    warnings: input.stawkaWlasnaZlKwh === undefined && roczna?.zmiennaWRoku ? [stawkaNajdluzej("mocowa")] : [],
   }
 }

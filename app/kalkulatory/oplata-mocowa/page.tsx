@@ -35,7 +35,7 @@ export default function OplataMocowaPage() {
   const result = useMemo(
     () =>
       calculateOplataMocowa({
-        dataRozliczenia: "2026-12-31",
+        dataRozliczenia: "2027-12-31",
         energiaRocznaKwh: liczba(stan.roczna),
         energiaWGodzinachKwh: liczbaLubNull(stan.wGodzinach),
         przesuniecieProcent: liczba(stan.przesuniecie),

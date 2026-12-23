@@ -94,3 +94,14 @@ export function stawkaNajdluzej(skladnik: string): Warning {
     technicalMessage: `${skladnik}: stawka zmienna w roku, brak zużycia miesięcznego — przyjęto obowiązującą najdłużej`,
   }
 }
+
+/** Zone-differentiated quality rate (group C above 16 kW, from 2027): the zone hours are in the PSE tariff — rate from the invoice. */
+export function jakosciowaStrefowaZFaktury(): Warning {
+  return {
+    code: "SIEC-JAKOSCIOWA-STREFOWA",
+    level: "info",
+    i18nKey: "SIEC-JAKOSCIOWA-STREFOWA",
+    technicalMessage: "grupa C o mocy > 16 kW: stawka jakościowa zależy od strefy czasowej taryfy PSE — brak godzin stref w danych, stawka z faktury",
+    field: "jakosciowaZlKwh",
+  }
+}

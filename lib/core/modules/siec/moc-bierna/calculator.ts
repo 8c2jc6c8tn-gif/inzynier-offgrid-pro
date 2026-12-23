@@ -1,5 +1,5 @@
 import type { Assumption, CalcResult, Warning } from "@/lib/core/calc-result"
-import { DANE_ROZLICZEN, wartoscNajdluzej, type Rozliczenia } from "@/lib/core/dane/rozliczenia-pl-2026"
+import { DANE_ROZLICZEN, rokDanych, wartoscNajdluzej, type Rozliczenia } from "@/lib/core/dane/rozliczenia-pl-2026"
 import type { MocBiernaInput } from "./input"
 import { validateInput } from "./validation"
 import { celNieMniejszyOdObecnego, celNiePonizejTgFi0, czyDotyczy, przekompensowanie } from "./warnings"
@@ -39,7 +39,7 @@ export function calculateMocBierna(input: MocBiernaInput, dane: Rozliczenia = DA
     zwrotLat: null,
   }
   // k and tgφ₀ are the same in all read 2026 tariffs; the year of the data file selects the period.
-  const rok = Number(dane.stanNa.slice(0, 4))
+  const rok = rokDanych(dane)
   const mb = dane.mocBierna
   const k = wartoscNajdluzej(mb.krotnoscKNn.okresy, rok) as number
   const tgFi0Min = wartoscNajdluzej(mb.tgFi0Minimalny.okresy, rok) as number

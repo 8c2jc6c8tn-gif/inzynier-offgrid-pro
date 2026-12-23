@@ -6,7 +6,7 @@
  */
 import { z } from "zod"
 import { STATUSY } from "@/lib/core/calc-result"
-import { DANE_ROZLICZEN } from "@/lib/core/dane/rozliczenia-pl-2026"
+import { rokDanych } from "@/lib/core/dane/rozliczenia-pl-2026"
 import { calculateScenariuszePrzejscia } from "@/lib/core/modules/siec/scenariusze-przejscia/calculator"
 import type { AiToolDefinition } from "../types"
 import { tekstyOstrzezen, tekstyZalozen } from "./teksty-wyniku"
@@ -103,7 +103,7 @@ export const porownajScenariuszeTool: AiToolDefinition<PorownajScenariuszeToolIn
   requiresConfirmation: false,
   scope: "siec/scenariusze-przejscia",
   handler: async (input) => {
-    const wynik = calculateScenariuszePrzejscia({ ...input, rokBazowy: Number(DANE_ROZLICZEN.stanNa.slice(0, 4)) })
+    const wynik = calculateScenariuszePrzejscia({ ...input, rokBazowy: rokDanych() })
     const v = wynik.value
     return {
       status: wynik.status,
