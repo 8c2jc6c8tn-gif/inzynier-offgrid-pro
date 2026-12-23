@@ -22,16 +22,17 @@ async function kluczeProjektu(projektId: string): Promise<{ klucz: string; baza:
 
 /** Creates a project (a copy of `kopiaZ` when given, else empty), makes it active and returns its id. */
 export async function utworzProjekt(nazwa: string, kopiaZ: string | null): Promise<string> {
-  const stan = getSnapshot()
-  const id = noweId(stan)
+  const id = noweId(getSnapshot())
   if (kopiaZ) {
     for (const { klucz, baza } of await kluczeProjektu(kopiaZ)) {
       const wartosc = await indexedDbStorageAdapter.getItem(klucz)
       if (wartosc !== null) await indexedDbStorageAdapter.setItem(kluczProjektu(id, baza), wartosc)
     }
   }
-  const zrodlo = kopiaZ ? stan.projekty.find((p) => p.id === kopiaZ) : undefined
-  zapiszListe(zListaPoDodaniu(stan, { id, nazwa: nazwa.trim(), utworzonoIso: new Date().toISOString(), kraj: zrodlo?.kraj ?? KRAJ_DOMYSLNY }, true))
+  // Copying takes a while: add the project to the list as it is now, not as it was before the copy.
+  const biezacy = getSnapshot()
+  const zrodlo = kopiaZ ? biezacy.projekty.find((p) => p.id === kopiaZ) : undefined
+  zapiszListe(zListaPoDodaniu(biezacy, { id, nazwa: nazwa.trim(), utworzonoIso: new Date().toISOString(), kraj: zrodlo?.kraj ?? KRAJ_DOMYSLNY }, true))
   return id
 }
 

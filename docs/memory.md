@@ -3022,3 +3022,7 @@ Suwak (`<input type="range">`) łączy się z projektem jak zwykłe pole: wpis w
 ## Domknięcie podpięć, listy o stałych opcjach (3.59.0, 26.11.2026, D110)
 
 Pole-lista (select liczbowy) łączy się przez `{ wielkosc, opcje: [12, 24, 48] }` w mapie `projekt` — wartość projektu spoza opcji nie jest wpisywana i nie ma ↺ (`wartoscDlaPola`). Niepołączone pola o podobnej nazwie mają komentarz „not linked” z powodem — skan kandydatów warto zaczynać od plików bez takiego komentarza.
+
+## Przegląd całej aplikacji (3.60.0, 23.12.2026)
+
+Metoda warta powtórzenia: losowe dane (150 zestawów na narzędzie: typowe, zerowe, skrajne) przez wszystkie 288 narzędzi AI, bo każde woła kalkulator — szuka wyjątków, `NaN`/`Infinity`, wyniku niezgodnego ze schematem i niepodstawionych parametrów w tekstach. Znalazło dodatnią β i nieskończoność w symulacji ładowania. **Pułapki:** (1) znak współczynnika wpisywanego z karty (β, γ) musi być walidowany — zgubiony minus działa w stronę niebezpieczną; test w `stress-test-mppt` dopuszczał dodatnią β wbrew specyfikacji Porównywarki („β i γ ujemne”) i został usunięty. (2) `usePersistedDraft`: znaczniki projektu zapisuje się także puste, inaczej stary znacznik `wlasna` zostaje na dysku. (3) Po nieudanym odczycie szkicu formularz jest zerowany, ale nie zapisywany (`poBledzieRef`), żeby nie skasować danych. (4) Identyfikatory projektów są z czasu utworzenia — nigdy z licznika. (5) `DANE_ROZLICZEN` w nagłówku tylko przez `next/dynamic` (`StawkiPoWaznosci`), żeby plik stawek nie trafił do paczki każdego ekranu.

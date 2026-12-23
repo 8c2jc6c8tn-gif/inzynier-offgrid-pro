@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.60.0] — 23.12.2026
+
+Poprawki po przeglądzie całej aplikacji. (1) **Zgubiony minus przy współczynniku temperaturowym** — dodatnia β (Voc) albo γ (Pmax) jest teraz błędem danych na ekranach „Zimowy stress-test MPPT”, „Dopasowanie tablicy PV do falownika”, „Łączenie paneli ze stacją zasilania” i „Wpływ temperatury”; wcześniej obniżała wyliczone napięcie na mrozie i ekran mógł pokazać „bezpiecznie” przy przekroczonym limicie wejścia. Liczby projektu β i γ przyjmują tylko wartości nie większe od zera. (2) **Pole wyczyszczone po wpisaniu własnej liczby** znów wypełnia się z projektu przy następnym wejściu na ekran. (3) **Nowy projekt** nie dostaje już identyfikatora usuniętego projektu (mógł przejąć jego resztki albo stracić dane przez trwające usuwanie). (4) **Błąd odczytu szkicu po przełączeniu projektu** daje pusty formularz, a nie dane poprzedniego projektu, i nie kasuje szkicu, którego nie dało się odczytać. (5) Ekrany „Dom – sieć” i „Firma – sieć” po dacie ważności stawek (31.12.2026) pokazują informację, że mogą być nieaktualne. (6) Narzędzie AI symulacji ładowania przy zerowej mocy zwraca „nie naładuje się” zamiast nieskończoności. (7) Pulpit na telefonie nie wystaje już poza ekran (menu zawija się), a z tekstów „Trybu Live”, logowania i „Perspektyw” usunięte wewnętrzne ścieżki plików dokumentacji.
+
+Wpływ na liczby: wzory bez zmian. Zmienia się tylko wynik dla dodatniej β/γ — zamiast liczby jest błąd danych (stary wynik był błędny i zaniżał napięcie). Pole wcześniej wyczyszczone może dostać wartość z projektu.
+
 ## [3.59.0] — 26.11.2026
 
 Domknięcie podpięć do projektu (D110). Połączone z liczbami projektu: napięcie systemowe w „Doborze przekroju kabla” i „Optymalizacji trasy kabla”, zapotrzebowanie dobowe w „Symulacji miesiąca zachmurzenia”, kąt pochylenia panelu w „Czystości i śniegu”, pojemność pakietu w „Pierwszym uruchomieniu” i „Trybie uproszczonym”, temperatura w miejscu montażu w „Sztywnieniu izolacji”. Listy napięć w „Demontażu pakietu” i „Urządzeniu 12 V bezpośrednio” wybierają napięcie z projektu, gdy jest jedną z opcji listy. Pojemność akumulatora UPS świadomie bez połączenia.

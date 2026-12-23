@@ -5,7 +5,7 @@ import type { PanelDoStacjiZasilaniaInput } from "./input"
 import { validateInput } from "./validation"
 import { bliskoLimituNapiecia, polaryzacjaInfo, pradPowyzejLimitu, przekroczoneNapiecieWejscia } from "./warnings"
 
-export const CALCULATOR_VERSION = "1.0.1"
+export const CALCULATOR_VERSION = "1.1.0"
 
 const FORMULA =
   `V_{oc,zima} = n_s \\times V_{oc} \\times (1 + \\beta (T_{min} - ${TEMPERATURA_REFERENCYJNA_STC_C})) \\le U_{max,wej} \\;\\; ; \\;\\; I_{sc} \\times n_p \\le I_{max,wej}`

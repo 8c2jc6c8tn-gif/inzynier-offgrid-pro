@@ -10,6 +10,17 @@ export function wartoscUjemna(field: string, value: number): Warning {
   }
 }
 
+/** β of Voc and γ of Pmax are negative; a lost minus sign would LOWER the voltage in frost and hide an exceeded limit. */
+export function wspolczynnikDodatni(field: string, value: number): Warning {
+  return {
+    code: "WSPOLCZYNNIK-TEMPERATUROWY-DODATNI",
+    level: "critical",
+    i18nKey: "WSPOLCZYNNIK-TEMPERATUROWY-DODATNI",
+    technicalMessage: `${field} = ${value}, oczekiwano < 0`,
+    field,
+  }
+}
+
 export function przekroczonyLimitMppt(vStringV: number, limitMpptV: number): Warning {
   return {
     code: "PRZEKROCZONY-LIMIT-MPPT",

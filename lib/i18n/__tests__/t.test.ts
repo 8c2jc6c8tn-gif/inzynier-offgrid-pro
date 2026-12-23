@@ -619,6 +619,7 @@ describe("t — klucze zmigrowane 19.09.2026, partia 11 (pv: dopasowanie-tablicy
   }
   const kluczeBezParametrow = [
     "OKNO-MPPT-ODWROCONE",
+    "WSPOLCZYNNIK-TEMPERATUROWY-DODATNI",
     "ZAKLADA-JEDEN-STRING",
     "MOC-PV-WZOR-VMP-IMP",
     "KRYTERIUM-4-NIE-SPRAWDZANE",

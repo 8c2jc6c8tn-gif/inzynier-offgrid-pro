@@ -567,6 +567,7 @@ export const dictionaryPl = {
   "PRAD-SZEREGOWY-PRZEZ-WSZYSTKIE-ZLACZKI":
     "Zakłada, że ten sam prąd płynie szeregowo przez wszystkie złączki (typowy przypadek stringu) " +
     "— straty się sumują.",
+  "WSPOLCZYNNIK-TEMPERATUROWY-DODATNI": "Współczynnik temperaturowy z karty panelu jest ujemny (np. −0,30 %/°C) — wpisz go ze znakiem minus.",
   "PRZEKROCZONY-LIMIT-MPPT":
     "Napięcie stringu w mrozie ({vString} V) przekracza limit MPPT falownika ({limit} V) — realne " +
     "ryzyko trwałego uszkodzenia wejścia DC. Zmień konfigurację stringów.",

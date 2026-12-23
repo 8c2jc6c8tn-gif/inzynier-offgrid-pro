@@ -4,7 +4,7 @@ import { validateInput } from "./validation"
 import { utrataMocy } from "./warnings"
 import { TEMPERATURA_REFERENCYJNA_STC_C } from "./constants"
 
-export const CALCULATOR_VERSION = "1.0.0"
+export const CALCULATOR_VERSION = "1.1.0"
 
 export type WplywTemperaturyResult = {
   temperaturaPanelaC: number

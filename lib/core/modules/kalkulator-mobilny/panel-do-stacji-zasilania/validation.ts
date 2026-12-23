@@ -1,6 +1,7 @@
 import type { Warning } from "@/lib/core/calc-result"
 import type { PanelDoStacjiZasilaniaInput } from "./input"
 import { wartoscUjemna } from "./warnings"
+import { wspolczynnikDodatni } from "@/lib/core/modules/pv/stress-test-mppt/warnings"
 
 export type ValidationResult = {
   errors: Warning[]
@@ -16,5 +17,6 @@ export function validateInput(input: PanelDoStacjiZasilaniaInput): ValidationRes
   if (input.iscA < 0) errors.push(wartoscUjemna("iscA", "POLE-PRAD-ZWARCIOWY-ISC", input.iscA))
   if (input.liczbaRownolegle < 0) errors.push(wartoscUjemna("liczbaRownolegle", "POLE-LICZBA-GALEZI-ROWNOLEGLYCH", input.liczbaRownolegle))
   if (input.maxPradWejsciaA < 0) errors.push(wartoscUjemna("maxPradWejsciaA", "POLE-MAX-PRAD-WEJSCIA-STACJI", input.maxPradWejsciaA))
+  if (input.betaPctNaC > 0) errors.push(wspolczynnikDodatni("betaPctNaC", input.betaPctNaC))
   return { errors }
 }

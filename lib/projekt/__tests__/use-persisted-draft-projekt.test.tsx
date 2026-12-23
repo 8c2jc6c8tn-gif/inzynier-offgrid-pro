@@ -3,9 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 // In-memory IndexedDB stand-in (the real adapter needs a browser).
 const magazyn = new Map<string, unknown>()
+const nieczytelne = new Set<string>()
 vi.mock("@/lib/adapters/indexeddb-storage-adapter", () => ({
   indexedDbStorageAdapter: {
-    getItem: async (k: string) => (magazyn.has(k) ? structuredClone(magazyn.get(k)) : null),
+    getItem: async (k: string) => {
+      if (nieczytelne.has(k)) throw new Error("read failed")
+      return magazyn.has(k) ? structuredClone(magazyn.get(k)) : null
+    },
     setItem: async (k: string, v: unknown) => void magazyn.set(k, structuredClone(v)),
     removeItem: async (k: string) => void magazyn.delete(k),
     listKeys: async (p: string) => [...magazyn.keys()].filter((k) => k.startsWith(p)),
@@ -21,6 +25,7 @@ const POCZ: Stan = { napiecieV: "", inne: "" }
 
 beforeEach(() => {
   magazyn.clear()
+  nieczytelne.clear()
   _resetMagazynuWartosci()
   window.localStorage.removeItem(KLUCZ_LISTY_PROJEKTOW)
   window.localStorage.removeItem("offgrid.waluta.v1")
@@ -63,6 +68,36 @@ describe("usePersistedDraft — filled from the project", () => {
     act(() => result.current[1]((p) => ({ ...p, inne: "projekt 2" })))
     await waitFor(() => expect(magazyn.get("offgrid.p.p2.draft.ekran-c")).toEqual({ napiecieV: "", inne: "projekt 2" }))
     expect(magazyn.get("offgrid.draft.ekran-c")).toEqual({ napiecieV: "", inne: "z projektu 1" })
+  })
+})
+
+describe("usePersistedDraft — audit 23.12.2026", () => {
+  it("an own value cleared later is filled from the project again on the next visit", async () => {
+    const opcje = { projekt: { napiecieV: "napiecieUkladuV" as const } }
+    await zapiszWartosci("p1", { napiecieUkladuV: "24" }, "napiecie-systemowe")
+    magazyn.set("offgrid.draft.ekran-e", { napiecieV: "48", inne: "" })
+    magazyn.set("offgrid.draftprojekt.ekran-e", { napiecieV: "wlasna" })
+    const a = renderHook(() => usePersistedDraft<Stan>("ekran-e", POCZ, opcje))
+    await waitFor(() => expect(a.result.current[0].napiecieV).toBe("48"))
+    act(() => a.result.current[1]((p) => ({ ...p, napiecieV: "" })))
+    a.unmount()
+    await waitFor(() => expect(magazyn.get("offgrid.draftprojekt.ekran-e")).toEqual({}))
+    const b = renderHook(() => usePersistedDraft<Stan>("ekran-e", POCZ, opcje))
+    await waitFor(() => expect(b.result.current[0].napiecieV).toBe("24"))
+  })
+
+  it("a failed read after switching the project shows an empty form, and does not erase the unreadable draft", async () => {
+    magazyn.set("offgrid.draft.ekran-f", { napiecieV: "", inne: "z projektu 1" })
+    magazyn.set("offgrid.p.p2.draft.ekran-f", { napiecieV: "", inne: "z projektu 2" })
+    nieczytelne.add("offgrid.p.p2.draft.ekran-f")
+    const { result, unmount } = renderHook(() => usePersistedDraft<Stan>("ekran-f", POCZ))
+    await waitFor(() => expect(result.current[0].inne).toBe("z projektu 1"))
+    act(() => zapiszListe({ aktywnyId: "p2", projekty: [{ id: "p1", nazwa: "", utworzonoIso: "", kraj: "PL" }, { id: "p2", nazwa: "B", utworzonoIso: "", kraj: "PL" }] }))
+    await waitFor(() => expect(result.current[0].inne).toBe(""))
+    await waitFor(() => expect(result.current[3]).toBe(true))
+    unmount()
+    await new Promise((r) => setTimeout(r, 20))
+    expect(magazyn.get("offgrid.p.p2.draft.ekran-f")).toEqual({ napiecieV: "", inne: "z projektu 2" })
   })
 })
 

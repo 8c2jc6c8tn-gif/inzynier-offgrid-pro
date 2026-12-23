@@ -22,7 +22,7 @@ export type SymulacjaLadowaniaRozladowaniaToolInputT = z.infer<typeof SymulacjaL
 
 export const SymulacjaLadowaniaRozladowaniaToolOutput = z.object({
   status: z.enum(STATUSY),
-  godzinDoPelna: z.number(),
+  godzinDoPelna: z.number().nullable().describe("null = nie naładuje się wcale (moc ładowania 0)"),
   zdazyNaladowacPrzedZachodem: z.boolean(),
   socOZachodzieSlonca: z.number(),
   godzinDoProguWNocy: z.number(),
@@ -59,7 +59,7 @@ export const symulacjaLadowaniaRozladowaniaTool: AiToolDefinition<
     })
     return {
       status: wynik.status,
-      godzinDoPelna: wynik.value.godzinDoPelna,
+      godzinDoPelna: Number.isFinite(wynik.value.godzinDoPelna) ? wynik.value.godzinDoPelna : null,
       zdazyNaladowacPrzedZachodem: wynik.value.zdazyNaladowacPrzedZachodem,
       socOZachodzieSlonca: wynik.value.socOZachodzieSlonca,
       godzinDoProguWNocy: wynik.value.godzinDoProguWNocy,

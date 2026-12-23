@@ -68,7 +68,7 @@ export const en: Record<Klucz, string> = {
   "UI-TRYLIV-PRZELACZNIK-MIEDZY-TRYBEM":
     "Switch between \"Design\" mode (Tiles 1–12) and \"Live\" mode (real-time monitoring). Module 13, Screen 1.",
   "UI-TRYLIV-TRYB-LIVE-CZERPIE":
-    "Live mode takes data from the inverter/BMS in real time via Modbus or MQTT — this connection is not configured yet. Once connected, this screen will become the gateway to the widget library (Screen 2: dashboard with selectable widgets — PV power, battery SoC, alarms and more, docs/zrodla/Tresc_Modul_13_Live_Ekrany.md).",
+    "Live mode takes data from the inverter/BMS in real time via Modbus or MQTT — this connection is not configured yet. Once connected, this screen will become the gateway to the widget library (Screen 2: dashboard with selectable widgets — PV power, battery SoC, alarms and more).",
   "UI-TRYLIV-CZASU-PODLACZENIA-TELEMETRII":
     "Until telemetry is connected, use the other modules in design mode — they calculate from the data you enter manually, not live.",
   "UI-TRYLIV-TRYB-LIVE": "Live mode",

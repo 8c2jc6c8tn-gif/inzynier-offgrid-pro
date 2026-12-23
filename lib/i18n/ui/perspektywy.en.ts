@@ -81,5 +81,5 @@ export const en: Record<keyof typeof pl, string> = {
   "UI-PERSP-POR-CENA-JEDNA": "€{eur} ({zl} PLN)",
   "UI-PERSP-POR-CENA-ZAKRES": "€{eurMin}–{eurMax} ({zlMin}–{zlMax} PLN)",
   "UI-PERSP-AIRCELA-ZRODLA-OPIS":
-    "The manufacturer's claims come from the media, not from measurements. Fuel prices: the EU weekly bulletin; electricity prices and the figures on CO₂ capture and electrolyser energy come from search summaries and must be checked in the originals. Full calculation and gaps: docs/perspektywy-projektow.md.",
+    "The manufacturer's claims come from the media, not from measurements. Fuel prices: the EU weekly bulletin; electricity prices and the figures on CO₂ capture and electrolyser energy come from search summaries and must be checked in the originals.",
 }

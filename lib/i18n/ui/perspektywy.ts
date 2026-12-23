@@ -85,5 +85,5 @@ export const pl = {
   "UI-PERSP-POR-CENA-JEDNA": "{eur} € ({zl} zł)",
   "UI-PERSP-POR-CENA-ZAKRES": "{eurMin}–{eurMax} € ({zlMin}–{zlMax} zł)",
   "UI-PERSP-AIRCELA-ZRODLA-OPIS":
-    "Deklaracje producenta pochodzą z mediów, nie z pomiarów. Ceny paliw: tygodniowy biuletyn UE; ceny prądu i liczby o energii wychwytu CO₂ i elektrolizerów pochodzą ze streszczeń wyszukiwań i trzeba je sprawdzić w oryginałach. Pełny rachunek i luki: docs/perspektywy-projektow.md.",
+    "Deklaracje producenta pochodzą z mediów, nie z pomiarów. Ceny paliw: tygodniowy biuletyn UE; ceny prądu i liczby o energii wychwytu CO₂ i elektrolizerów pochodzą ze streszczeń wyszukiwań i trzeba je sprawdzić w oryginałach.",
 }

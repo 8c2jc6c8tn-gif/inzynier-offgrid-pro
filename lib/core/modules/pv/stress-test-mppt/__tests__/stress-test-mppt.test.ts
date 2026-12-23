@@ -40,17 +40,6 @@ describe("calculateStressTestMppt", () => {
     expect(result.value.vStringV).toBeLessThan(0.95 * 450)
   })
 
-  it("brak zbieżności fizyki nie blokuje obliczenia — β dodatnie (nietypowe) też liczy się poprawnie", () => {
-    const result = calculateStressTestMppt({
-      vocStcV: 50,
-      betaPctNaC: 0.3,
-      tminC: -25,
-      liczbaPaneliWStringu: 4,
-      limitMpptV: 450,
-    })
-    expect(result.status).not.toBe("INVALID_INPUT")
-  })
-
   it("INCOMPLETE — Tmin jeszcze nie wpisana (null)", () => {
     const result = calculateStressTestMppt({
       vocStcV: 56.5,
@@ -84,5 +73,11 @@ describe("calculateStressTestMppt", () => {
     expect(result.warnings[0].i18nKey).toBe("PRZEKROCZONY-LIMIT-MPPT")
     expect(result.warnings[0].params).toEqual({ vString: "520", limit: "450" })
     expect(result.warnings[0].message).toBeUndefined()
+  })
+
+  it("a positive temperature coefficient (lost minus sign) is an input error, never a „safe” result", () => {
+    const r = calculateStressTestMppt({ vocStcV: 50, betaPctNaC: 0.3, tminC: -25, liczbaPaneliWStringu: 3, limitMpptV: 150 })
+    expect(r.status).toBe("INVALID_INPUT")
+    expect(r.warnings.map((w) => w.code)).toContain("WSPOLCZYNNIK-TEMPERATUROWY-DODATNI")
   })
 })
