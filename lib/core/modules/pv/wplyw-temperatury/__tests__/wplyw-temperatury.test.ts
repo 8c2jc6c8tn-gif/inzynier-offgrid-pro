@@ -71,4 +71,10 @@ describe("calculateWplywTemperatury", () => {
     expect(result.warnings[0].message).toBeUndefined()
     expect(result.assumptions).toEqual([{ kod: "PRZYROST-TEMP-I-GAMMA-RECZNIE" }])
   })
+
+  it("a positive temperature coefficient (lost minus sign) is an input error, never a „safe” result", () => {
+    const r = calculateWplywTemperatury({ temperaturaOtoczeniaC: 35, przyrostTemperaturyC: 25, gammaPctNaC: 0.4, mocNominalnaW: 400 })
+    expect(r.status).toBe("INVALID_INPUT")
+    expect(r.warnings.map((w) => w.code)).toContain("WSPOLCZYNNIK-TEMPERATUROWY-DODATNI")
+  })
 })

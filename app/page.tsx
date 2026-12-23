@@ -92,7 +92,7 @@ export default function PulpitPage() {
           </span>
           <ProjektWNawigacji className="w-fit rounded-md text-small font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none" />
         </span>
-        <nav className="flex items-center gap-1">
+        <nav className="flex flex-wrap items-center gap-1">
           <Link
             href="/moduly/1"
             className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"

@@ -60,4 +60,12 @@ describe("calculatePanelDoStacjiZasilania (M12/E39, dawne 8.66)", () => {
   it("wartość ujemna → INVALID_INPUT", () => {
     expect(calculatePanelDoStacjiZasilania({ ...BAZA, iscA: -1 }).status).toBe("INVALID_INPUT")
   })
+
+  it("a positive temperature coefficient (lost minus sign) is an input error, never a „safe” result", () => {
+    const r = calculatePanelDoStacjiZasilania({
+      vocStcV: 50, betaPctNaC: 0.3, tminC: -25, liczbaSzeregowo: 3, maxNapiecieWejsciaV: 150, iscA: 0, liczbaRownolegle: 0, maxPradWejsciaA: 0,
+    })
+    expect(r.status).toBe("INVALID_INPUT")
+    expect(r.warnings.map((w) => w.code)).toContain("WSPOLCZYNNIK-TEMPERATUROWY-DODATNI")
+  })
 })

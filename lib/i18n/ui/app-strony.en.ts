@@ -5,7 +5,7 @@ type Klucz = keyof typeof pl
 
 export const en: Record<Klucz, string> = {
   "UI-LOG-KONTO-WYMAGANE-PIERWSZEGO":
-    "An account is required from the first launch (docs/standards/18-logowanie.md, 18.1) — after a one-time sign-in the app works fully offline.",
+    "An account is required from the first launch — after a one-time sign-in the app works fully offline.",
   "UI-LOG-ZALOGUJ-GOOGLE": "Sign in with Google",
   "UI-LOG-ZALOGUJ-APPLE": "Sign in with Apple",
   "UI-LOG-ALBO-MAILEM-BEZ": "or by e-mail, without a password",

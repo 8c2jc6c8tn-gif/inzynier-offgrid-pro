@@ -4,7 +4,7 @@
 // English: ./app-strony.en.ts, Russian: ./app-strony.ru.ts (one language per file, so each is its own lazy chunk — lib/i18n/rejestr-slownikow.ts).
 export const pl = {
   "UI-LOG-KONTO-WYMAGANE-PIERWSZEGO":
-    "Konto jest wymagane od pierwszego uruchomienia (docs/standards/18-logowanie.md, 18.1) — po jednorazowym zalogowaniu apka działa w pełni offline.",
+    "Konto jest wymagane od pierwszego uruchomienia — po jednorazowym zalogowaniu apka działa w pełni offline.",
   "UI-LOG-ZALOGUJ-GOOGLE": "Zaloguj się z Google",
   "UI-LOG-ZALOGUJ-APPLE": "Zaloguj się z Apple",
   "UI-LOG-ALBO-MAILEM-BEZ": "albo e-mailem, bez hasła",

@@ -190,4 +190,13 @@ describe("calculateDopasowanieTablicyFalownika", () => {
       { kod: "KRYTERIUM-4-NIE-SPRAWDZANE" },
     ])
   })
+
+  it("a positive temperature coefficient (lost minus sign) is an input error, never a „safe” result", () => {
+    const r = calculateDopasowanieTablicyFalownika({
+      vocStcV: 50, vmpStcV: 42, impA: 10, betaPctNaC: 0.3, tminC: -25, liczbaPaneliWStringu: 3,
+      vMaxFalownikaV: 150, mpptMinV: 60, mpptMaxV: 145, iMaxMpptA: 15, mocFalownikaAcW: 1000,
+    })
+    expect(r.status).toBe("INVALID_INPUT")
+    expect(r.warnings.map((w) => w.code)).toContain("WSPOLCZYNNIK-TEMPERATUROWY-DODATNI")
+  })
 })

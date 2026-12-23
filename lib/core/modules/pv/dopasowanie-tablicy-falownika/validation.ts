@@ -1,6 +1,7 @@
 import type { Warning } from "@/lib/core/calc-result"
 import type { DopasowanieTablicyFalownikaInput } from "./input"
 import { wartoscUjemna, oknoMpptOdwrocone } from "./warnings"
+import { wspolczynnikDodatni } from "../stress-test-mppt/warnings"
 
 export type ValidationResult = {
   errors: Warning[]
@@ -21,5 +22,6 @@ export function validateInput(input: DopasowanieTablicyFalownikaInput): Validati
   if (input.mpptMinV > 0 && input.mpptMaxV > 0 && input.mpptMinV > input.mpptMaxV) {
     errors.push(oknoMpptOdwrocone(input.mpptMinV, input.mpptMaxV))
   }
+  if (input.betaPctNaC > 0) errors.push(wspolczynnikDodatni("betaPctNaC", input.betaPctNaC))
   return { errors }
 }

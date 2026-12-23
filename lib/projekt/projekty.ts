@@ -126,10 +126,13 @@ export function zapiszListe(stan: StanProjektow): void {
   window.dispatchEvent(new Event(CHANGE_EVENT))
 }
 
-/** A new id not used by the list: `p2`, `p3`… (short, so keys stay readable in the browser's storage view). */
-export function noweId(stan: StanProjektow): string {
-  for (let n = stan.projekty.length + 1; ; n++) {
-    const id = `p${n}`
+/**
+ * A new id, never used before: the creation time in base 36 (`pmj1x…`). A counter (`p2`, `p3`…) gave a new project the id of
+ * a removed one, so it could pick up that project's leftovers or lose data to its still running removal.
+ */
+export function noweId(stan: StanProjektow, terazMs: number = Date.now()): string {
+  for (let n = terazMs; ; n++) {
+    const id = `p${n.toString(36)}`
     if (!stan.projekty.some((p) => p.id === id)) return id
   }
 }

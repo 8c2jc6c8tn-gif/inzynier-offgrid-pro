@@ -67,7 +67,7 @@ export const pl = {
   "UI-TRYLIV-PRZELACZNIK-MIEDZY-TRYBEM":
     "Przełącznik między trybem „Projektowanie” (Kafle 1–12) a trybem „Live” (monitoring bieżący). Moduł 13, Ekran 1.",
   "UI-TRYLIV-TRYB-LIVE-CZERPIE":
-    "Tryb Live czerpie dane z falownika/BMS na żywo przez Modbus lub MQTT — to połączenie nie jest jeszcze skonfigurowane. Po podłączeniu ten ekran stanie się bramką do biblioteki widżetów (Ekran 2: dashboard z wybieranymi widżetami — moc PV, SoC baterii, alarmy i inne, docs/zrodla/Tresc_Modul_13_Live_Ekrany.md).",
+    "Tryb Live czerpie dane z falownika/BMS na żywo przez Modbus lub MQTT — to połączenie nie jest jeszcze skonfigurowane. Po podłączeniu ten ekran stanie się bramką do biblioteki widżetów (Ekran 2: dashboard z wybieranymi widżetami — moc PV, SoC baterii, alarmy i inne).",
   "UI-TRYLIV-CZASU-PODLACZENIA-TELEMETRII":
     "Do czasu podłączenia telemetrii korzystaj z pozostałych modułów w trybie projektowania — liczą na podstawie danych, które wpisujesz ręcznie, nie na żywo.",
   "UI-TRYLIV-TRYB-LIVE": "Tryb Live",

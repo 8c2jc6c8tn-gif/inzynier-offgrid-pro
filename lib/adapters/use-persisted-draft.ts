@@ -40,7 +40,7 @@ import { useAktywnyProjektId, useKrajProjektu, useWartosciProjektu } from "@/lib
 import { zapiszWartosci } from "@/lib/projekt/magazyn-wartosci"
 import { kandydaciZPol, poEdycji, statusPola, synchronizuj, wartoscDlaPola, wielkoscPowiazania, type MapaPol, type StatusPola, type Znaczniki } from "@/lib/projekt/powiazania"
 import { ustawWpisPaska } from "@/lib/projekt/pasek"
-import { WIELKOSCI, type WartosciProjektu, type WielkoscId } from "@/lib/projekt/wielkosci"
+import { WIELKOSCI, type WartosciProjektu } from "@/lib/projekt/wielkosci"
 
 const DEBOUNCE_MS = 500
 
@@ -158,12 +158,13 @@ export type OpcjeDraftu<T> = {
 }
 
 type Para<T> = { stan: T; zn: Znaczniki; wal: WalutyPol }
-type Oczekujacy = { klucze: ReturnType<typeof kluczeDraftu>; para: Para<unknown>; kwoty: boolean }
+type Oczekujacy = { klucze: ReturnType<typeof kluczeDraftu>; para: Para<unknown>; kwoty: boolean; projekt: boolean }
 
 function zapiszOczekujacy(o: Oczekujacy) {
   Promise.all([
     indexedDbStorageAdapter.setItem(o.klucze.draft, o.para.stan),
-    Object.keys(o.para.zn).length > 0 ? indexedDbStorageAdapter.setItem(o.klucze.znaczniki, o.para.zn) : Promise.resolve(),
+    // Written also when empty: a cleared field drops its marker, and an old „wlasna” left in storage would block refilling it.
+    o.projekt ? indexedDbStorageAdapter.setItem(o.klucze.znaczniki, o.para.zn) : Promise.resolve(),
     o.kwoty ? indexedDbStorageAdapter.setItem(o.klucze.waluty, o.para.wal) : Promise.resolve(),
   ]).catch((err) => {
     consoleReporter.reportError({
@@ -196,6 +197,8 @@ export function usePersistedDraft<T>(
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is compared by content: call sites pass a fresh literal
   const mapa = useMemo(() => opcje.projekt, [mapaKlucz])
   const oczekujacyRef = useRef<Oczekujacy | null>(null)
+  /** The empty form shown after a failed read — never written back by itself, or it would erase the draft that could not be read. */
+  const poBledzieRef = useRef<Para<T> | null>(null)
   const wartosci = useWartosciProjektu(mapa ? projektId : null)
   const wartosciRef = useRef<WartosciProjektu | null>(wartosci)
   const paraRef = useRef(para)
@@ -238,6 +241,11 @@ export function usePersistedDraft<T>(
           source: "lib/adapters/use-persisted-draft",
           cause: err,
         })
+        if (!aktywny) return
+        // The form may still show the previously open project — its data must not end up in this one.
+        const pusta: Para<T> = { stan: poczatkowyRef.current, zn: {}, wal: {} }
+        poBledzieRef.current = pusta
+        setPara(pusta)
       })
       .finally(() => {
         if (!aktywny) return
@@ -279,11 +287,11 @@ export function usePersistedDraft<T>(
   }, [wczytano, wartosci, mapa])
 
   useEffect(() => {
-    if (!wczytanoRef.current || !klucze) return
-    oczekujacyRef.current = { klucze, para, kwoty: kwoty.length > 0 }
+    if (!wczytanoRef.current || !klucze || para === poBledzieRef.current) return
+    oczekujacyRef.current = { klucze, para, kwoty: kwoty.length > 0, projekt: mapa !== undefined }
     const handle = setTimeout(zapiszTeraz, DEBOUNCE_MS)
     return () => clearTimeout(handle)
-  }, [klucze, para, kwoty, zapiszTeraz])
+  }, [klucze, para, kwoty, mapa, zapiszTeraz])
 
   const setStan = useCallback(
     (aktualizator: Aktualizator<T>) => {

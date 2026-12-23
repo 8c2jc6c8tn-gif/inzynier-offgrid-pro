@@ -33,7 +33,12 @@ describe("project list", () => {
 
   it("new id, adding, removing (never the last one)", () => {
     const s = parsujListe(null)
-    expect(noweId(s)).toBe("p2")
+    // Never the id of a removed project: made of the creation time, moved on when already taken.
+    const t0 = Date.UTC(2026, 11, 23)
+    const id = noweId(s, t0)
+    expect(id).toMatch(/^p[a-z0-9]{6,23}$/)
+    expect(noweId(s, t0 + 1)).not.toBe(id)
+    expect(noweId(zListaPoDodaniu(s, { id, nazwa: "", utworzonoIso: "", kraj: "PL" }, true), t0)).not.toBe(id)
     const s2 = zListaPoDodaniu(s, { id: "p2", nazwa: "", utworzonoIso: "", kraj: "PL" }, true)
     expect(s2.aktywnyId).toBe("p2")
     expect(zListaPoUsunieciu(s2, "p2")).toEqual({ aktywnyId: "p1", projekty: [{ id: "p1", nazwa: "", utworzonoIso: "", kraj: "PL" }] })

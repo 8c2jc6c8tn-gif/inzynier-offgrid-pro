@@ -556,6 +556,7 @@ export const dictionaryEn = {
   "PRAD-SZEREGOWY-PRZEZ-WSZYSTKIE-ZLACZKI":
     "Assumes the same current flows in series through all connectors (the typical string case) — " +
     "the losses add up.",
+  "WSPOLCZYNNIK-TEMPERATUROWY-DODATNI": "The temperature coefficient from the panel datasheet is negative (e.g. −0.30 %/°C) — enter it with the minus sign.",
   "PRZEKROCZONY-LIMIT-MPPT":
     "The string voltage in frost ({vString} V) exceeds the inverter's MPPT limit ({limit} V) — a " +
     "real risk of permanent DC input damage. Change the string configuration.",
