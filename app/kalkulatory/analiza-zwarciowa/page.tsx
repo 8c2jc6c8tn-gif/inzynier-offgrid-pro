@@ -35,7 +35,7 @@ export default function AnalizaZwarciowaPage() {
   const formatLiczbe = useFormatLiczby()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("analiza-zwarciowa", STAN_POCZATKOWY, {
     projekt: {
-      napiecieBateriiV: "napiecieUkladuV",
+      napiecieBateriiV: "napiecieNaladowaniaV",
       iscPanelaA: "iscStcA",
       rezystancjaWewnetrznaBateriiOhm: "rezystancjaWewnMagazynuOhm",
       liczbaStringowRownoleglych: "liczbaStringowRownoleglych",

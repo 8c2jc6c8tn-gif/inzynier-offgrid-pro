@@ -4,7 +4,7 @@
  */
 
 export type AnalizaZwarciowaInput = {
-  /** Napięcie baterii [V]. 0 = jeszcze nie wpisano. */
+  /** Napięcie baterii przy pełnym naładowaniu [V] (liczba ogniw × maks. napięcie ładowania ogniwa). 0 = jeszcze nie wpisano. */
   napiecieBateriiV: number
   /** Rezystancja wewnętrzna baterii [Ω]. 0 = jeszcze nie wpisano. */
   rezystancjaWewnetrznaBateriiOhm: number

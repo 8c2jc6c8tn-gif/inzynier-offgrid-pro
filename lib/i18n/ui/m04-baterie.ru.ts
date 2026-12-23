@@ -364,7 +364,7 @@ export const ru: Record<Klucz, string> = {
     "Обычный предохранитель отключает КЗ примерно за 10 мс, электронный e-Fuse — менее чем за 100 мкс. При очень больших токах КЗ именно эта разница решает, выживут ли транзисторы BMS. Модуль 4, экран 9.",
   "UI-DETZWAEFU-WYPELNIJ-DANE-ZEBY": "Заполните данные, чтобы проверить, нужна ли функция e-Fuse.",
   "UI-DETZWAEFU-DETEKCJA-ZWARCIA-FUSE": "Обнаружение КЗ и e-Fuse",
-  "UI-DETZWAEFU-NAPIECIE-BATERII": "Напряжение аккумулятора",
+  "UI-DETZWAEFU-NAPIECIE-BATERII": "Напряжение аккумулятора при полной зарядке",
   "UI-DETZWAEFU-REZYSTANCJA-WEWNETRZNA-PAKIE": "Внутреннее сопротивление батареи",
   "UI-DETZWAEFU-ZDOLNOSC-LACZENIOWA-TRANZYST": "Отключающая способность транзисторов BMS",
   "UI-DETZWAEFU-POLICZYC-SPRAWDZ-WPISANE": "Невозможно рассчитать — проверьте введённые данные",
@@ -418,7 +418,7 @@ export const ru: Record<Klucz, string> = {
   "UI-DOBBEZDC-POLICZYC": "Невозможно рассчитать",
   "UI-DOBBEZDC-DOPUSZCZALNE-PONIZEJ-ZALECAN": "Допустимо, но ниже рекомендуемого минимума",
   "UI-DOBBEZDC-DOBOR-BEZPIECZNIKA": "Подбор предохранителя DC",
-  "UI-DOBBEZDC-NAPIECIE-BATERII": "Напряжение аккумулятора",
+  "UI-DOBBEZDC-NAPIECIE-BATERII": "Напряжение аккумулятора при полной зарядке",
   "UI-DOBBEZDC-REZYSTANCJA-WEWNETRZNA-PAKIE": "Внутреннее сопротивление батареи",
   "UI-DOBBEZDC-AIC-WYBRANEGO-BEZPIECZNIKA": "AIC выбранного предохранителя",
   "UI-CHLLAT-BATERIA-PIEC-WYSOKA":

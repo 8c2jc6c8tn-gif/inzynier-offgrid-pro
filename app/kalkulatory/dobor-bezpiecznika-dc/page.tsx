@@ -20,7 +20,7 @@ type FormularzStan = {
 }
 
 const STAN_POCZATKOWY: FormularzStan = {
-  napiecieBateriiV: "48",
+  napiecieBateriiV: "58.4",
   rezystancjaWewnetrznaOhm: "0.01",
   aicBezpiecznikaA: "20000",
 }
@@ -29,7 +29,7 @@ export default function DoborBezpiecznikaDcPage() {
   const t = useTranslate()
   const formatLiczbe = useFormatLiczby()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("dobor-bezpiecznika-dc", STAN_POCZATKOWY, {
-    projekt: { napiecieBateriiV: "napiecieUkladuV", rezystancjaWewnetrznaOhm: "rezystancjaWewnMagazynuOhm" },
+    projekt: { napiecieBateriiV: "napiecieNaladowaniaV", rezystancjaWewnetrznaOhm: "rezystancjaWewnMagazynuOhm" },
   })
   const { napiecieBateriiV, rezystancjaWewnetrznaOhm, aicBezpiecznikaA } = stan
 

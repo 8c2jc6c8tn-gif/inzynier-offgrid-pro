@@ -64,6 +64,7 @@ export const ru: Record<Klucz, string> = {
   "UI-WLK-ZAPOTRZEBOWANIE-DOBOWE": "Суточная потребность в энергии",
   "UI-WLK-DNI-AUTONOMII": "Дни автономии",
   "UI-WLK-NAPIECIE-UKLADU": "Напряжение системы (накопителя)",
+  "UI-WLK-NAPIECIE-NALADOWANIA": "Напряжение АКБ при полной зарядке",
   "UI-WLK-POJEMNOSC-UZYTECZNA": "Полезная ёмкость накопителя",
   "UI-WLK-POJEMNOSC-NOMINALNA": "Номинальная ёмкость накопителя",
   "UI-WLK-POJEMNOSC-AH": "Номинальная ёмкость накопителя",

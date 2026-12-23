@@ -63,6 +63,7 @@ export const pl = {
   "UI-WLK-ZAPOTRZEBOWANIE-DOBOWE": "Zapotrzebowanie dobowe na energię",
   "UI-WLK-DNI-AUTONOMII": "Dni autonomii",
   "UI-WLK-NAPIECIE-UKLADU": "Napięcie układu (magazynu)",
+  "UI-WLK-NAPIECIE-NALADOWANIA": "Napięcie baterii przy pełnym naładowaniu",
   "UI-WLK-POJEMNOSC-UZYTECZNA": "Pojemność użyteczna magazynu",
   "UI-WLK-POJEMNOSC-NOMINALNA": "Pojemność nominalna magazynu",
   "UI-WLK-POJEMNOSC-AH": "Pojemność nominalna magazynu",

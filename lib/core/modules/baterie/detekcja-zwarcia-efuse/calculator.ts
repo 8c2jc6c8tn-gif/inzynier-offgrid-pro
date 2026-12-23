@@ -4,7 +4,7 @@ import { validateInput } from "./validation"
 import { eFuseNiepotrzebny, wymaganyEFuse } from "./warnings"
 import { obliczPradZwarciowyA } from "@/lib/core/modules/baterie/dobor-bezpiecznika-dc/calculator"
 
-export const CALCULATOR_VERSION = "1.0.0"
+export const CALCULATOR_VERSION = "1.1.0"
 
 export type DetekcjaZwarciaEFuseResult = {
   pradZwarciowyA: number

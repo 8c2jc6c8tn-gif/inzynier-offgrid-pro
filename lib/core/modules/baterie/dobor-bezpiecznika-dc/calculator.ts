@@ -4,7 +4,7 @@ import { validateInput } from "./validation"
 import { aicPonizejPraduZwarciowego, aicPonizejZalecanegoMinimum } from "./warnings"
 import { MIN_AIC_LIFEPO4_A } from "./constants"
 
-export const CALCULATOR_VERSION = "1.0.0"
+export const CALCULATOR_VERSION = "1.1.0"
 
 export type DoborBezpiecznikaResult = {
   pradZwarciowyA: number

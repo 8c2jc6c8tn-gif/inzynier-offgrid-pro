@@ -46,6 +46,8 @@ export const WIELKOSCI = {
   zuzycieZimoweKwh: d("zapotrzebowanie", "kWh", "UI-WLK-ZUZYCIE-ZIMOWE", 0),
 
   napiecieUkladuV: d("magazyn", "V", "UI-WLK-NAPIECIE-UKLADU", 0),
+  /** Battery (pack) voltage when fully charged [V] — cell count x max charge voltage per cell; sets the worst-case short-circuit current. */
+  napiecieNaladowaniaV: d("magazyn", "V", "UI-WLK-NAPIECIE-NALADOWANIA", 0),
   pojemnoscUzytecznaKwh: d("magazyn", "kWh", "UI-WLK-POJEMNOSC-UZYTECZNA", 0),
   pojemnoscNominalnaKwh: d("magazyn", "kWh", "UI-WLK-POJEMNOSC-NOMINALNA", 0),
   pojemnoscNominalnaAh: d("magazyn", "Ah", "UI-WLK-POJEMNOSC-AH", 0),

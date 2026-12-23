@@ -362,7 +362,7 @@ export const en: Record<Klucz, string> = {
     "An ordinary fuse clears a short circuit in about 10 ms — an electronic e-Fuse in less than 100 µs. At very high short-circuit currents this difference decides whether the BMS transistors survive. Module 4, Screen 9.",
   "UI-DETZWAEFU-WYPELNIJ-DANE-ZEBY": "Fill in the data to check whether the e-Fuse function is needed.",
   "UI-DETZWAEFU-DETEKCJA-ZWARCIA-FUSE": "Short-circuit detection and e-Fuse",
-  "UI-DETZWAEFU-NAPIECIE-BATERII": "Battery voltage",
+  "UI-DETZWAEFU-NAPIECIE-BATERII": "Battery voltage when fully charged",
   "UI-DETZWAEFU-REZYSTANCJA-WEWNETRZNA-PAKIE": "Pack internal resistance",
   "UI-DETZWAEFU-ZDOLNOSC-LACZENIOWA-TRANZYST": "BMS transistor breaking capacity",
   "UI-DETZWAEFU-POLICZYC-SPRAWDZ-WPISANE": "Can't calculate — check the entered data",
@@ -415,7 +415,7 @@ export const en: Record<Klucz, string> = {
   "UI-DOBBEZDC-POLICZYC": "Can't calculate",
   "UI-DOBBEZDC-DOPUSZCZALNE-PONIZEJ-ZALECAN": "Acceptable, but below the recommended minimum",
   "UI-DOBBEZDC-DOBOR-BEZPIECZNIKA": "DC fuse selection",
-  "UI-DOBBEZDC-NAPIECIE-BATERII": "Battery voltage",
+  "UI-DOBBEZDC-NAPIECIE-BATERII": "Battery voltage when fully charged",
   "UI-DOBBEZDC-REZYSTANCJA-WEWNETRZNA-PAKIE": "Pack internal resistance",
   "UI-DOBBEZDC-AIC-WYBRANEGO-BEZPIECZNIKA": "AIC of the selected fuse",
   "UI-CHLLAT-BATERIA-PIEC-WYSOKA":

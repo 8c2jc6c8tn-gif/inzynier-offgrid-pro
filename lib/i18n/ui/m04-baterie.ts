@@ -362,7 +362,7 @@ export const pl = {
     "Zwykły bezpiecznik wyłącza zwarcie w ok. 10 ms — elektroniczny e-Fuse w mniej niż 100 µs. Przy bardzo wysokich prądach zwarciowych ta różnica decyduje, czy tranzystory BMS przetrwają. Moduł 4, Ekran 9.",
   "UI-DETZWAEFU-WYPELNIJ-DANE-ZEBY": "Wypełnij dane, żeby sprawdzić, czy potrzebna jest funkcja e-Fuse.",
   "UI-DETZWAEFU-DETEKCJA-ZWARCIA-FUSE": "Detekcja zwarcia i e-Fuse",
-  "UI-DETZWAEFU-NAPIECIE-BATERII": "Napięcie baterii",
+  "UI-DETZWAEFU-NAPIECIE-BATERII": "Napięcie baterii przy pełnym naładowaniu",
   "UI-DETZWAEFU-REZYSTANCJA-WEWNETRZNA-PAKIE": "Rezystancja wewnętrzna pakietu",
   "UI-DETZWAEFU-ZDOLNOSC-LACZENIOWA-TRANZYST": "Zdolność łączeniowa tranzystorów BMS",
   "UI-DETZWAEFU-POLICZYC-SPRAWDZ-WPISANE": "Nie da się policzyć — sprawdź wpisane dane",
@@ -416,7 +416,7 @@ export const pl = {
   "UI-DOBBEZDC-POLICZYC": "Nie da się policzyć",
   "UI-DOBBEZDC-DOPUSZCZALNE-PONIZEJ-ZALECAN": "Dopuszczalne, ale poniżej zalecanego minimum",
   "UI-DOBBEZDC-DOBOR-BEZPIECZNIKA": "Dobór bezpiecznika DC",
-  "UI-DOBBEZDC-NAPIECIE-BATERII": "Napięcie baterii",
+  "UI-DOBBEZDC-NAPIECIE-BATERII": "Napięcie baterii przy pełnym naładowaniu",
   "UI-DOBBEZDC-REZYSTANCJA-WEWNETRZNA-PAKIE": "Rezystancja wewnętrzna pakietu",
   "UI-DOBBEZDC-AIC-WYBRANEGO-BEZPIECZNIKA": "AIC wybranego bezpiecznika",
   "UI-CHLLAT-BATERIA-PIEC-WYSOKA":
