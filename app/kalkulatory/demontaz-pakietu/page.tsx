@@ -14,7 +14,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { MAX_ZALECANE_NAPIECIE_OGNIWA_V } from "@/lib/core/modules/montaz-baterii/demontaz-pakietu/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { ZnakStanu } from "@/components/ui/znak-stanu"
 
 /** Schemat: ten sam szereg co przy montażu, rozpinany od końca o najwyższym potencjale. */
@@ -102,6 +102,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function DemontazPakietuPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   // The list keeps its options (the rules exist only for 12/24/48 V): it takes the project voltage only when it is one of them.
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("demontaz-pakietu", STAN_POCZATKOWY, {
@@ -178,7 +179,7 @@ export default function DemontazPakietuPage() {
 
       {result.status !== "INVALID_INPUT" && (
         <p className="text-small text-muted-foreground">
-          {t("UI-DEMPAK-NAPIECIE-OGNIWO")} <span className="font-medium text-foreground">{result.value.napiecieOgniwaV.toFixed(2)} V</span>
+          {t("UI-DEMPAK-NAPIECIE-OGNIWO")} <span className="font-medium text-foreground">{fx(result.value.napiecieOgniwaV, 2)} V</span>
         </p>
       )}
 

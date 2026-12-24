@@ -11,7 +11,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { StanPusty } from "@/components/ui/stany"
 import { PomocPola } from "@/components/ui/pomoc"
 import { KLUCZ_ODBIORNIKA_KRYTYCZNEGO, WPISY_SYSTEMY, etykieta, tlumaczParamsEtykiet } from "@/components/zapotrzebowanie/etykiety-stalych"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 const initialItems: CriticalLoadItem[] = DEFAULT_CRITICAL_LOADS.map((def) => ({
   id: def.id,
@@ -31,6 +31,7 @@ type FormularzStan = { items: CriticalLoadItem[] }
 const STAN_POCZATKOWY: FormularzStan = { items: initialItems }
 
 export default function SystemyPodtrzymaniaZyciaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("systemy-podtrzymania-zycia", STAN_POCZATKOWY)
   const { items } = stan
@@ -136,7 +137,7 @@ export default function SystemyPodtrzymaniaZyciaPage() {
           >
             {poziom !== "blad" && (
               <p className="mt-1 text-h1 font-semibold">
-                {result.value.toFixed(0)} {result.unit}
+                {fx(result.value, 0)} {result.unit}
               </p>
             )}
             {dodatki}

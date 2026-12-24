@@ -10,7 +10,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { PROG_NISKIEGO_OBCIAZENIA_PCT, ZAKRES_OPTYMALNY_MAX_PCT, ZAKRES_OPTYMALNY_MIN_PCT } from "@/lib/core/modules/zapotrzebowanie/sprawnosc-inwertera-niskie-obciazenie/constants"
 
 type FormularzStan = {
@@ -26,6 +26,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function SprawnoscInwerteraPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   // `sprawnoscPct` is not linked: it is the efficiency at this particular (low) load, not the inverter's design efficiency.
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("sprawnosc-inwertera-niskie-obciazenie", STAN_POCZATKOWY, {
@@ -110,7 +111,7 @@ export default function SprawnoscInwerteraPage() {
         <p className="text-small text-muted-foreground">{t("UI-SPRINWNISOBC-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={poziom} etykieta={t("UI-SPRINWNISOBC-RZECZYWISTE-ZUZYCIE-BATERII")}>
-          <WynikGlowny>{result.value.realneZuzycieW.toFixed(0)} W</WynikGlowny>
+          <WynikGlowny>{fx(result.value.realneZuzycieW, 0)} W</WynikGlowny>
           <p className="mt-1 text-small text-muted-foreground">
             {t("UI-SPRINWNISOBC-OBCIAZENIE-FALOWNIKA-STRATA", { obciazenieFalownikaPct: result.value.obciazenieFalownikaPct.toFixed(1), strataPct: result.value.strataPct.toFixed(1) })}
           </p>

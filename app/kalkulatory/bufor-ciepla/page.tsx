@@ -11,7 +11,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { ZALECANA_POJEMNOSC_L_NA_KW } from "@/lib/core/modules/ogrzewanie/bufor-ciepla/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { SekcjaPracaZBuforem } from "./sekcja-praca-z-buforem"
 
 type FormularzStan = {
@@ -25,6 +25,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function BuforCieplaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("bufor-ciepla", STAN_POCZATKOWY)
   const { mocPompyKw, pojemnoscBuforaL } = stan
@@ -87,7 +88,7 @@ export default function BuforCieplaPage() {
         <p className="text-small text-muted-foreground">{t("UI-BUFCIE-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasWarning ? "uwaga" : "ok"} etykieta={t("UI-BUFCIE-ZALECANA-POJEMNOSC-BUFORA")}>
-          <WynikGlowny>{result.value.zalecanaPojemnoscL.toFixed(0)} l</WynikGlowny>
+          <WynikGlowny>{fx(result.value.zalecanaPojemnoscL, 0)} l</WynikGlowny>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>
       )}

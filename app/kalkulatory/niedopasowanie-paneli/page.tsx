@@ -11,7 +11,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { ROZNICA_MOCY_KRYTYCZNA_PCT, ROZNICA_MOCY_OSTRZEZENIE_PCT } from "@/lib/core/modules/pv/niedopasowanie-paneli/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   mocPanel1W: string
@@ -30,6 +30,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function NiedopasowaniePaneliPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("niedopasowanie-paneli", STAN_POCZATKOWY)
   const { mocPanel1W, impPanel1A, mocPanel2W, impPanel2A, napiecieWspolneV } = stan
@@ -134,7 +135,7 @@ export default function NiedopasowaniePaneliPage() {
         <p className="text-small text-muted-foreground">{t("UI-NIEPAN-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasCritical ? "blad" : hasWarning ? "uwaga" : "ok"} etykieta={t("UI-NIEPAN-MOC-RZECZYWISTA-STRINGU")}>
-          <WynikGlowny>{result.value.mocRzeczywistaW.toFixed(0)} W</WynikGlowny>
+          <WynikGlowny>{fx(result.value.mocRzeczywistaW, 0)} W</WynikGlowny>
           <p className="mt-2 text-small">
             {t("UI-NIEPAN-TEORETYCZNA-SUMA-STRATA", { mocTeoretycznaW: result.value.mocTeoretycznaW.toFixed(0), strataPct: result.value.strataPct.toFixed(1), roznicaMocyPct: result.value.roznicaMocyPct.toFixed(1) })}
           </p>

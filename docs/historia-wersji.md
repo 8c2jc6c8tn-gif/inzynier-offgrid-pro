@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.62.2] — 24.12.2026
+
+Liczby wyników zgodnie z językiem interfejsu (standard 17.13, D215 z rodziny aplikacji). 37 ekranów wypisywało wynik główny wprost z `toFixed` („12.5 W”, „1.25 DC/AC”), więc w polskim i rosyjskim interfejsie liczba miała kropkę zamiast przecinka (teksty przekazywane przez `t()` miały separator poprawny, te wypisane bezpośrednio w JSX nie). Nowy formatownik `fx(x, n)` z `useFormaty()` daje dokładnie `n` miejsc po przecinku, z separatorem języka; użyty w 44 miejscach (m.in. wynik główny „Straty okablowania DC”, „Wind chill”, „COP pompy ciepła”, „UPS krytyczny”, „Dobór pojemności baterii”, lista punktów lokalizacji; „Pomiary na żywo” formatuje przez ten sam hak). Moment dokręcania śrub (`formatujMoment`) nie używa już stałego `pl-PL`: przyjmuje formatownik języka (angielski „4–4.5 N·m”). Nowy test `liczby-w-widoku` skanuje źródła po drzewie składni i zabrania stałego locale oraz `toFixed` wypisanego wprost jako treść JSX.
+
+Wpływ na liczby: brak (te same wartości i liczba miejsc po przecinku; zmienia się tylko zapis: separator i grupowanie tysięcy wg języka, np. „1 234,5” zamiast „1234.5”).
+
 ## [3.62.1] — 24.12.2026
 
 Ciasteczka sesji logowania zawsze z flagami bezpieczeństwa (standard 7.10 pkt 2, wymienione dla tego projektu w `AKTUALIZACJE.md` z 9.12.2026). Dotąd flagi `HttpOnly`, `Secure`, `SameSite=Lax` były podane tylko w opcjach klienta logowania, a przy zapisie ciasteczka (odświeżenie sesji w `proxy.ts`, zapis z akcji serwera) brano opcje przekazane przez bibliotekę, które mogłyby je osłabić. Teraz funkcja `wymusOpcjeCiasteczka` nakłada flagi na każde ciasteczko sesji, a resztę opcji (czas życia, domena) zostawia. Nowe testy: funkcja (nadpisanie słabszych flag, zachowanie `maxAge`, w tym 0 przy wylogowaniu) i `proxy.ts` z ciasteczkiem zapisanym przez bibliotekę bez `HttpOnly` (test pada bez poprawki).

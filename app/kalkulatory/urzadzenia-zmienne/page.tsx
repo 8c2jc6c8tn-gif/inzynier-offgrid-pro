@@ -18,7 +18,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { KLUCZ_URZADZENIA_ZMIENNEGO, WPISY_URZADZENIA_ZMIENNE, etykieta, tlumaczParamsEtykiet } from "@/components/zapotrzebowanie/etykiety-stalych"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 const INLINE_INPUT_KLASY =
   "w-20 min-h-10 rounded-md border border-input bg-background px-2 text-small outline-none transition-colors " +
@@ -48,6 +48,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function UrzadzeniaZmiennePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("urzadzenia-zmienne", STAN_POCZATKOWY)
   const { urzadzenia, plytaIndukcyjnaWybrana, plytaIndukcyjnaMocW, plytaIndukcyjnaCzasMin } = stan
@@ -202,7 +203,7 @@ export default function UrzadzeniaZmiennePage() {
         </p>
       ) : (
         <WerdyktPanel poziom={poziomOstrzezen(result.status)} etykieta={t("UI-URZZMI-ZAPOTRZEBOWANIE-DOBOWE")}>
-          <WynikGlowny>{(energiaLacznaWh / 1000).toFixed(2)} kWh</WynikGlowny>
+          <WynikGlowny>{fx((energiaLacznaWh / 1000), 2)} kWh</WynikGlowny>
           {result.warnings.map((w) => (
             <p key={w.code} className="mt-1 text-small">
               {w.message ?? t(w.i18nKey ?? w.code, tlumaczParamsEtykiet(t, w.params, WPISY_URZADZENIA_ZMIENNE))}

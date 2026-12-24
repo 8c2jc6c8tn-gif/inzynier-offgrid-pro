@@ -12,7 +12,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   mocRocznaBazowaKwh: string
@@ -34,6 +34,7 @@ const KLUCZE_POWIERZCHNI: Record<TypPowierzchniPodSpodem, string> = {
 }
 
 export default function PaneleBifacjalnePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("panele-bifacjalne", STAN_POCZATKOWY)
   const { mocRocznaBazowaKwh, typPowierzchni, dodatkowyUzyskPct } = stan
@@ -121,7 +122,7 @@ export default function PaneleBifacjalnePage() {
         <p className="text-small text-muted-foreground">{t("UI-PANBIF-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasCritical ? "blad" : hasWarning ? "uwaga" : "ok"} etykieta={t("UI-PANBIF-CALKOWITY-ROCZNY-UZYSK")}>
-          <WynikGlowny>{result.value.calkowityUzyskKwh.toFixed(0)} kWh</WynikGlowny>
+          <WynikGlowny>{fx(result.value.calkowityUzyskKwh, 0)} kWh</WynikGlowny>
           <p className="mt-2 text-small">{t("UI-PANBIF-DODATKOWY-UZYSK-TYLNEJ", { dodatkowyUzyskKwh: result.value.dodatkowyUzyskKwh.toFixed(0) })}</p>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>

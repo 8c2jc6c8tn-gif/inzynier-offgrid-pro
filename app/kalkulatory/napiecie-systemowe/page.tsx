@@ -23,7 +23,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { PROG_12V_MAX_W, PROG_48V_MIN_W } from "@/lib/core/modules/baterie/napiecie-systemowe/constants"
 import { DOMYSLNY_SPADEK_DC_PCT } from "@/lib/core/modules/okablowanie/dobor-przekroju-kabla/constants"
 
@@ -140,6 +140,7 @@ const SEKCJA_TYTUL_KLASY = "text-small font-semibold uppercase tracking-wide tex
 const KWOTY = (Object.keys(STAN_POCZATKOWY.ceny) as (keyof CenyStan)[]).map((k) => `ceny.${k}`)
 
 export default function NapiecieSystemowePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const symbol = useSymbolWaluty()
   // Seed całego formularza — persystowany (IndexedDB) pod jednym kluczem, żeby przeładowanie
@@ -486,7 +487,7 @@ export default function NapiecieSystemowePage() {
             <div className="rounded-md border p-3 text-small">
               <p>
                 {t("UI-NAPSYS-SUMA-BAZOWA-CIAGLA", { sumaBazowaW: result.value.jednoczesnosc.sumaBazowaW.toFixed(0), sumaPrzelaczalneWorstCaseW: result.value.jednoczesnosc.sumaPrzelaczalneWorstCaseW.toFixed(0) })}
-                <strong>{result.value.jednoczesnosc.sumaWorstCaseW.toFixed(0)} W</strong>
+                <strong>{fx(result.value.jednoczesnosc.sumaWorstCaseW, 0)} W</strong>
               </p>
               {result.value.jednoczesnosc.limitPodano && (
                 <p className="mt-1">
@@ -594,13 +595,13 @@ export default function NapiecieSystemowePage() {
                   <tr>
                     <td className="text-muted-foreground">{t("UI-NAPSYS-SPADEK-NAPIECIA")}</td>
                     {(["v12", "v24", "v48"] as const).map((k) => (
-                      <td key={k}>{result.value.kable![k].przekrojMm2 > 0 ? `${result.value.kable![k].spadekNapieciaPct.toFixed(2)}%` : "—"}</td>
+                      <td key={k}>{result.value.kable![k].przekrojMm2 > 0 ? `${fx(result.value.kable![k].spadekNapieciaPct, 2)}%` : "—"}</td>
                     ))}
                   </tr>
                   <tr>
                     <td className="text-muted-foreground">{t("UI-NAPSYS-STRATA-ROCZNA")}</td>
                     {(["v12", "v24", "v48"] as const).map((k) => (
-                      <td key={k}>{result.value.kable![k].przekrojMm2 > 0 ? `${result.value.kable![k].strataRocznaKwh.toFixed(1)} kWh` : "—"}</td>
+                      <td key={k}>{result.value.kable![k].przekrojMm2 > 0 ? `${fx(result.value.kable![k].strataRocznaKwh, 1)} kWh` : "—"}</td>
                     ))}
                   </tr>
                 </tbody>

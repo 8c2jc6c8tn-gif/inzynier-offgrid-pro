@@ -11,7 +11,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { MNOZNIK_ZLY_STYK, REZYSTANCJA_DOBRY_STAN_MAX_MOHM, REZYSTANCJA_DOBRY_STAN_MIN_MOHM } from "@/lib/core/modules/pv/straty-zlaczki-mc4/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   rezystancjaZlaczkiMOhm: string
@@ -26,6 +26,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function StratyZlaczkiMc4Page() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("straty-zlaczki-mc4", STAN_POCZATKOWY)
   const { rezystancjaZlaczkiMOhm, liczbaZlaczek, pradA } = stan
@@ -110,7 +111,7 @@ export default function StratyZlaczkiMc4Page() {
         <p className="text-small text-muted-foreground">{t("UI-STRZLAMC4-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasCritical ? "blad" : hasWarning ? "uwaga" : "ok"} etykieta={t("UI-STRZLAMC4-STRATA-CALKOWITA-ZLACZKACH")}>
-          <WynikGlowny>{result.value.strataCalkowitaW.toFixed(1)} W</WynikGlowny>
+          <WynikGlowny>{fx(result.value.strataCalkowitaW, 1)} W</WynikGlowny>
           <p className="mt-2 text-small">{t("UI-STRZLAMC4-STRATA-JEDNA-ZLACZKE", { strataNaZlaczkeW: result.value.strataNaZlaczkeW.toFixed(2) })}</p>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>

@@ -10,7 +10,7 @@ import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { StanPusty } from "@/components/ui/stany"
 import { PomocPola } from "@/components/ui/pomoc"
 import { KLUCZ_URZADZENIA_STANDBY, WPISY_STANDBY, etykieta, tlumaczParamsEtykiet } from "@/components/zapotrzebowanie/etykiety-stalych"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 const INLINE_INPUT_KLASY =
   "w-24 min-h-11 rounded-md border border-input bg-background px-2 text-body outline-none transition-colors " +
@@ -26,6 +26,7 @@ export function KatalogTab({
   onChange: (items: StandbyDeviceItem[]) => void
   result: CalcResult<KatalogUrzadzenResult>
 }) {
+  const { fx } = useFormaty()
   const t = useTranslate()
   function toggleSelected(id: string) {
     onChange(input.items.map((item) => (item.id === id ? { ...item, selected: !item.selected } : item)))
@@ -82,7 +83,7 @@ export function KatalogTab({
         <StanPusty tytul={t("UI-WAMENE-COMKATTAB-ZAZNACZ-PRZYNAJMNIEJ-JEDNO")} />
       ) : (
         <WerdyktPanel poziom={poziomZStatusu(result.status)}>
-          <WynikGlowny>{result.value.sumaW.toFixed(1)} W</WynikGlowny>
+          <WynikGlowny>{fx(result.value.sumaW, 1)} W</WynikGlowny>
           <p className="mt-1 text-small">
             {t("UI-WAMENE-COMKATTAB-KWH-DOBE-KWH", { energiaDobowaKwh: result.value.energiaDobowaKwh.toFixed(2), energiaRocznaKwh: result.value.energiaRocznaKwh.toFixed(0) })}
           </p>

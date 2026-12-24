@@ -10,7 +10,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   napiecieOtwartegoObwoduV: string
@@ -27,6 +27,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function ColdCrankingAmpsPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("cold-cranking-amps", STAN_POCZATKOWY)
   const { napiecieOtwartegoObwoduV, pradRozruchowyA, rezystancjaWewnetrznaMOhm, minimalneNapiecieFalownikaV } = stan
@@ -127,7 +128,7 @@ export default function ColdCrankingAmpsPage() {
           poziom={poziom}
           etykieta={poziom === "ok" ? t("UI-COLCRAAMP-FALOWNIK-UTRZYMA-NAPIECIE") : t("UI-COLCRAAMP-FALOWNIK-WYLACZY")}
         >
-          <WynikGlowny>{result.value.vSagV.toFixed(1)} V</WynikGlowny>
+          <WynikGlowny>{fx(result.value.vSagV, 1)} V</WynikGlowny>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>
       )}

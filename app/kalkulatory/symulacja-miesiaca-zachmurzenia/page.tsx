@@ -11,7 +11,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   pojemnoscUzytecznaKwh: string
@@ -38,6 +38,7 @@ function formatujGodzine(godzinaW24h: number): string {
 }
 
 export default function SymulacjaMiesiacaZachmurzeniaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("symulacja-miesiaca-zachmurzenia", STAN_POCZATKOWY, {
     projekt: { pojemnoscUzytecznaKwh: "pojemnoscUzytecznaKwh", zapotrzebowanieDoboweKwh: "zapotrzebowanieDoboweKwh" },
@@ -176,7 +177,7 @@ export default function SymulacjaMiesiacaZachmurzeniaPage() {
           {!result.value.przetrwaCalyScenariusz && (
             <p className="mt-1 text-small">
               {t("UI-SYMMIEZAC-ABY-PRZETRWAC-BEZ")}
-              <strong>{result.value.energiaBrakujacaKwh.toFixed(1)} kWh</strong> {t("UI-SYMMIEZAC-POJEMNOSCI-BATERII")}
+              <strong>{fx(result.value.energiaBrakujacaKwh, 1)} kWh</strong> {t("UI-SYMMIEZAC-POJEMNOSCI-BATERII")}
             </p>
           )}
           <p className="mt-1 text-small">
