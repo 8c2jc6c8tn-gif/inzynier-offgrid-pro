@@ -207,3 +207,18 @@ Kroki 2–5 powstają od razu **we wszystkich językach minimalnego zestawu proj
 
 [18.10.2026] ✅ DODANO — źródło: inzynier-offgrid-pro (U.4, wpis z 18.10.2026, decyzja D90 właściciela tamtego projektu), decyzja właściciela repo (wariant A). **Minimum czytelności jest tokenem obok limitu, z testem.** Minimum czytelności ilustracji (w projekcie źródłowym `--ikona-min` = 80 px) zapisuje się jako **token CSS obok górnego limitu** (`--ikona-kafel`), a opakowania ilustracji stosują oba (`min-w-(--ikona-min)` obok limitu). Test sprawdza, że token istnieje, ma zapisaną wartość, a opakowania ilustracji go używają. Liczba nie siedzi w opisie ani w komponencie. **Status liczby 80 px:** to **decyzja właściciela projektu źródłowego (D90), wartość z oceny, nie z pomiaru na urządzeniach** — dla innych projektów punkt wyjścia do własnej decyzji, nie norma rodziny. Hipotezy 2 (minimalna grubość kreski, zakaz napisów w ilustracjach) i 3 (próba na prawdziwych telefonach 1×/2×/3×) zostają 🔎, bez zmian.
 
+[10.12.2026] ✅ DOPRECYZOWANO pkt 2 (kreska) — źródło: inzynier-offgrid-pro (U.4, aktualizacja z 18.10.2026), decyzja właściciela repo (przegląd U.4 z 09.12.2026). Wynik, na który czekał pkt 2: minimalna kreska ilustracji to **1 px na minimalnym rozmiarze wyświetlania**, liczona wzorem `viewBox / minimalny_rozmiar` (przy `viewBox 256` i 80 px: 3,2 jednostki), napisy w ilustracjach niedozwolone. Reguła jest pilnowana testem jako **zapadka** (11.9): istniejący dług cienkich kresek i napisów może tylko maleć, bo przerysowywanie nieużywanych ilustracji nie ma sensu. Rozmiary zmierzono w emulatorze (szerokość 320–1180 px, gęstość 1×–3×: ilustracja kafla zawsze 112 albo 128 px; obraz źródłowy 384–600 px wystarcza do 3×). **Próba na prawdziwym telefonie nadal niewykonana** — liczby z emulatora nie są pomiarem na urządzeniu (🔎).
+
+
+## 8.17. Grafiki dostarczone z generatora obrazów: zmierz kanał alfa, nie ufaj podglądowi
+
+[18.10.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 16.10.2026, praca nad maskotką), decyzja właściciela repo (wariant A). Dotyczy każdego projektu, w którym grafiki do UI pochodzą z narzędzi AI (postacie, ilustracje, ikony 3D). Liczby poniżej to **przykłady z jednego projektu i jednego generatora**, nie wartości obowiązkowe.
+
+**Lista kontrolna „zanim grafika trafi do repo”:**
+1. **Alfa jest do zmierzenia.** „Przezroczyste” PNG z generatorów bywają z poświatą w kanale alfa (w projekcie źródłowym postać ≈ 250, tło 5–20 zamiast 0). Sprawdź histogram alfy, nie wygląd.
+2. **Usuwanie tła modelem (np. rembg) nie jest bezpieczne domyślnie** — gubi elementy świecące (konfetti, iskry) i ciemne ubrania na ciemnym tle. Gdy elementy do zachowania mają alfę wyraźnie wyższą niż tło, tańszy i pewniejszy jest **próg alfy** niż model.
+3. **Podgląd zawsze na jasnym tle** — czarne tło ukrywa smugi i poświatę.
+4. **Rozmiar docelowy, nie surowy.** Eksportuj w rozmiarze wynikającym z miejsca użycia i gęstości ekranu (8.16), nie wgrywaj oryginału z generatora (w źródle: 480 px wysokości dla awatara 64–80 px dało ok. 200 KB zamiast 1–2 MB).
+5. **Grafika z generatora nie jest dowodem czytelności** — minimum czytelności i grubość kresek: 8.16.
+
+Opcjonalny playbook dla projektów z maskotką lub postacią: `docs/playbooki-opcjonalne/postacie-i-maskotki-z-generatora.md` (GOD BOOK Y.10).

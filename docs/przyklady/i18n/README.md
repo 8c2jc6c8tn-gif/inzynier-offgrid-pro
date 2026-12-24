@@ -80,3 +80,17 @@ cofaniu się", bo nic nie mergowane bez przejścia przez nią).
 **Kolejność w CI:** `check-i18n-guard.mjs` (szybki), potem `check-i18n-keys.mjs` (buduje program TypeScript, wolniejszy), w jednym kroku `check:i18n-guard` w jobie `quality`.
 
 **Sprawdzenie w runtime (poza skryptem).** Skan statyczny nie widzi przepływu wartości. Przed uznaniem migracji za domkniętą zbierz jednorazowo wyniki silników z istniejących testów (`Warning`, `assumptions`, skróty widżetów) i rozwiń je przez `t()` w każdym języku: brakujący klucz, znaki narodowe w nie-PL i tekst identyczny z PL to sygnały błędu. W źródle taki przebieg wykrył regresję, której skan statyczny nie widział.
+
+## Generator słownika wzorów (17.11, kolejność pracy)
+
+[18.10.2026] Źródło: `inzynier-offgrid-pro` (U.4, wpis z 16.10.2026 i odpowiedź z 18.10.2026), decyzja właściciela repo.
+
+[`generuj-formuly.mjs`](generuj-formuly.mjs) to dosłowna, pełna zawartość skryptu z projektu źródłowego (wersja 3.33.1 tamtego projektu, ok. 220 linii, zależność: `typescript`). Zapisuje w słowniku wzorów kopię literału `formula` z modułu (literał w module jest źródłem prawdy), zamiast ręcznego kopiowania.
+
+- **Uruchomienie:** `node scripts/generuj-formuly.mjs` (samo sprawdzenie, kod wyjścia 1 przy problemie — nadaje się do CI) oraz `--write` (poprawia rozjechane wpisy PL i dodaje brakujące klucze).
+- **Parowanie klucza z literałem** robi na drzewie składni TypeScript, nie wyrażeniami regularnymi; użycie, którego nie umie sparować, zgłasza jako `NIESPARZONY`, nigdy nie pomija po cichu.
+- **Wykrywa:** `DRIFT`, `BRAK` klucza, `NIEUŻYWANY` klucz, `NIESPARZONY`, `BRAK_EN_RU`, `NIEPRZETŁUMACZONY` oraz `ZNAK_STERUJĄCY` — pojedynczy backslash (`"\times"` w TS to TAB i „imes”), którego zwykłe porównanie tekstów nie widzi, bo obie strony przechodzą tę samą obróbkę.
+- **`--write` nie zostawia nieprzetłumaczonego wzoru po cichu:** EN/RU dostają tekst PL ze znacznikiem „⚠ ”, a sprawdzenie nie przechodzi, dopóki znacznik jest.
+- **Specyficzne dla projektu źródłowego — zmień przy kopiowaniu:** ścieżki `lib/core/modules` i `lib/i18n/ui/formuly.ts`, prefiks klucza `UI-FORMULA-`, wyjątek `-STAWKI` (klucze ustawiane dynamicznie z tabeli stawek), dopuszczalne kształty użycia klucza.
+- **Status weryfikacji:** projekt źródłowy sprawdził skrypt na próbie (sztuczny rozjazd, nowy klucz, pojedynczy backslash wykryte; stan wyjściowy 101 kluczy, 0 problemów) i przegląd kodu (9 uwag, poprawione). **Tutaj skryptu nie uruchamiano** — wynik pochodzi z jednego projektu; sprawdź go na własnym słowniku, zanim wpiszesz do CI.
+

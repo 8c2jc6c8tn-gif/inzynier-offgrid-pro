@@ -1,6 +1,6 @@
 # 11 — CI/Deployment
 
-Powiązane: [10 Testy](10-testy.md) · [14 Proces i pamięć](14-proces-i-pamiec.md)
+Powiązane: [10 Testy](10-testy.md) · [14 Proces i pamięć](14-proces-i-pamiec.md) · [21 Diagnostyka awarii](21-diagnostyka-awarii.md) [10.12.2026]
 
 ---
 
@@ -20,17 +20,25 @@ Powiązane: [10 Testy](10-testy.md) · [14 Proces i pamięć](14-proces-i-pamiec
 
 **Reguła.** Zamknięcie nietrywialnej zmiany (nowy moduł, większy refaktoring) wymaga przejścia całego łańcucha: typecheck → testy → build → (jeśli dotyczy UI) weryfikacja w przeglądarce, oraz wpisu w `docs/memory.md` (rozdział 14) jeśli decyzja/pułapka jest warta zapamiętania.
 
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 29.11.2026, D231), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Lokalny zamiennik CI to dokładnie te same kroki co workflow.** Gdy CI nie działa (np. wyczerpany limit), „uruchomiłem testy lokalnie” zwykle znaczy `npm test`, a CI ma więcej kroków (strażniki, build, skrypty z `.github/`). Realny przypadek: strażnik i18n padał na `main` od poprzedniego PR i nikt tego nie zauważył. Reguła: jeden skrypt (np. `npm run ci`) wołany i przez workflow CI, i lokalnie; listy plików w strażnikach sprawdzane pod kątem istnienia pozycji (11.9), żeby usunięcie pliku nie wyłączało strażnika błędem `ENOENT`.
+
+
 ## 11.4. Świadomość dodatkowych branchy narzędziowych
 
 Niektóre narzędzia startowe (np. generatory projektów, buildery wizualne) tworzą własne, dodatkowe branche jako punkt odniesienia dla swoich wdrożeń, poza normalnym przepływem PR-ów zespołu. Przypadkowe usunięcie takiego brancha potrafi zerwać integrację niezależnie od treści commitów w PR-ach zespołu. Jeśli projekt startuje z takiego narzędzia — odnotuj ten fakt w `docs/memory.md` od razu, zanim ktoś (człowiek lub AI) "posprząta" branch wyglądający na nieużywany.
 
 ## 11.5. Skanowanie podatności zależności w CI
 
-[15.09.2026] ✅ DODANO — źródło: właściciel repo, audyt zabezpieczenia sesji (rozdz. 07). **Reguła.** CI uruchamia audyt podatności zależności (`npm audit`/`pnpm audit`/Dependabot albo równoważnik menedżera pakietów z 11.1) na każdym PR, tym samym mechanizmem co lint/typecheck/testy (11.2) — nie tylko ręcznie od czasu do czasu. Podatność o poziomie krytycznym/wysokim w bezpośredniej zależności blokuje merge, chyba że świadomie zaakceptowana i odnotowana (z powodem — np. brak dostępnej łatki, ryzyko nie dotyczy sposobu użycia biblioteki w tym projekcie) w `docs/memory.md`.
+[15.09.2026] ✅ DODANO — źródło: właściciel repo, audyt zabezpieczenia sesji (rozdz. 07). **Reguła.** CI uruchamia audyt podatności zależności (`npm audit`/`pnpm audit`/Dependabot albo równoważnik menedżera pakietów z 11.1) na każdym PR, tym samym mechanizmem co lint/typecheck/testy (11.2) — nie tylko ręcznie od czasu do czasu. Podatność o poziomie krytycznym/wysokim w bezpośredniej zależności blokuje merge, chyba że świadomie zaakceptowana i odnotowana (z powodem — np. brak dostępnej łatki, ryzyko nie dotyczy sposobu użycia biblioteki w tym projekcie) w `docs/memory.md` [10.12.2026: zmienione — w rejestrze decyzji projektu (Biblia), a bez Biblii w `docs/memory.md`; patrz dopisek z tą datą niżej].
 
 **Uzasadnienie.** Ten sam powód co 11.2 — poleganie na tym, że "ktoś kiedyś zauważy" ostrzeżenie w logu instalacji albo w dashboardzie zewnętrznej usługi, zamiast na jawnym, wymuszonym sygnale w CI, systematycznie kończy się tym, że znana, załatana podatność siedzi w produkcji miesiącami.
 
 [16.09.2026] ✅ DOPRECYZOWANO — źródło: właściciel repo, pytanie kontrolne po przeglądzie `docs/przyklady/ci/`. **Dlaczego akurat "bezpośrednia zależność", a nie po prostu wszystko — czy to nie mniej bezpieczne?** Nie mniej bezpieczne — dopasowane do tego, co autor PR-a faktycznie może naprawić od ręki. Podatność w zależności bezpośredniej naprawia się od razu (bump wersji w `package.json`). Podatność w zależności **tranzytywnej** (pociągniętej przez coś innego, z czego korzystasz) często nie da się naprawić samodzielnie — czeka się, aż pakiet pośredni się zaktualizuje, czasem tygodniami. Blokowanie merge za coś, czego nie da się naprawić, to dokładnie ten sam mechanizm, który już uzasadnia wyżej próg `high`/`critical` zamiast wszystkiego: jeśli bramka jest czerwona z powodów poza kontrolą zespołu wystarczająco często, zespół uczy się ją obchodzić/ignorować, zamiast naprawiać to, co faktycznie może naprawić — odwrotny efekt od zamierzonego. **To nie znaczy "ignoruj tranzytywne"** — pokazuj je informacyjnie (nieblokująco) w tym samym uruchomieniu, żeby człowiek mógł je przejrzeć i świadomie zdecydować (aktualizacja, override, eskalacja), zamiast być zablokowanym bez żadnej ścieżki wyjścia. Konkretna implementacja tego rozróżnienia: 11.6, `docs/przyklady/ci/audit-gate.mjs`.
+
+[09.12.2026] ✅ DOPRECYZOWANO — źródło: zero-waste `scripts/audit-gate.mjs` (decyzja D157), przegląd kodu na prośbę właściciela repo. **Świadoma akceptacja podatności jest wąska: po identyfikatorze ogłoszenia (np. `GHSA-xxxx-xxxx-xxxx`), nigdy po nazwie pakietu.** Każdy wpis listy akceptacji ma w komentarzu powód (brak łatki, gdzie pakiet żyje: tylko narzędzia budowania/testów czy kod wysyłany użytkownikowi, skąd pochodzą dane wejściowe), odsyłacz do decyzji i datę przeglądu; wpis znika, gdy łatka staje się dostępna albo zależność bezpośrednia wypada z objętego zakresu. Każde nowe ogłoszenie, także na tym samym pakiecie, znów blokuje bramkę. Akceptacja po nazwie pakietu po cichu przepuszczałaby przyszłe, niezbadane podatności.
+
+[10.12.2026] ✅ ZMIENIONO MIEJSCE WPISU (wariant A) — źródło: zero-waste (U.4, wpis z 23.11.2026, KONFLIKT), decyzja właściciela repo (przegląd U.4 z 09.12.2026). Reguła wyżej i komunikat `docs/przyklady/ci/audit-gate.mjs` odsyłały świadomą akceptację do `docs/memory.md`, który w projekcie z pełną Biblią jest zamkniętym logiem sprzed Biblii (decyzje idą do `rejestr-decyzji.md`). Od teraz: akceptację odnotowuje się **w rejestrze decyzji projektu (Biblia, `rejestr-decyzji.md`), a w projekcie bez Biblii w `docs/memory.md`**. Komunikat bramki w przykładzie zmieniony tak samo. Projekty, które zrobiły to już po swojemu (zero-waste D157), są zgodne.
+
 
 ## 11.6. Przykład referencyjny: CI z dwoma niezależnymi jobami
 
@@ -62,6 +70,9 @@ Niektóre narzędzia startowe (np. generatory projektów, buildery wizualne) two
 
 **Uzasadnienie.** (1) zapobiega powtórce sytuacji "wtyczka porzucona, migracja zablokowana" w innym projekcie rodziny z inną biblioteką bundlerozależną. (2) jest metodologią ogólną — przenosi się na migrację dowolnego frameworka/biblioteki, nie tylko Next.js.
 
+[10.12.2026] ✅ DODANO — źródło: zero-waste (U.4, wpis z 23.11.2026, B-070), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **`@ducanh2912/next-pwa`: `reloadOnOnline: false` jako wymóg.** Domyślne `reloadOnOnline: true` przeładowuje stronę przy każdym zdarzeniu `online`, a zdarzenia `offline`/`online` migoczą w ciągu milisekund przy słabym zasięgu: trwająca nawigacja jest przerywana (`ERR_ABORTED`), a wpisywany formularz przepada. W zero-waste test e2e offline padał w około połowie przebiegów; po zmianie — 8 pełnych przebiegów z rzędu zielonych. Powrót sieci obsługuje kod aplikacji (synchronizacja, kolejki), nie przeładowanie strony. Dotyczy każdego projektu, który wciąż używa tej wtyczki; przy migracji na inną bibliotekę albo własny SW (5.8) sprawdza się analogiczne zachowanie (5.9: żadnego cichego automatycznego przeładowania).
+
+
 ## 11.9. Strażnik reguły "każdy X ma Y" — w CI od dnia wprowadzenia reguły, z listą zapadkową tylko dla starego kodu
 
 [29.09.2026] ✅ DODANO — źródło: inzynier-offgrid-pro (U.4, 26.09 i 29.09.2026), decyzja właściciela repo. Każda reguła typu "każdy ekran ma X / każde pole ma Y / każdy kalkulator ma Z / każda pozycja źródła ma wiersz rejestru" bez mechanicznej kontroli dryfuje w ciągu dni. W jednym projekcie dotyczyło to kolejno: rejestru pokrycia (GOD BOOK N.1 — dwukrotnie przeoczone pozycje), listy modułów strażnika i18n (17.9), rejestru twardych stopów (4.3), pomocy przy polach (8.4/8.12) i narzędzi AI (9.0a).
@@ -76,3 +87,20 @@ Niektóre narzędzia startowe (np. generatory projektów, buildery wizualne) two
 3. Strażnik sprawdza też kompletność własnego zakresu (np. czy każdy katalog modułu jest objęty), zamiast polegać na ręcznie dopisywanej liście objętych modułów (17.9).
 
 **Uzasadnienie.** Lista zapadkowa pozwala wprowadzić regułę do istniejącego projektu bez blokowania pracy ("big bang" na setkach plików), a jednocześnie od pierwszego dnia zatrzymuje powstawanie nowego długu. Bez zakazu dopisywania do listy staje się ona zwykłym `TODO` — miejscem, gdzie nowe naruszenia są legalizowane zamiast naprawiane.
+
+[10.12.2026] ✅ DOPRECYZOWANO pkt 3 — źródło: inzynier-szkieletowy-pro (U.4, wpisy z 29.10.2026 D209/D210 i 29.11.2026 D231), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Po zamknięciu migracji domyślność się odwraca.** Lista „zmigrowanych” plików albo modułów służy stopniowej migracji (17.9); po jej zamknięciu nowe elementy nie są na niej dopisywane i regresja w nich przechodzi CI (realnie: dwa nowe moduły i globalny nagłówek z kilkunastoma polskimi tekstami przy zielonym CI). Od zamknięcia migracji strażnik wylicza zakres sam (np. wszystkie `.tsx` z `useT()`, wszystkie katalogi modułów przez `readdirSync`) i pada, gdy czegoś brakuje, a wyjątek musi być jawny. Każda pozycja listy, która zostaje, jest sprawdzana pod kątem istnienia pliku.
+
+## 11.10. Domena aplikacji: jedna kotwica jako origin, krajowe domeny jako landingi
+
+[10.12.2026] ✅ DODANO — źródło: inzynier-offgrid-pro (U.4, wpis z 20.10.2026, D104) i inzynier-szkieletowy-pro (U.4, wpis z 20.10.2026, D205), decyzja właściciela repo (przegląd U.4 z 09.12.2026). Dane lokalne (IndexedDB), Service Worker, klucze dostępu (passkey, 18.2), adresy powrotu logowania i płatności są przypisane do **origin**. Dwie równorzędne domeny tej samej aplikacji dają dwie osobne bazy z autozapisem, a zmiana domeny po wdrożeniu kosztuje użytkowników ich dane i klucze.
+
+**Lista kontrolna „zanim kupisz domenę”.**
+1. Jedna **kotwica** na aplikację: domena angielska, język domyślny angielski, pozostałe języki w tej samej aplikacji (17.1a); do kotwicy przywiązane dane, logowanie, passkeys i maile transakcyjne.
+2. Domeny krajowe to **landingi reklamowe**: na start przekierowanie 301 na `<kotwica>/<język>` z zachowaniem ścieżki i parametrów `utm_`; osobny landing dopiero przy kampanii; link do kotwicy u góry i na dole strony.
+3. W druku i kodach QR adres ASCII; znaki diakrytyczne tylko w nazwie marki; wersja domeny ze znakiem diakrytycznym (IDN) kupiona i przekierowana.
+4. Kotwica kupiona i zabezpieczona (auto-odnowienie, blokada u rejestratora, 2FA, opłata wieloletnia) **przed** drukiem i publicznym wdrożeniem.
+5. Kolejność dystrybucji: PWA z kotwicy, potem Capacitor (13.4) z tymi samymi adresami `/privacy`, `/support`, `/terms` i plikami powiązania (`assetlinks.json`, `apple-app-site-association`) pod kotwicą.
+6. Strona rodziny aplikacji na bezpiecznej domenie (`.com`; `.io` najwyżej jako przekierowanie, bo jej status jest niepewny).
+7. Przed ustaleniem cen sprawdzić wymogi sklepów (własny system zakupów, prowizja za treści cyfrowe) — mogą zmienić model cen wersji ze sklepu (rozdz. 12). 🔎
+
+**Pułapka: sprawdzanie dostępności przez RDAP.** Liczy się **kod odpowiedzi**, nie treść: 404 = brak wpisu, 200 = zarejestrowana, 429 = ponowić po przerwie i nie oceniać. Odpowiedź 404 też ma ciało JSON (uwagi, regulamin), więc ucięty wynik łatwo wziąć za rekord zajętej domeny. Sprawdza się domeny kontrolne (znana zajęta i znana wolna), a „wolna w rejestrze” to nie „da się kupić” (premium, rezerwacja, rejestracja w międzyczasie) — wiążący jest koszyk rejestratora; kupuje się od razu po sprawdzeniu. Uogólnienie: przy każdym sprawdzaniu stanu przez API sukces czyta się z kodu odpowiedzi, nigdy z obecności ciała.
