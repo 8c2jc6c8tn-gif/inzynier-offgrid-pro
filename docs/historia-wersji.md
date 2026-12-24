@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.64.2] — 24.12.2026
+
+Archiwizacja `docs/memory.md` (GOD BOOK W.7, standard 14.6): 171 sekcji z okresu 25.09–26.11.2026 przeniesionych 1:1 do `docs/memory-archiwum/09…15`, plik aktywny zmniejszony z 431 KB do ok. 61 KB, do Skrótu aktywnego dopisany punkt 10 (pułapki i zasady z archiwizowanego okresu), `INDEKS.md` z listą numerów D# per plik. Dowód bezstratności: rekonstrukcja identyczna co do bajta z oryginałem. Tylko dokumentacja, kod bez zmian.
+
+Wpływ na liczby: brak.
+
 ## [3.64.1] — 24.12.2026
 
 Data i godzina zgodnie z językiem interfejsu (standard 17.13). Cztery miejsca wypisywały znacznik czasu przez `toLocaleString()` albo `toLocaleTimeString()` bez podanego locale, więc format szedł za ustawieniami przeglądarki, a nie za językiem aplikacji: „Pobrano” przy kursach walut (`waluta-wybor`), czas zdarzeń w historii (`historia-zdarzen`) oraz czas próbki i alarmu w „Pomiarach na żywo”. Dodane `formatujDateICzas` i `formatujCzas` w `lib/i18n/liczby.ts` oraz hak `useFormatCzasu()`; test `liczby-w-widoku` zabrania teraz także wywołań `toLocale…String()` bez locale. Przy okazji usunięty jednorazowy skrypt `scripts/migracja-i18n-ui.mjs` (lista zapadkowa tekstów interfejsu jest pusta) i zweryfikowana z kodem lista zadań (14 wpisów oznaczonych jako zrobione).
