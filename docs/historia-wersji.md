@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.0] — 24.12.2026
+
+Narzut na kursie zawsze podnosi przeliczoną kwotę (D112, decyzja właściciela). Dotąd narzut z Ustawień podnosił tylko kwoty przeliczane ze złotych; przy przeliczaniu waluty na złote je obniżał, więc zakup w euro wychodził taniej, im wyższy narzut. Teraz każda kwota wpisana w innej walucie niż waluta rozliczeniowa rośnie o narzut, dokładnie raz, także na ekranach liczących w złotych i pokazujących wynik w innej walucie. Kwota wpisana w walucie rozliczeniowej nie zmienia się. Pole narzutu jest widoczne w Ustawieniach także przy walucie zł, a przeliczenie pod polem kwoty podaje, że zawiera narzut. Udostępnione porównanie paneli w tej samej walucie u nadawcy i odbiorcy nie jest już przeliczane po kursach z różnych dni.
+
+Wpływ na liczby: tylko przy narzucie większym niż 0 i kwotach w innej walucie niż rozliczeniowa. Przykład: 100 € przy kursie 4,30 zł i narzucie 5% to 451,50 zł (wcześniej ok. 409,50 zł). Przy narzucie 0 (domyślnym) bez zmian. Odebrane porównanie paneli w tej samej walucie zachowuje kwoty nadawcy.
+
 ## [3.62.5] — 24.12.2026
 
 Wydajność: ekrany czekające na dane zapisane na urządzeniu pokazują nagłówek od razu. 16 ekranów (Orientacja powierzchni, Tor słońca, Porównywarka paneli, Zima bez sieci, Liczba paneli, Kąt i azymut, Odstęp rzędów, Typ montażu, Wschód–zachód, Złoty środek, Horyzont ze zdjęcia, Analiza zacienienia, Symulacja mrozu, Raport kryzysowy, Magazyn firmy, Agregat jako zapas) zwracało do czasu odczytu projektu i lokalizacji sam szkielet, więc HTML z serwera nie miał tytułu, a pierwszy tekst pojawiał się dopiero po pobraniu i hydratacji całego JS (w pomiarze: ok. 5,4 s na wolnym telefonie wobec ok. 0,8 s na pozostałych ekranach). Nowy komponent `EkranWczytuje` (`components/wzorce/ekran-wczytuje.tsx`) oddaje od razu nawigację, tytuł z „i” i opis, a szkielet tylko pod nimi, w tym samym `<main>` co gotowy ekran (bez przesunięć układu; CLS 0). Pierwszy tekst: 5,4 → 0,8 s. To samo dla `/projekty`, które do tej pory było pustym `<main>`. Test-strażnik: żaden ekran kalkulatora nie zwraca samego szkieletu (`lib/__tests__/ekran-wczytuje.test.tsx`).

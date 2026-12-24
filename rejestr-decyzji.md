@@ -1,6 +1,6 @@
 # Rejestr decyzji — Inżynier Offgrid Pro
 
-**Wersja:** 1.87 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 23.12.2026 | **Status:** Stabilny (rosnący)
+**Wersja:** 1.88 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 24.12.2026 | **Status:** Stabilny (rosnący)
 **Powiązane dokumenty:** `00_Biblia.md`, `docs/memory.md`, `USTALENIA.md` (historyczny, Część II)
 
 TL;DR: D1, D2, D3… — decyzje **strategiczne/fundamentalne** (blokujące wiele innych rzeczy naraz, Krok 4 GOD BOOK), ponumerowane, nigdy nie kasowane, tylko unieważniane jawnie (F.5). **Nie duplikuje `docs/memory.md`**: tam żyje pełna, szczegółowa historia każdej sesji (setki drobnych decyzji implementacyjnych per ekran) — tu tylko decyzje, które zmieniły kierunek/regułę obowiązującą cały projekt. Gdy wpis niżej odsyła do `docs/memory.md`, tam jest pełne uzasadnienie i przykłady.
@@ -465,6 +465,8 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 
 **D111 (23.12.2026) — Prąd zwarciowy baterii liczony z napięcia pełnego naładowania.** Koszt cofnięcia: niski. Odpowiedź właściciela na karcie (wariant A): „Analiza zwarciowa”, „Dobór bezpiecznika DC” i „Detekcja zwarcia e-fuse” pytają o napięcie baterii **przy pełnym naładowaniu** (liczba ogniw × maksymalne napięcie ładowania ogniwa z karty katalogowej, typowo 3,65 V dla LiFePO4, albo napięcie końca ładowania z BMS/falownika), nie o znamionowe — naładowana bateria ma napięcie wyższe, więc prąd zwarciowy I = U/R liczony z napięcia znamionowego był zaniżony, a to błąd w stronę niebezpieczną przy AIC blisko granicy. Pole nie jest już podpięte do „napięcia układu (magazynu)” projektu; ma własną liczbę projektu `napiecieNaladowaniaV` (wspólną dla trzech ekranów). Wzory bez zmian, silniki 1.1.0. Wersja programu 3.62.0.
 
+**D112 (24.12.2026) — Narzut na kursie zawsze podnosi przeliczoną kwotę.** Koszt cofnięcia: niski (`lib/waluta/kwoty-pol.ts`). Odpowiedź właściciela (wariant A): narzut działa jak spread przy zakupie, niezależnie od kierunku przeliczenia; wcześniej kurs „waluty za 1 zł” mnożony przez narzut obniżał kwoty przeliczane na złote. Uzupełnia D107. Narzut liczy się dokładnie raz: na ekranach liczących w PLN kwota wchodzi do obliczeń po tym samym kursie z narzutem, po którym wynik jest pokazywany (`kwotaDoPln`), więc kwota wpisana w walucie roboczej wraca bez zmian. Pole narzutu widoczne w Ustawieniach także przy zł. Zostaje: kurs ręczny innej waluty niż robocza (np. BGN przy zł) wymaga przełączenia waluty w Ustawieniach. Wersja programu 3.63.0.
+
 ## Założenia robocze (F.7 GOD BOOK)
 
 **Z1 (04.09.2026) — przyjęto:** ID modułów (H.2 GOD BOOK, M#) odpowiadają wprost numeracji "Moduł N" już używanej w całym projekcie (1–13), nie nowej, niezależnej numeracji. **Powód:** ta numeracja jest już stabilna, używana w kodzie, dokumentacji i UI od 29.08.2026 — wprowadzenie równoległej numeracji M# byłoby duplikatem, nie nowym bytem. **Na czym się opiera:** cała struktura `docs/rejestr-pokrycia.md`, `lib/pulpit/registry.ts`, `docs/pulpit-i-nawigacja.md`.
@@ -567,3 +569,4 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 | 26.11.2026 | Dodano D109 (rezystancja magazynu, stringi równoległe, strefa wiatrowa i wysokość n.p.m., zużycie paliwa przy 80%, suwaki nachylenia, dni autonomii jako pole liczbowe) — odpowiedzi właściciela na kartach. Wersja 1.84→1.85. |
 | 26.11.2026 | Dodano D110 (domknięcie podpięć do projektu, listy o stałych opcjach) — przegląd pól + odpowiedzi właściciela na kartach. Wersja 1.85→1.86. |
 | 23.12.2026 | Dodano D111 (prąd zwarciowy baterii z napięcia pełnego naładowania, nowa liczba projektu) — odpowiedź właściciela na karcie. Wersja 1.86→1.87. |
+| 24.12.2026 | Dodano D112 (narzut na kursie zawsze podnosi kwotę) — odpowiedź właściciela. Wersja 1.87→1.88. |
