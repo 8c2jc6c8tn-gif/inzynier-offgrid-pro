@@ -46,7 +46,7 @@ export function WyborMetodyCf({ metoda, onChange, t, f }: Props) {
         ))}
       </PoleSelect>
       <details className="text-small">
-        <summary className="cursor-pointer">{t("UI-CF-TABELA-TYTUL")}</summary>
+        <summary className="cursor-pointer pointer-coarse:py-3.5">{t("UI-CF-TABELA-TYTUL")}</summary>
         <p className="mt-2 text-muted-foreground">{t("UI-CF-TABELA-OPIS")}</p>
         <div className="mt-2 overflow-x-auto">
           <table className="w-full text-right">

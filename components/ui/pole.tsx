@@ -155,7 +155,7 @@ export function PoleCheckbox({ label, hint, className, id, ...props }: PoleCheck
     <label
       htmlFor={id}
       className={cn(
-        "flex items-start gap-3 rounded-md border p-3 text-small transition-colors",
+        "flex items-start gap-3 rounded-md border p-3 text-small transition-colors pointer-coarse:min-h-11",
         "hover:not-has-disabled:bg-muted/60",
         "has-disabled:cursor-not-allowed has-disabled:opacity-50",
         className,

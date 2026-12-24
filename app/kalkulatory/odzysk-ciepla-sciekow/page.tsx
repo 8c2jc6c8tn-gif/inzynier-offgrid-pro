@@ -88,7 +88,7 @@ export default function OdzyskCieplaSciekowPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/zasobnik-cwu" className="text-small underline">
+      <Link href="/kalkulatory/zasobnik-cwu" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M6-DWHR-LINK-CWU")}
       </Link>
     </main>

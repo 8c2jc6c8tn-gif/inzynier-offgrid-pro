@@ -94,7 +94,7 @@ export default function GniazdoZapalniczkiPage() {
                 placeholder={t("UI-GNIZAP-NAZWA-URZADZENIA")}
                 value={u.nazwa}
                 onChange={(e) => aktualizuj(u.id, { nazwa: e.target.value })}
-                className="min-h-10 min-w-24 flex-1 rounded-md border border-input bg-background px-2"
+                className="min-h-10 pointer-coarse:min-h-11 min-w-24 flex-1 rounded-md border border-input bg-background px-2"
                 aria-label={t("UI-GNIZAP-NAZWA-URZADZENIE", { p: i + 1 })}
               />
               <input
@@ -103,7 +103,7 @@ export default function GniazdoZapalniczkiPage() {
                 placeholder="W"
                 value={u.mocW || ""}
                 onChange={(e) => aktualizuj(u.id, { mocW: Number(e.target.value) })}
-                className="min-h-10 w-20 rounded-md border border-input bg-background px-2"
+                className="min-h-10 pointer-coarse:min-h-11 w-20 rounded-md border border-input bg-background px-2"
                 aria-label={t("UI-GNIZAP-MOC", { p: u.nazwa || t("UI-GNIZAP-URZADZENIE-N", { n: i + 1 }) })}
               />
               <button

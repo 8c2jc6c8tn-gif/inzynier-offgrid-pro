@@ -78,7 +78,7 @@ export function RekomendacjeTab({
                   placeholder={t("UI-WAMENE-COMREKTAB-KOSZT")}
                   value={m.kosztZakupuZl || ""}
                   onChange={(e) => aktualizujMetode(m.id, { kosztZakupuZl: Number(e.target.value) })}
-                  className="min-h-10 w-24 rounded-md border border-input bg-background px-2"
+                  className="min-h-10 pointer-coarse:min-h-11 w-24 rounded-md border border-input bg-background px-2"
                   aria-label={t("UI-WAMENE-COMREKTAB-KOSZT-ZAKUPU", { p: etykieta(t, KLUCZ_METODY_ODLACZANIA, m.id, def?.label ?? m.id) })}
                 />
                 <WyborWalutyPola waluta={waluta(`porownanieMetod.metody.${m.id}.kosztZakupuZl`)} />
@@ -89,7 +89,7 @@ export function RekomendacjeTab({
                   placeholder={t("UI-WAMENE-COMREKTAB-OSZCZ-ROK")}
                   value={m.rocznaOszczednoscZl || ""}
                   onChange={(e) => aktualizujMetode(m.id, { rocznaOszczednoscZl: Number(e.target.value) })}
-                  className="min-h-10 w-28 rounded-md border border-input bg-background px-2"
+                  className="min-h-10 pointer-coarse:min-h-11 w-28 rounded-md border border-input bg-background px-2"
                   aria-label={t("UI-WAMENE-COMREKTAB-ROCZNA-OSZCZEDNOSC", { p: etykieta(t, KLUCZ_METODY_ODLACZANIA, m.id, def?.label ?? m.id) })}
                 />
                 <WyborWalutyPola waluta={waluta(`porownanieMetod.metody.${m.id}.rocznaOszczednoscZl`)} />

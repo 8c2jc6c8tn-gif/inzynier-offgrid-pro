@@ -34,7 +34,7 @@ const FUNKCJE: { id: FunkcjaPinu; label: string }[] = [
   { id: "wyjscie", label: "UI-PRZPIN-WYJSCIE-CYFROWE" },
 ]
 
-const pole = "min-h-10 rounded-md border border-input bg-background px-2"
+const pole = "min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2"
 const liczba = (v: string) => (v === "" ? null : Number(v))
 
 export default function PrzydzialPinowPage() {

@@ -175,10 +175,10 @@ export default function WplywCzynnikaPage() {
 
       <p className="text-small text-muted-foreground">{t("UI-M6-WPC-NIEBUDOWANE")}</p>
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/obciazenie-cieplne" className="text-small underline">
+        <Link href="/kalkulatory/obciazenie-cieplne" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-WPC-LINK-OBCIAZENIE")}
         </Link>
-        <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline">
+        <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-WPC-LINK-COP")}
         </Link>
       </div>

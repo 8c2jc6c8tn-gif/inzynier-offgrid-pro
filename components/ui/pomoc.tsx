@@ -126,7 +126,7 @@ export function MigawkaInfo({
               aria-selected={zakladka === z}
               onClick={() => setZakladka(z)}
               className={cn(
-                "min-h-8 rounded px-2 text-xs",
+                "min-h-8 pointer-coarse:min-h-11 rounded px-2 text-xs",
                 zakladka === z ? "bg-muted font-semibold" : "text-muted-foreground hover:bg-muted/60",
               )}
             >

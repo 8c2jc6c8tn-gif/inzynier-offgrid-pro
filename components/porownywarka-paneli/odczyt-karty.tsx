@@ -122,7 +122,7 @@ export function OdczytKarty({ idPanelu, nazwaPanelu, onZastosuj }: { idPanelu: s
 
   return (
     <details className="rounded-md border p-3">
-      <summary className="cursor-pointer text-small font-medium">{t("UI-PORP-OCR-TYTUL")}</summary>
+      <summary className="cursor-pointer text-small font-medium pointer-coarse:py-3.5">{t("UI-PORP-OCR-TYTUL")}</summary>
       <div className="mt-3 flex flex-col gap-3">
         <p className="text-caption text-muted-foreground">{t("UI-PORP-OCR-OPIS")}</p>
         <Pole

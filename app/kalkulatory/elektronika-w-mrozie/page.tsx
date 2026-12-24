@@ -30,7 +30,7 @@ const TYPY: { id: TypElektroniki; label: string }[] = [
   { id: "regulator", label: "UI-ELEWMRO-REGULATOR-LADOWANIA-MPPT" },
   { id: "inne", label: "UI-ELEWMRO-INNE" },
 ]
-const pole = "min-h-10 rounded-md border border-input bg-background px-2"
+const pole = "min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2"
 
 export default function ElektronikaWMroziePage() {
   const t = useTranslate()

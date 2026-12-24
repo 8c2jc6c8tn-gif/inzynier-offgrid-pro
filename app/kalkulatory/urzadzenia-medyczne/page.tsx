@@ -122,7 +122,7 @@ export default function UrzadzeniaMedycznePage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/systemy-podtrzymania-zycia" className="text-small underline">
+      <Link href="/kalkulatory/systemy-podtrzymania-zycia" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M12-MED-LINK-SURVIVAL")}
       </Link>
     </main>

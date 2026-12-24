@@ -77,12 +77,12 @@ export default function SystemyPodtrzymaniaZyciaPage() {
             <li key={item.id} className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-muted/60">
               <input
                 type="checkbox"
-                className="h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+                className="pointer-coarse:size-6 h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
                 checked={item.selected}
                 onChange={() => toggleSelected(item.id)}
                 id={`item-${item.id}`}
               />
-              <label htmlFor={`item-${item.id}`} className="flex-1 text-small font-medium">
+              <label htmlFor={`item-${item.id}`} className="flex-1 text-small font-medium pointer-coarse:py-3.5">
                 {nazwa}
                 {def?.defaultPowerW === null && (
                   <span className="block text-caption font-normal text-muted-foreground">

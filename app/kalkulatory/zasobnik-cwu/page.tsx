@@ -164,10 +164,10 @@ export default function ZasobnikCwuPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/zapotrzebowanie-co-cwu" className="text-small underline">
+        <Link href="/kalkulatory/zapotrzebowanie-co-cwu" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ZAS-LINK-E2")}
         </Link>
-        <Link href="/kalkulatory/pompy-cyrkulacyjne" className="text-small underline">
+        <Link href="/kalkulatory/pompy-cyrkulacyjne" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ZAS-LINK-E15")}
         </Link>
       </div>

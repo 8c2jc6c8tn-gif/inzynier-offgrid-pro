@@ -235,7 +235,7 @@ export function UrzadzenieIBos(p: {
 
       {urzadzenie && !mikro && (
         <details className="rounded-lg border p-3">
-          <summary className="cursor-pointer text-small font-medium">{t("UI-PORP-URZ-CENY-TYTUL")}</summary>
+          <summary className="cursor-pointer text-small font-medium pointer-coarse:py-3.5">{t("UI-PORP-URZ-CENY-TYTUL")}</summary>
           <div className="mt-3 flex flex-col gap-3">
             <p className="text-caption text-muted-foreground">{t("UI-PORP-URZ-CENY-OPIS")}</p>
             {CENNIK_BOS.map((poz) => {

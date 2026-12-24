@@ -383,7 +383,7 @@ export default function ZrodlaTelemetriiPage() {
         )}
       </section>
 
-      <Link href="/kalkulatory/tryb-live" className="text-small underline">{t("UI-M13-TEL-LINK-TRYB-LIVE")}</Link>
+      <Link href="/kalkulatory/tryb-live" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">{t("UI-M13-TEL-LINK-TRYB-LIVE")}</Link>
     </main>
   )
 }

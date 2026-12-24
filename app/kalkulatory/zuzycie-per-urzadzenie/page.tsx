@@ -66,7 +66,7 @@ export default function ZuzyciePerUrzadzeniePage() {
       </p>
       <p className="text-small text-muted-foreground">{t("UI-ZUZPERURZ-SEZON-NOTA")}</p>
       <details className="text-small">
-        <summary className="cursor-pointer font-medium">{t("UI-ZUZPERURZ-PRZYKLADOWE-SREDNIE-MOCE")}</summary>
+        <summary className="cursor-pointer font-medium pointer-coarse:py-3.5">{t("UI-ZUZPERURZ-PRZYKLADOWE-SREDNIE-MOCE")}</summary>
         <ul className="mt-2 flex flex-col gap-1 text-muted-foreground">
           {PRZYKLADOWE_URZADZENIA.map((p) => (
             <li key={p.nazwa}>

@@ -129,10 +129,10 @@ export default function GrzalkaCwuPage() {
       />
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/zasobnik-cwu" className="text-small underline">
+        <Link href="/kalkulatory/zasobnik-cwu" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-GRZ-LINK-E17")}
         </Link>
-        <Link href="/kalkulatory/dobor-mocy-falownika" className="text-small underline">
+        <Link href="/kalkulatory/dobor-mocy-falownika" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-GRZ-LINK-FALOWNIK")}
         </Link>
       </div>

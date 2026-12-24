@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.4] — 24.12.2026
+
+Interfejs na telefonie, trzecia partia. (1) **Nagłówek pulpitu** na telefonie (poniżej 640 px) zajmuje 82 px zamiast 190: nazwa programu i jeden rząd ikon (lokalizacja, tryb Live, perspektywy, ustawienia, dzwonek, motyw); podpisy ikon zostają dla czytników ekranu i w podpowiedziach, a nazwa projektu jest w karcie „Mój projekt” tuż pod spodem (na szerszych ekranach nagłówek bez zmian). Karta projektu i odstępy pulpitu są niższe; pierwszy rząd kafli zaczyna się o ok. 190 px wyżej. (2) **Cele dotyku 44 px** na ekranie dotykowym (`pointer: coarse`) w całej aplikacji, wg pomiaru w emulacji iPhone’a 13 na ok. 320 ekranach: wszystkie rozmiary przycisku `Button` (też szerokość), okruszki nad ekranami (były 28 px), linki „zobacz też” i „→” pod wynikami, pola w tabelach i formularzach (były 32–40 px), podsumowania rozwijanych sekcji, zaznaczanie grup kolorów w Ustawieniach, pole wyboru w `PoleCheckbox`. Strażnik w `lib/__tests__/cele-dotyku.test.tsx` pilnuje, żeby nowe pole z `min-h-8/9/10` miało też minimum dla dotyku. Pominięte celowo: moduły pogodowe, pliki zmieniane w otwartych PR #372 i #373, linki w środku zdania (wyjątek WCAG 2.5.8) i przyciski mapy (biblioteka MapLibre).
+
+Wpływ na liczby: brak. Zmiany tylko w wyglądzie i układzie na telefonie.
+
 ## [3.63.3] — 24.12.2026
 
 Naprawy bezpieczeństwa po audycie Y.11, przebieg 5 (B1–B5, D113). (1) **Adres powrotu po logowaniu** przyjmuje wyłącznie ścieżkę w tej aplikacji: odrzuca `\`, znaki sterujące, zbyt długie adresy i powrót na ekran logowania (wcześniej spreparowany link mógł po zalogowaniu kluczem dostępu przenieść na obcą stronę). (2) **Asystent AI ma limity po stronie serwera:** 2000 znaków pytania, 30 pytań na godzinę z jednego adresu i 200 na dobę w całej aplikacji; po wyczerpaniu pokazuje, za ile minut spróbować. Przy utracie połączenia pokazuje błąd zamiast zostawać na „Pytam…”. (3) **`/api/*` bez sesji** zwraca kod 401, a nie przekierowanie na stronę logowania. (4) **Żądania zmieniające do `/api/*`** z obcej strony albo bez podanego pochodzenia są odrzucane (403). (5) Usuwanie konta nie pokazuje surowego tekstu błędu usługi, a rozmiar zdjęcia karty jest liczony z faktycznie odebranych danych. Testy e2e nie zawieszają się już przy zamykaniu serwera i czekają na leniwie wczytywane obrazy pulpitu.

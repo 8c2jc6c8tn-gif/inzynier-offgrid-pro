@@ -89,7 +89,7 @@ export default function RatowanieAkumulatoraMalyPage() {
           <ol className="mt-1 list-decimal pl-5 text-small">
             {result.value.procedury.map((p) => (
               <li key={p.ekran}>
-                <Link href={p.href} className="underline">
+                <Link href={p.href} className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                   {NAZWY_PROCEDUR[p.ekran] ? t(NAZWY_PROCEDUR[p.ekran]!) : p.ekran}
                 </Link>
               </li>

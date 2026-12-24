@@ -228,10 +228,10 @@ export default function OrientacjaPowierzchniPage() {
       )}
 
       <nav className="flex flex-wrap gap-2" aria-label={t("UI-ORIPOW-SASIEDNIE-EKRANY")}>
-        <Link href="/kalkulatory/skaner-dzialki" className="rounded-md border px-3 py-2 text-small hover:bg-muted">
+        <Link href="/kalkulatory/skaner-dzialki" className="rounded-md border px-3 py-2 text-small hover:bg-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-ORIPOW-EKRAN-SKANER-DZIALKI")}
         </Link>
-        <Link href="/kalkulatory/analiza-zacienienia" className="rounded-md border px-3 py-2 text-small hover:bg-muted">
+        <Link href="/kalkulatory/analiza-zacienienia" className="rounded-md border px-3 py-2 text-small hover:bg-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-ORIPOW-EKRAN-ANALIZA-ZACIENIENIA")}
         </Link>
       </nav>

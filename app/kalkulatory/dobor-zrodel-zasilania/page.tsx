@@ -194,13 +194,13 @@ export default function DoborZrodelZasilaniaPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/przesuwanie-zadan" className="text-small underline">
+      <Link href="/kalkulatory/przesuwanie-zadan" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-ZR-LINK-E5")}
       </Link>
-      <Link href="/kalkulatory/hierarchia-ladowania" className="text-small underline">
+      <Link href="/kalkulatory/hierarchia-ladowania" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-ZR-LINK-HIERARCHIA")}
       </Link>
-      <Link href="/kalkulatory/cold-c-rate" className="text-small underline">
+      <Link href="/kalkulatory/cold-c-rate" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-ZR-LINK-COLD")}
       </Link>
     </main>

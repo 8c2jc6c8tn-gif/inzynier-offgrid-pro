@@ -148,7 +148,7 @@ export function UdostepnianiePorownania(p: {
       {blad && <p role="alert" className="text-destructive">{t(`UI-PORP-UDO-BLAD-${blad}`)}</p>}
 
       <details className="rounded-md border p-3">
-        <summary className="cursor-pointer font-medium">{t("UI-PORP-UDO-TYTUL")}</summary>
+        <summary className="cursor-pointer font-medium pointer-coarse:py-3.5">{t("UI-PORP-UDO-TYTUL")}</summary>
         <div className="mt-3 flex flex-col gap-3">
           <p className="text-caption text-muted-foreground">{t("UI-PORP-UDO-OPIS")}</p>
           <div className="flex flex-wrap gap-2">

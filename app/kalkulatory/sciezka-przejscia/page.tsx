@@ -134,7 +134,7 @@ export default function SciezkaPrzejsciaPage() {
             <ul className="mt-2 flex flex-col gap-1">
               {k.ekrany[segment].map((e) => (
                 <li key={e.href}>
-                  <Link className="underline" href={e.href}>
+                  <Link className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href={e.href}>
                     {t(e.label)} →
                   </Link>
                 </li>
@@ -172,7 +172,7 @@ export default function SciezkaPrzejsciaPage() {
             </li>
           ))}
         </ul>
-        <button type="button" className="mt-3 w-fit rounded-md border px-3 py-1 text-small print:hidden" onClick={() => window.print()}>
+        <button type="button" className="mt-3 w-fit rounded-md border px-3 py-1 text-small print:hidden pointer-coarse:min-h-11" onClick={() => window.print()}>
           {t("UI-SCZ-DRUKUJ")}
         </button>
       </WerdyktPanel>

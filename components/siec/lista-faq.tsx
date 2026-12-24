@@ -14,7 +14,7 @@ export function ListaFaq({ pytania }: { pytania: PytanieFaq[] }) {
         <SekcjaAkordeon key={p.id} tytul={t(p.pytanie)}>
           <p className="text-small">{t(p.odpowiedz)}</p>
           {p.link && (
-            <Link className="mt-2 inline-block text-small underline" href={p.link.href}>
+            <Link className="mt-2 inline-block text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href={p.link.href}>
               {t(p.link.etykieta)} →
             </Link>
           )}

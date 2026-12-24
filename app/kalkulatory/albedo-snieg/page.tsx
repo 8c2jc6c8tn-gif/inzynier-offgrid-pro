@@ -106,10 +106,10 @@ export default function AlbedoSniegPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/panele-bifacjalne" className="text-small underline">
+      <Link href="/kalkulatory/panele-bifacjalne" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M7-ALBS-LINK-BIFACJALNE")}
       </Link>
-      <Link href="/kalkulatory/snieg-na-pv" className="text-small underline">
+      <Link href="/kalkulatory/snieg-na-pv" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M7-ALBS-LINK-SNIEG")}
       </Link>
     </main>

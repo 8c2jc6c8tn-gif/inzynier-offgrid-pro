@@ -22,7 +22,7 @@ const STATUSY: { id: AuditItemStatus; label: string }[] = [
   { id: "critical", label: "UI-AUDPOZ-STATUS-CRITICAL" },
 ]
 
-const pole = "min-h-10 rounded-md border border-input bg-background px-2"
+const pole = "min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2"
 
 export default function AudytPozarowyPage() {
   const t = useTranslate()

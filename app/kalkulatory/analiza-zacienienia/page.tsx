@@ -214,7 +214,7 @@ export default function AnalizaZacienieniaPage() {
 
       {!w.odniesienie ? (
         <StanPusty tytul={t("UI-ANAZAC-NAJPIERW-ZBIERZ-MODEL")}>
-          <Link href="/kalkulatory/skaner-dzialki" className="underline">
+          <Link href="/kalkulatory/skaner-dzialki" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
             {t("UI-ANAZAC-SKANER-DZIALKI")}
           </Link>
         </StanPusty>
@@ -434,10 +434,10 @@ export default function AnalizaZacienieniaPage() {
       )}
 
       <nav className="flex flex-wrap gap-2" aria-label={t("UI-ANAZAC-SASIEDNIE-EKRANY")}>
-        <Link href="/kalkulatory/skaner-dzialki" className="rounded-md border px-3 py-2 text-small hover:bg-muted">
+        <Link href="/kalkulatory/skaner-dzialki" className="rounded-md border px-3 py-2 text-small hover:bg-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-ANAZAC-EKRAN-SKANER-DZIALKI")}
         </Link>
-        <Link href="/kalkulatory/orientacja-powierzchni" className="rounded-md border px-3 py-2 text-small hover:bg-muted">
+        <Link href="/kalkulatory/orientacja-powierzchni" className="rounded-md border px-3 py-2 text-small hover:bg-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-ANAZAC-EKRAN-ORIENTACJA-POWIERZCHNI")}
         </Link>
       </nav>

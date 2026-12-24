@@ -156,7 +156,7 @@ export default function MagazynFirmyPage() {
             pomoc={<PomocPola ekran="magazyn-firmy" pole="zyskKwh" />}
           />
         </div>
-        <Link className="text-small underline" href="/kalkulatory/pv-w-firmie">
+        <Link className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/pv-w-firmie">
           {t("UI-BESS-L-NADWYZKA")}
         </Link>
       </section>
@@ -198,7 +198,7 @@ export default function MagazynFirmyPage() {
           onChange={(e) => ustaw({ mocowaKwh: e.target.value })}
           pomoc={<PomocPola ekran="magazyn-firmy" pole="energiaMocowa" />}
         />
-        <Link className="text-small underline" href="/kalkulatory/oplata-mocowa">
+        <Link className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/oplata-mocowa">
           {t("UI-BESS-L-MOCOWA")}
         </Link>
       </section>
@@ -224,7 +224,7 @@ export default function MagazynFirmyPage() {
           onChange={(e) => ustaw({ mocUmowna: e.target.value })}
           pomoc={<PomocPola ekran="magazyn-firmy" pole="mocUmowna" />}
         />
-        <Link className="text-small underline" href="/kalkulatory/moc-umowna">
+        <Link className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/moc-umowna">
           {t("UI-BESS-L-MOC-UMOWNA")}
         </Link>
       </section>

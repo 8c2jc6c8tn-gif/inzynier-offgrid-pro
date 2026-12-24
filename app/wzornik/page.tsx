@@ -51,7 +51,7 @@ export default function WzornikPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 text-sm">
-        <Link href="/" className="hover:underline">
+        <Link href="/" className="hover:underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-WZO-PULPIT")}
         </Link>
         <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">

@@ -34,7 +34,7 @@ const PRIORYTETY: { id: PriorytetOdbiornika; label: string }[] = [
   { id: 3, label: "UI-STRZAM-KOMFORT" },
 ]
 
-const pole = "min-h-10 rounded-md border border-input bg-background px-2"
+const pole = "min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2"
 const liczba = (v: string) => (v === "" ? null : Number(v))
 
 export default function StrategiaZamarzaniePage() {

@@ -39,7 +39,7 @@ export function WalutaWybor() {
       <label className="flex flex-col gap-1 text-small">
         {t("UI-WAL-WYBOR")}
         <select
-          className="min-h-9 rounded-md border bg-background px-2"
+          className="min-h-9 pointer-coarse:min-h-11 rounded-md border bg-background px-2"
           value={kod}
           onChange={(e) => czyKodWaluty(e.target.value) && zapiszPreferencje({ ...stan.preferencja, kod: e.target.value })}
         >
@@ -55,7 +55,7 @@ export function WalutaWybor() {
         {t("UI-WAL-NARZUT")}
         <input
           inputMode="decimal"
-          className="min-h-9 rounded-md border bg-background px-2"
+          className="min-h-9 pointer-coarse:min-h-11 rounded-md border bg-background px-2"
           defaultValue={narzutProc}
           onBlur={(e) => {
             const n = Number(e.target.value.replace(",", "."))
@@ -71,7 +71,7 @@ export function WalutaWybor() {
             {t("UI-WAL-KURS-RECZNY", { waluta: kod })}
             <input
               inputMode="decimal"
-              className="min-h-9 rounded-md border bg-background px-2"
+              className="min-h-9 pointer-coarse:min-h-11 rounded-md border bg-background px-2"
               defaultValue={reczne[kod] ?? ""}
               key={kod}
               onBlur={(e) => ustawReczny(e.target.value)}

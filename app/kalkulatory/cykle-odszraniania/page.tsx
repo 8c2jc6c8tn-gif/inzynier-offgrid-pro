@@ -128,7 +128,7 @@ export default function CykleOdszranianiaPage() {
 
       <SekcjaDefrostSezon mocDefrostuKw={liczba(stan.mocDefrostu)} />
 
-      <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline">
+      <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M6-CYK-LINK-E5")}
       </Link>
     </main>
