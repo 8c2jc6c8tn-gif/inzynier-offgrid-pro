@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.5] — 24.12.2026
+
+Tylko dokumentacja: decyzja D114 (raporty błędów w pełnym zakresie, baza na własnym serwerze VPS) i przekazanie prac kolejnej sesji w `docs/przekazanie-diagnostyka-awarii.md`. W działaniu aplikacji nic się nie zmienia; diagnostyka nie jest jeszcze wdrożona.
+
+Wpływ na liczby: brak.
+
 ## [3.63.4] — 24.12.2026
 
 Ekran „Uziemienie małej instalacji” (M12/E38) mówi do właściciela jachtu właściwymi słowami. Krytyczne ostrzeżenie o podwójnym połączeniu N–PE ma osobny tekst dla jachtu (keja, kadłub, metalowe części jachtu) zamiast słupka, kampera, podwozia i karoserii; tekst dla kampera nie wspomina już o jachcie. Tak samo dopasowane: opis pętli zwarcia, schemat i zdanie o samym połączeniu z ziemią (na jachcie: z wodą). PL/EN/RU. Kody i poziomy ostrzeżeń bez zmian; kalkulator 1.3.1.
