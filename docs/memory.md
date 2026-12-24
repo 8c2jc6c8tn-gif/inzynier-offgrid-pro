@@ -3074,3 +3074,7 @@ Kursy w `useKursyWalut` i `KursOd` są **bez** narzutu; narzut dokładają tylko
 ## Audyt Y.11, przebieg 5 (24.12.2026)
 
 Raport: `docs/audyt-zgodnosci-kodu.md`. Pięć nowych naruszeń bezpieczeństwa (B1–B5), naprawione w 3.63.3 (D113). **Nowe `/api/*` z POST:** działa tylko z nagłówkiem `Origin` własnej strony — `curl` i testy muszą go podać. **Pułapka:** sprawdzenie `startsWith("/") && !startsWith("//")` nie chroni przed obcym adresem — `new URL("/\\host", origin)` i `"/<tab>/host"` dają host `host`; adres powrotu trzeba rozwiązać względem stałego originu i porównać origin (7.10 pkt 5). **Korekta zapisu:** asystent czatowy nie miał limitu wywołań, choć lista zadań tak twierdziła; limiter jest tylko w `app/api/odczyt-karty/route.ts`.
+
+## Diagnostyka awarii: decyzja i przekazanie (24.12.2026, D114)
+
+Status 21.11 nadal `niewdrożone`, kodu brak. Zacząć od `docs/przekazanie-diagnostyka-awarii.md`. **Pułapka:** po włączeniu Supabase `proxy.ts` zwraca 401 dla każdego `/api/*` bez sesji, więc endpoint raportów wymaga wyjątku przed sprawdzaniem sesji. Szczegóły serwera nie trafiają do repo (publiczne).
