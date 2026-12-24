@@ -4,9 +4,10 @@ import Link from "next/link"
 import { useMemo } from "react"
 import { calculateBilansMiesieczny } from "@/lib/core/modules/siec/bilans-miesieczny/calculator"
 import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { poziomWerdyktu } from "@/components/siec/wspolne"
@@ -26,7 +27,13 @@ export default function ZimaBezSieciPage() {
     const w = wejscieBilansu(pv, zuzycie, "wyspa")
     return w ? calculateBilansMiesieczny(w) : null
   }, [pv, zuzycie])
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-ZIMA-TYTUL")} ekran="zima-bez-sieci" href="/kalkulatory/zima-bez-sieci">
+        {t("UI-ZIMA-OPIS")}
+      </EkranWczytuje>
+    )
+  }
   const v = result?.value ?? null
 
   return (

@@ -7,8 +7,9 @@ import { SekcjaDanychNaslonecznienia } from "@/components/lokalizacja/sekcja-dan
 import { Button } from "@/components/ui/button"
 import { Pole } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WerdyktPanel, poziomZStatusu } from "@/components/werdykt"
 import { ZalozeniaLista } from "@/components/zalozenia-lista"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -80,7 +81,13 @@ export default function OrientacjaPowierzchniPage() {
   const ustawReczna = (i: number, z: Partial<PowierzchniaRecznaSeed>) =>
     setStan((s) => ({ ...s, reczne: s.reczne.map((r, j) => (j === i ? { ...r, ...z } : r)) }))
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-ORIPOW-BRYLA-BUDYNKU-ORIENTACJA")} ekran="orientacja-powierzchni" href="/kalkulatory/orientacja-powierzchni">
+        {t("UI-ORIPOW-KAZDA-SCIANA-POLAC")}
+      </EkranWczytuje>
+    )
+  }
 
   const r = aktualny ? wynik.r : null
   const ranking = r ? [...r.value.powierzchnie].sort((a, b) => b.wskaznikProcent - a.wskaznikProcent) : []

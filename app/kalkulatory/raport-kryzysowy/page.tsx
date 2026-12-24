@@ -7,9 +7,10 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Pole } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
 import { KLUCZE_MIESIECY } from "@/components/siec/zuzycie-miesieczne"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { KWOTY_EKRANOW } from "@/lib/waluta/kwoty-ekranow"
 import { useOdczytDraftu, usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -57,7 +58,13 @@ export default function RaportKryzysowyPage() {
     [e1.dane, symulacja, e2.dane, e4.dane, e12.dane, panele],
   )
 
-  if (!(e1.wczytano && e2.wczytano && e4.wczytano && e12.wczytano)) return <StanLadowania linie={6} />
+  if (!(e1.wczytano && e2.wczytano && e4.wczytano && e12.wczytano)) {
+    return (
+      <EkranWczytuje tytul={t("UI-M7-RAPORT-TYTUL")} ekran="raport-kryzysowy" href="/kalkulatory/raport-kryzysowy">
+        {t("UI-M7-RAPORT-OPIS")}
+      </EkranWczytuje>
+    )
+  }
 
   const { symulacja: sym, deficyty: def, blackout, wspolczynnik: wsp } = raport
   const nazwaSkladowej = (id: string) => t(`UI-M7-WSP-SK-${id.toUpperCase()}`)

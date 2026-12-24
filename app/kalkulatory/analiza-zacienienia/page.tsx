@@ -12,6 +12,7 @@ import { Pole } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
 import { StanLadowania, StanPusty } from "@/components/ui/stany"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WerdyktPanel } from "@/components/werdykt"
 import { ZalozeniaLista } from "@/components/zalozenia-lista"
 import { useOdczytDraftu, usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -191,7 +192,18 @@ export default function AnalizaZacienieniaPage() {
     .filter((x) => x.pod)
     .sort((a, b) => a.pod!.obecnie.strataRocznaProcent - b.pod!.obecnie.strataRocznaProcent)[0]
 
-  if (!wczytano || !tmy.wczytano) return <StanLadowania linie={6} />
+  if (!wczytano || !tmy.wczytano) {
+    return (
+      <EkranWczytuje
+        tytul={t("UI-ANAZAC-ANALIZA-ZACIENIENIA")}
+        ekran="analiza-zacienienia"
+        parametry={{ tau: PRZEPUSZCZALNOSC_KORONY_BEZLISTNEJ * 100 }}
+        href="/kalkulatory/analiza-zacienienia"
+      >
+        {t("UI-ANAZAC-KAZDEJ-GODZINY-ROKU")}
+      </EkranWczytuje>
+    )
+  }
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-6 p-6">

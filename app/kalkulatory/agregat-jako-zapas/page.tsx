@@ -9,9 +9,10 @@ import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
 import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Pole, PoleCheckbox } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import {
@@ -68,7 +69,13 @@ export default function AgregatJakoZapasPage() {
       }),
     [deficyt, stan, waluty.stanRoboczy.cena],
   )
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-AGZ-TYTUL")} ekran="agregat-jako-zapas" href="/kalkulatory/agregat-jako-zapas" szerokosc="max-w-md">
+        {t("UI-AGZ-OPIS")}
+      </EkranWczytuje>
+    )
+  }
   const poziom = poziomWerdyktu(result.status, result.warnings)
 
   return (

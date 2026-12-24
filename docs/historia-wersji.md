@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.62.5] — 24.12.2026
+
+Wydajność: ekrany czekające na dane zapisane na urządzeniu pokazują nagłówek od razu. 16 ekranów (Orientacja powierzchni, Tor słońca, Porównywarka paneli, Zima bez sieci, Liczba paneli, Kąt i azymut, Odstęp rzędów, Typ montażu, Wschód–zachód, Złoty środek, Horyzont ze zdjęcia, Analiza zacienienia, Symulacja mrozu, Raport kryzysowy, Magazyn firmy, Agregat jako zapas) zwracało do czasu odczytu projektu i lokalizacji sam szkielet, więc HTML z serwera nie miał tytułu, a pierwszy tekst pojawiał się dopiero po pobraniu i hydratacji całego JS (w pomiarze: ok. 5,4 s na wolnym telefonie wobec ok. 0,8 s na pozostałych ekranach). Nowy komponent `EkranWczytuje` (`components/wzorce/ekran-wczytuje.tsx`) oddaje od razu nawigację, tytuł z „i” i opis, a szkielet tylko pod nimi, w tym samym `<main>` co gotowy ekran (bez przesunięć układu; CLS 0). Pierwszy tekst: 5,4 → 0,8 s. To samo dla `/projekty`, które do tej pory było pustym `<main>`. Test-strażnik: żaden ekran kalkulatora nie zwraca samego szkieletu (`lib/__tests__/ekran-wczytuje.test.tsx`).
+
+Wpływ na liczby: brak. Zmiany tylko w kolejności pojawiania się treści przy ładowaniu.
+
 ## [3.62.4] — 24.12.2026
 
 Wydajność pierwszego ładowania pulpitu (przegląd wydajności, pomiar na buildzie produkcyjnym w emulacji iPhone’a 13, łącze „wolne 4G” 1,6 Mb/s, procesor spowolniony ×4). Trzy znaleziska: (1) **kafle pulpitu ładowały pełne obrazy Boba 600×900 (88–178 KB każdy, razem ok. 2 MB), choć wyświetlają tylko górny kwadrat ≤ 128 px**; teraz kafel używa lekkiej kopii 384×384 (`modul-NN-kafel.webp`, 25–51 KB, razem ok. 0,6 MB; generator `scripts/generuj-obrazy-kafli.py`, test-strażnik `lib/pulpit/__tests__/obrazy-kafli.test.ts`), pełne obrazy zostają dla banera strony modułu; (2) **cztery rodziny czcionek miały preload na każdej stronie**, a domyślna jest tylko Inter — pozostałe trzy (Source Sans, Roboto, Lato) ładują się dopiero po wybraniu w Ustawieniach (oszczędność ok. 180 KB na każdej stronie); (3) **pulpit „skakał” po hydratacji** (CLS 0,42): nazwa projektu w nagłówku i karta „Mój projekt” pojawiały się dopiero po odczycie z pamięci urządzenia i spychały kafle w dół; teraz miejsce jest zarezerwowane (CLS 0,02). Pomiar pulpitu: największy element (LCP) 4,4 → 2,2 s, zdarzenie load 15 → 7 s, czcionki 10 plików/311 KB → 2 pliki/130 KB.
