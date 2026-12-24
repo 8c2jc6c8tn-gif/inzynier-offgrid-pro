@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.4] — 24.12.2026
+
+Archiwizacja `docs/memory.md` (GOD BOOK W.7, standard 14.6): 171 sekcji z okresu 25.09–26.11.2026 przeniesionych 1:1 do `docs/memory-archiwum/09…15`, plik aktywny zmniejszony z 431 KB do ok. 61 KB, do Skrótu aktywnego dopisany punkt 10 (pułapki i zasady z archiwizowanego okresu), `INDEKS.md` z listą numerów D# per plik. Dowód bezstratności: rekonstrukcja identyczna co do bajta z oryginałem. Tylko dokumentacja, kod bez zmian.
+
+Wpływ na liczby: brak.
+
 ## [3.63.3] — 24.12.2026
 
 Naprawy bezpieczeństwa po audycie Y.11, przebieg 5 (B1–B5, D113). (1) **Adres powrotu po logowaniu** przyjmuje wyłącznie ścieżkę w tej aplikacji: odrzuca `\`, znaki sterujące, zbyt długie adresy i powrót na ekran logowania (wcześniej spreparowany link mógł po zalogowaniu kluczem dostępu przenieść na obcą stronę). (2) **Asystent AI ma limity po stronie serwera:** 2000 znaków pytania, 30 pytań na godzinę z jednego adresu i 200 na dobę w całej aplikacji; po wyczerpaniu pokazuje, za ile minut spróbować. Przy utracie połączenia pokazuje błąd zamiast zostawać na „Pytam…”. (3) **`/api/*` bez sesji** zwraca kod 401, a nie przekierowanie na stronę logowania. (4) **Żądania zmieniające do `/api/*`** z obcej strony albo bez podanego pochodzenia są odrzucane (403). (5) Usuwanie konta nie pokazuje surowego tekstu błędu usługi, a rozmiar zdjęcia karty jest liczony z faktycznie odebranych danych. Testy e2e nie zawieszają się już przy zamykaniu serwera i czekają na leniwie wczytywane obrazy pulpitu.
