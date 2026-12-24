@@ -14,7 +14,7 @@ export function ProjektWNawigacji({ className, rezerwujMiejsce = false }: { clas
   const t = useTranslate()
   const lista = useListaProjektow()
   const projekt = useAktywnyProjekt()
-  if (!lista) return rezerwujMiejsce ? <span aria-hidden="true" className="block h-[1.45em] text-small" /> : null
+  if (!lista) return rezerwujMiejsce ? <span aria-hidden="true" className="block h-[1.45em] text-small pointer-coarse:h-11" /> : null
   if (!projekt) return null
   return (
     <Link href="/projekty" className={className ?? "inline-flex w-fit items-center text-xs text-muted-foreground hover:text-foreground hover:underline pointer-coarse:min-h-11"}>

@@ -2,11 +2,17 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
-## [3.63.2] — 24.12.2026
+## [3.63.3] — 24.12.2026
 
 Naprawy bezpieczeństwa po audycie Y.11, przebieg 5 (B1–B5, D113). (1) **Adres powrotu po logowaniu** przyjmuje wyłącznie ścieżkę w tej aplikacji: odrzuca `\`, znaki sterujące, zbyt długie adresy i powrót na ekran logowania (wcześniej spreparowany link mógł po zalogowaniu kluczem dostępu przenieść na obcą stronę). (2) **Asystent AI ma limity po stronie serwera:** 2000 znaków pytania, 30 pytań na godzinę z jednego adresu i 200 na dobę w całej aplikacji; po wyczerpaniu pokazuje, za ile minut spróbować. Przy utracie połączenia pokazuje błąd zamiast zostawać na „Pytam…”. (3) **`/api/*` bez sesji** zwraca kod 401, a nie przekierowanie na stronę logowania. (4) **Żądania zmieniające do `/api/*`** z obcej strony albo bez podanego pochodzenia są odrzucane (403). (5) Usuwanie konta nie pokazuje surowego tekstu błędu usługi, a rozmiar zdjęcia karty jest liczony z faktycznie odebranych danych. Testy e2e nie zawieszają się już przy zamykaniu serwera.
 
 Wpływ na liczby: brak.
+
+## [3.63.2] — 24.12.2026
+
+Cele dotyku na telefonie, część druga (po 3.62.3). Na ekranie dotykowym (`pointer: coarse`) mają teraz 44 px: linki menu pulpitu (były 31 px), nazwa projektu w nagłówku i link „Projekty i porównanie” na pulpicie (były 19 px), przycisk motywu (32 px, w zawijanym nagłówku ściskał się do 31 px), przyciski „↑ ↓ Ukryj/Pokaż” kafli w Ustawieniach (28 px) oraz linki „Ekran 1/Ekran 2” w pustym stanie danych nasłonecznienia (24 px). Na myszy bez zmian. Pomiar: Playwright, emulacja iPhone’a 13, elementy `a`, `button`, `select` niższe lub węższe niż 40 px.
+
+Wpływ na liczby: brak. Zmiany tylko w wyglądzie przy obsłudze dotykiem.
 
 ## [3.63.1] — 24.12.2026
 

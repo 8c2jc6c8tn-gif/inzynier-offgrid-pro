@@ -151,4 +151,4 @@ Stan kodu: `main` @ `fe6d96b3` (3.63.0). Rejestr świadomych wyjątków — pust
 
 **Do decyzji właściciela:** (1) naprawa B1–B5 jednym PR: **A (rekomendacja)** teraz, **B** dopiero przy podłączaniu Supabase; (2) limity asystenta (B2): propozycja wyjściowa jak przy odczycie kart (200 wywołań na dobę w całej aplikacji) i liczba pytań na godzinę z adresu do ustalenia.
 
-**[24.12.2026, dopisek] B1–B5 naprawione w wersji 3.63.2 (D113, wariant A).** Testy: `safe-redirect.test.ts`, `bramka-logowania.test.ts` (sekcja `/api/*`), `pytaj-asystenta-limity.test.ts`, `odczyt-karty/__tests__/route.test.ts`. Zostaje: jawny token CSRF z 18.5 przy włączaniu kont (lista zadań).
+**[24.12.2026, dopisek] B1–B5 naprawione w wersji 3.63.3 (D113, wariant A).** Testy: `safe-redirect.test.ts`, `bramka-logowania.test.ts` (sekcja `/api/*`), `pytaj-asystenta-limity.test.ts`, `odczyt-karty/__tests__/route.test.ts`. Zostaje: jawny token CSRF z 18.5 przy włączaniu kont (lista zadań).
