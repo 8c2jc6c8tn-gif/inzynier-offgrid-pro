@@ -8,6 +8,7 @@ import {
   ADRES,
   czekajNaSw,
   konfiguracjaSw,
+  stanObrazow,
   przegladarka,
   uruchomSerwer,
   zatrzymaj,
@@ -75,9 +76,7 @@ test('unknown URL offline shows our not-found page', async () => {
 
 test('dashboard images and the manifest work offline', async () => {
   await page.goto(ADRES + '/', { waitUntil: 'load' })
-  const obrazy = await page.evaluate(() =>
-    [...document.images].map((img) => ({ src: img.currentSrc, ok: img.complete && img.naturalWidth > 0 })),
-  )
+  const obrazy = await stanObrazow(page)
   assert.ok(obrazy.length > 0, 'no images on the dashboard')
   assert.deepEqual(obrazy.filter((o) => !o.ok), [])
   const status = await page.evaluate(() => fetch('/manifest.webmanifest').then((r) => r.status))
