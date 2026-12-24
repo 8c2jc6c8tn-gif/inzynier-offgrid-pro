@@ -8,7 +8,8 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { createAnthropicClient } from "@/lib/adapters/ai/client"
 import { isAiConfigured } from "@/lib/adapters/ai/config"
-import { utworzLimiterOdczytu } from "@/lib/ai/odczyt-karty/limit"
+import { wczytajCialoZLimitem } from "@/lib/adapters/cialo-zadania"
+import { kluczKlienta, utworzLimiterOdczytu } from "@/lib/ai/odczyt-karty/limit"
 import { MAKS_BAJTOW_PLIKU, wykonajOdczytBezpiecznie, type BladOdczytu } from "@/lib/ai/odczyt-karty/wykonaj"
 
 const limiter = utworzLimiterOdczytu()
@@ -32,12 +33,11 @@ const blad = (bladKey: BladApi, extra?: { ponowZaSekund: number }) => NextRespon
 export async function POST(request: NextRequest) {
   if (!isAiConfigured()) return blad("UI-PORP-OCR-BLAD-NIESKONFIGUROWANY")
 
-  const deklarowana = Number(request.headers.get("content-length") ?? 0)
-  if (deklarowana > MAKS_BAJTOW_PLIKU + 64 * 1024) return blad("UI-PORP-OCR-BLAD-ZA-DUZY")
-
   let forma: FormData
   try {
-    forma = await request.formData()
+    const cialo = await wczytajCialoZLimitem(request, MAKS_BAJTOW_PLIKU + 64 * 1024)
+    if (!cialo) return blad("UI-PORP-OCR-BLAD-ZA-DUZY")
+    forma = await new Response(cialo, { headers: { "content-type": request.headers.get("content-type") ?? "" } }).formData()
   } catch {
     return blad("UI-PORP-OCR-BLAD-PUSTY-PLIK")
   }
@@ -46,8 +46,7 @@ export async function POST(request: NextRequest) {
   if (!(plik instanceof File) || plik.size === 0) return blad("UI-PORP-OCR-BLAD-PUSTY-PLIK")
   if (plik.size > MAKS_BAJTOW_PLIKU) return blad("UI-PORP-OCR-BLAD-ZA-DUZY")
 
-  const klucz = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "nieznany"
-  const limit = limiter.sprobuj(klucz)
+  const limit = limiter.sprobuj(kluczKlienta(request.headers))
   if (!limit.ok) return blad("UI-PORP-OCR-BLAD-LIMIT", { ponowZaSekund: limit.ponowZaSekund })
 
   const wynik = await wykonajOdczytBezpiecznie(createAnthropicClient(), {

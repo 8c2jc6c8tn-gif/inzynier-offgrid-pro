@@ -32,10 +32,17 @@ export function utworzLimiter(maks: number, oknoMs: number, teraz: () => number 
   }
 }
 
-/** Dwa limity naraz: odczyt przechodzi, tylko gdy mieści się w obu (zużycie globalne liczy się dopiero po przejściu limitu klucza). */
-export function utworzLimiterOdczytu(teraz: () => number = Date.now): Limiter {
-  const naKlucz = utworzLimiter(LIMIT_NA_KLUCZ.maks, LIMIT_NA_KLUCZ.oknoMs, teraz)
-  const globalny = utworzLimiter(LIMIT_GLOBALNY.maks, LIMIT_GLOBALNY.oknoMs, teraz)
+type Progi = { maks: number; oknoMs: number }
+
+/** Client address for the per-address limit. */
+export function kluczKlienta(naglowki: Headers): string {
+  return naglowki.get("x-forwarded-for")?.split(",")[0]?.trim() || naglowki.get("x-real-ip") || "nieznany"
+}
+
+/** Dwa limity naraz: wywołanie przechodzi, tylko gdy mieści się w obu (zużycie globalne liczy się dopiero po przejściu limitu klucza). */
+export function utworzLimiterPodwojny(progKlucza: Progi, progGlobalny: Progi, teraz: () => number = Date.now): Limiter {
+  const naKlucz = utworzLimiter(progKlucza.maks, progKlucza.oknoMs, teraz)
+  const globalny = utworzLimiter(progGlobalny.maks, progGlobalny.oknoMs, teraz)
   return {
     sprobuj(klucz) {
       const k = naKlucz.sprobuj(klucz)
@@ -44,3 +51,5 @@ export function utworzLimiterOdczytu(teraz: () => number = Date.now): Limiter {
     },
   }
 }
+
+export const utworzLimiterOdczytu = (teraz?: () => number): Limiter => utworzLimiterPodwojny(LIMIT_NA_KLUCZ, LIMIT_GLOBALNY, teraz)
