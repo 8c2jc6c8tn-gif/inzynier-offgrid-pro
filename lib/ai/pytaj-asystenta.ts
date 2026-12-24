@@ -202,6 +202,7 @@ import { przetworniceDcdcTool } from "./tools/przetwornice-dcdc-tool"
 import { loadSheddingTool } from "./tools/load-shedding-tool"
 import { buforRozbudowyTool } from "./tools/bufor-rozbudowe-tool"
 import { bilansZapotrzebowaniaTool } from "./tools/bilans-zapotrzebowania-tool"
+import { kreatorSystemuTool } from "./tools/kreator-systemu-tool"
 import { architekturaFazowaTool } from "./tools/architektura-fazowa-tool"
 import { kategorieSpecjalneTool } from "./tools/kategorie-specjalne-tool"
 import { agregatPradotworczyTool } from "./tools/agregat-pradotworczy-tool"
@@ -430,6 +431,7 @@ const NARZEDZIA: Array<AiToolDefinition<any, any>> = [
   loadSheddingTool,
   buforRozbudowyTool,
   bilansZapotrzebowaniaTool,
+  kreatorSystemuTool,
   architekturaFazowaTool,
   kategorieSpecjalneTool,
   agregatPradotworczyTool,

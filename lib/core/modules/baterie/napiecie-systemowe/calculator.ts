@@ -52,6 +52,14 @@ function pustyWynik(): NapiecieSystemoweResult {
   }
 }
 
+/**
+ * The thresholds of the advisor as one function (the same rule, no copy): above 3000 W 48 V, below 1000 W 12 V, otherwise 24 V.
+ * Used by the advisor itself and by the „Twój system w 10 minut” wizard (`kreator/twoj-system`).
+ */
+export function rekomendujNapiecieV(mocSzczytowaW: number): 12 | 24 | 48 {
+  return mocSzczytowaW > PROG_48V_MIN_W ? 48 : mocSzczytowaW < PROG_12V_MAX_W ? 12 : 24
+}
+
 function echoKabelDlaNapiecia(napiecieV: number, pradA: number, input: NapiecieSystemoweInput): KabelPorownanie {
   const echo = calculateDoborPrzekrojuKabla({
     pradA,
@@ -148,8 +156,7 @@ export function calculateNapiecieSystemowe(input: NapiecieSystemoweInput): CalcR
     }
   }
 
-  const napiecieRekomendowaneV: 12 | 24 | 48 =
-    mocSzczytowaCalkowitaW > PROG_48V_MIN_W ? 48 : mocSzczytowaCalkowitaW < PROG_12V_MAX_W ? 12 : 24
+  const napiecieRekomendowaneV = rekomendujNapiecieV(mocSzczytowaCalkowitaW)
 
   const pradPrzy12VA = mocSzczytowaCalkowitaW / 12
   const pradPrzy24VA = mocSzczytowaCalkowitaW / 24
