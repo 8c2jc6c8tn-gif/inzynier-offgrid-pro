@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { DANE_ROZLICZEN, type Grupa, type OsdId, type Strefa, wartoscNajdluzej } from "@/lib/core/dane/rozliczenia-pl-2026"
+import { DANE_ROZLICZEN, rokDanych, type Grupa, type OsdId, type Strefa, wartoscNajdluzej } from "@/lib/core/dane/rozliczenia-pl-2026"
 import type { KodSkladnika } from "@/lib/core/modules/siec/rachunek-za-prad/calculator"
 import type { Status } from "@/lib/core/calc-result"
 import type { Warning } from "@/lib/core/calc-result"
@@ -44,7 +44,7 @@ export const GRUPY_FIRMA: Grupa[] = ["C11", "C12a", "C12b", "C21", "C22a", "C22b
  * in three languages). Value of the data year, picked the same way as the engines without a date (D36).
  */
 export function stawkiDoPomocy(): Record<string, string | number> {
-  const rok = Number(DANE_ROZLICZEN.stanNa.slice(0, 4))
+  const rok = rokDanych()
   const w = (o: { okresy: { odDnia: string; doDnia: string | null; wartosc: number }[] }) => wartoscNajdluzej(o.okresy, rok)
   const pct = (v: number | null) => (v === null ? "—" : Math.round(v * 100))
   const vat = w(DANE_ROZLICZEN.krajowe.vat)

@@ -12,7 +12,7 @@ export const pl = {
   "UI-ANAZWA-ZABRONIONE-ZDOLNOSC-WYLACZAN": "Zabronione — zdolność wyłączania za niska",
   "UI-ANAZWA-PRAD-ZWARCIOWY-POLICZONY": "Prąd zwarciowy policzony",
   "UI-ANAZWA-ANALIZA-ZWARCIOWA": "Analiza zwarciowa",
-  "UI-ANAZWA-NAPIECIE-BATERII": "Napięcie baterii",
+  "UI-ANAZWA-NAPIECIE-BATERII": "Napięcie baterii przy pełnym naładowaniu",
   "UI-ANAZWA-REZYSTANCJA-WEWNETRZNA-PAKIE": "Rezystancja wewnętrzna pakietu",
   "UI-ANAZWA-PRAD-ZWARCIOWY-PANELU": "Prąd zwarciowy panelu (Isc)",
   "UI-ANAZWA-LICZBA-STRINGOW-ROWNOLEGLYCH": "Liczba stringów PV równoległych",

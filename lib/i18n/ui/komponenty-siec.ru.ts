@@ -33,7 +33,7 @@ export const ru: Record<Klucz, string> = {
   "UI-FORRAC-MIES-NETTO": "{waluta}/мес. нетто",
   "UI-FORRAC-ENERGIA-POBRANA-DNI": "Энергия, потреблённая в рабочие дни 7:00–22:00",
   "UI-FORRAC-WPISZE-STAWKI-DYSTRYBUCYJNE":
-    "Я введу тарифы на распределение из своего счёта (пустое поле = ставка из тарифа 2026 года)",
+    "Я введу тарифы на распределение из своего счёта (пустое поле = ставка из тарифа на выбранный год)",
   "UI-FORRAC-OPLATA-SIECIOWA-ZMIENNA": "Переменная сетевая плата — {p}",
   "UI-FORRAC-OPLATA-SIECIOWA-STALA": "Постоянная сетевая плата",
   "UI-FORRAC-MIES": "{waluta}/кВт/мес.",
@@ -95,7 +95,7 @@ export const ru: Record<Klucz, string> = {
   "UI-SKLADNIK-KOGENERACYJNA": "Когенерационная плата",
   "UI-PORTAR-POWOD-MOC": "недоступна при этой договорной мощности",
   "UI-PORTAR-POWOD-SEGMENT": "не для этой плитки",
-  "UI-PORTAR-POWOD-BRAK-STAWEK": "в приложении нет ставок 2026 года этого оператора (OSD)",
+  "UI-PORTAR-POWOD-BRAK-STAWEK": "в приложении нет ставок этого оператора (OSD) на этот год",
   "UI-PORTAR-POWOD-NIEKOMPLETNE": "не хватает данных (потребление или цены энергии)",
   "UI-PORTAR-POWOD-BLAD": "ошибочные данные",
 }

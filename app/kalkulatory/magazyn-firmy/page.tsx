@@ -87,7 +87,7 @@ export default function MagazynFirmyPage() {
   const result = useMemo(
     () =>
       calculateStrumienieBess({
-        dataRozliczenia: DANE_ROZLICZEN.stanNa,
+        dataRozliczenia: DANE_ROZLICZEN.waznoscDo,
         grupa: stan.grupa,
         kosztCykluZlKwh: echo?.koszt ?? null,
         cenaMagazynuZl: echo?.cena ?? null,

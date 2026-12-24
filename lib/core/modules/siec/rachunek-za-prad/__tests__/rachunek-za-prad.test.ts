@@ -164,9 +164,61 @@ describe("calculateRachunek — walidacja i tryb „moje dane z faktury” (D36)
     )
   })
 
-  it("rozliczenie w 2027 — stawki po terminie: ostrzeżenie i tryb faktury", () => {
-    const r = calculateRachunek({ ...dom, dataRozliczenia: "2027-03-01" })
+  it("rozliczenie w 2028 — stawki po terminie: ostrzeżenie i tryb faktury", () => {
+    const r = calculateRachunek({ ...dom, dataRozliczenia: "2028-03-01" })
     expect(r.status).toBe("INCOMPLETE")
     expect(r.warnings.map((w) => w.code)).toContain("SIEC-STAWKI-PO-WAZNOSCI")
+  })
+})
+
+describe("calculateRachunek — rok 2027 (taryfy zatwierdzone 17.12.2026)", () => {
+  const dom2027 = { ...dom, dataRozliczenia: "2027-06-30" }
+  const firma2027 = { ...firma, dataRozliczenia: "2027-06-30" }
+
+  it("Dom, Tauron G11 2 000 kWh: ręczna arytmetyka (abonament dystrybucyjny 0, jakościowa 0,0358, OZE 6,40, kog. 3,41 zł/MWh)", () => {
+    // sieć zm. 2000·0,2360 = 472; stała 12·8,98 = 107,76; mocowa 12·17,18 = 206,16; jakościowa 71,6; OZE 12,8; kog. 6,82; energia 1000
+    const r = calculateRachunek(dom2027)
+    expect(r.status).toBe("VALID")
+    expect(r.warnings.map((w) => w.code)).not.toContain("SIEC-STAWKI-PO-WAZNOSCI")
+    expect(kwota(r, "sieciowaZmienna")).toBeCloseTo(472, 9)
+    expect(kwota(r, "sieciowaStala")).toBeCloseTo(107.76, 9)
+    expect(kwota(r, "abonament")).toBe(0)
+    expect(kwota(r, "mocowa")).toBeCloseTo(206.16, 9)
+    expect(kwota(r, "jakosciowa")).toBeCloseTo(71.6, 9)
+    expect(kwota(r, "oze")).toBeCloseTo(12.8, 9)
+    expect(kwota(r, "kogeneracyjna")).toBeCloseTo(6.82, 9)
+    expect(r.value.nettoZl).toBeCloseTo(1877.14, 9)
+  })
+
+  it("Firma C21 50 kW (> 16 kW): stawka jakościowa strefowa — bez stawki z faktury INCOMPLETE z wyjaśnieniem", () => {
+    const r = calculateRachunek(firma2027)
+    expect(r.status).toBe("INCOMPLETE")
+    const kody = r.warnings.map((w) => w.code)
+    expect(kody).toContain("SIEC-BRAK-JAKOSCIOWA")
+    expect(kody).toContain("SIEC-JAKOSCIOWA-STREFOWA")
+  })
+
+  it("Firma C21 z jakościową z faktury 0,04: stała 12·50·35,24, mocowa 60 000 kWh × 0,1984 (najdłużej) z informacją", () => {
+    const r = calculateRachunek({ ...firma2027, stawkiWlasne: { jakosciowaZlKwh: 0.04 } })
+    expect(r.status).toBe("VALID")
+    expect(kwota(r, "sieciowaStala")).toBeCloseTo(12 * 50 * 35.24, 9)
+    expect(kwota(r, "sieciowaZmienna")).toBeCloseTo(100000 * 0.2874, 9)
+    expect(kwota(r, "abonament")).toBe(0)
+    expect(kwota(r, "mocowa")).toBeCloseTo(60000 * 0.1984, 9)
+    expect(kwota(r, "jakosciowa")).toBeCloseTo(4000, 9)
+    expect(r.warnings.map((w) => w.code)).toContain("SIEC-STAWKA-NAJDLUZEJ")
+  })
+
+  it("Firma C11 10 kW (≤ 16 kW): stawka jakościowa ryczałtowa 0,0358 z danych, bez strefowej", () => {
+    const r = calculateRachunek({ ...firma2027, grupa: "C11", mocUmownaKw: 10, zuzycieStrefKwh: { calodobowa: 20000 }, energiaMocowaKwh: 12000 })
+    expect(r.status).not.toBe("INCOMPLETE")
+    expect(kwota(r, "jakosciowa")).toBeCloseTo(20000 * 0.0358, 9)
+    expect(r.warnings.map((w) => w.code)).not.toContain("SIEC-JAKOSCIOWA-STREFOWA")
+  })
+
+  it("stawki 2026 liczą się jak wcześniej (jakościowa 0,0332 także dla C > 16 kW)", () => {
+    const r = calculateRachunek(firma)
+    expect(r.status).not.toBe("INCOMPLETE")
+    expect(r.warnings.map((w) => w.code)).not.toContain("SIEC-JAKOSCIOWA-STREFOWA")
   })
 })

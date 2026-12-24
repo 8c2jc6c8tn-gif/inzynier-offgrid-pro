@@ -13,7 +13,7 @@ export const en: Record<Klucz, string> = {
   "UI-ANAZWA-ZABRONIONE-ZDOLNOSC-WYLACZAN": "Forbidden — breaking capacity too low",
   "UI-ANAZWA-PRAD-ZWARCIOWY-POLICZONY": "Short-circuit current calculated",
   "UI-ANAZWA-ANALIZA-ZWARCIOWA": "Short-circuit analysis",
-  "UI-ANAZWA-NAPIECIE-BATERII": "Battery voltage",
+  "UI-ANAZWA-NAPIECIE-BATERII": "Battery voltage when fully charged",
   "UI-ANAZWA-REZYSTANCJA-WEWNETRZNA-PAKIE": "Internal resistance of the pack",
   "UI-ANAZWA-PRAD-ZWARCIOWY-PANELU": "Panel short-circuit current (Isc)",
   "UI-ANAZWA-LICZBA-STRINGOW-ROWNOLEGLYCH": "Number of parallel PV strings",

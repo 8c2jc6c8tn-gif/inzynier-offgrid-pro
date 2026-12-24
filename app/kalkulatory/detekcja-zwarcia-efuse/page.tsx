@@ -28,7 +28,7 @@ export default function DetekcjaZwarciaEFusePage() {
   const t = useTranslate()
   const formatLiczbe = useFormatLiczby()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("detekcja-zwarcia-efuse", STAN_POCZATKOWY, {
-    projekt: { napiecieBateriiV: "napiecieUkladuV", rezystancjaWewnetrznaOhm: "rezystancjaWewnMagazynuOhm" },
+    projekt: { napiecieBateriiV: "napiecieNaladowaniaV", rezystancjaWewnetrznaOhm: "rezystancjaWewnMagazynuOhm" },
   })
   const { napiecieBateriiV, rezystancjaWewnetrznaOhm, zdolnoscLaczeniowaTranzystorowA } = stan
 

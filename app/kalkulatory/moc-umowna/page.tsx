@@ -56,7 +56,7 @@ export default function MocUmownaPage() {
       calculateMocUmowna({
         osd: stan.osd,
         grupa: stan.grupa,
-        dataRozliczenia: "2026-12-31",
+        dataRozliczenia: "2027-12-31",
         mocUmownaKw: liczba(stan.moc),
         stalaZlKwMiesWlasna: nadpisanie(pln.stala),
         wariantPomiaru: stan.wariant,

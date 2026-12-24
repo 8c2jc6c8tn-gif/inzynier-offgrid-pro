@@ -13,7 +13,7 @@ export const ru: Record<Klucz, string> = {
   "UI-ANAZWA-ZABRONIONE-ZDOLNOSC-WYLACZAN": "Запрещено — отключающая способность слишком мала",
   "UI-ANAZWA-PRAD-ZWARCIOWY-POLICZONY": "Ток короткого замыкания рассчитан",
   "UI-ANAZWA-ANALIZA-ZWARCIOWA": "Анализ токов короткого замыкания",
-  "UI-ANAZWA-NAPIECIE-BATERII": "Напряжение батареи",
+  "UI-ANAZWA-NAPIECIE-BATERII": "Напряжение батареи при полной зарядке",
   "UI-ANAZWA-REZYSTANCJA-WEWNETRZNA-PAKIE": "Внутреннее сопротивление пакета",
   "UI-ANAZWA-PRAD-ZWARCIOWY-PANELU": "Ток короткого замыкания панели (Isc)",
   "UI-ANAZWA-LICZBA-STRINGOW-ROWNOLEGLYCH": "Количество параллельных стрингов PV",

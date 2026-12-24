@@ -22,7 +22,7 @@ export const pl = {
         nazwa: "Operator systemu dystrybucyjnego (OSD)",
         cel: "Firma, która dostarcza prąd siecią do Twojego licznika (nie sprzedawca energii). Od niej zależą stawki dystrybucyjne: opłata sieciowa stała i zmienna, abonament, strefy czasowe.",
         gdzie: "Na fakturze — w części „dystrybucja” albo w nagłówku (np. Tauron Dystrybucja, Energa-Operator, Stoen Operator, Enea Operator, PGE Dystrybucja).",
-        zakres: "Dla części operatorów stawki 2026 są w aplikacji (odczyt taryfy zatwierdzonej przez URE); dla pozostałych wpiszesz je z faktury.",
+        zakres: "Dla części operatorów stawki 2026 i 2027 są w aplikacji (odczyt taryfy zatwierdzonej przez URE); dla pozostałych wpiszesz je z faktury.",
       },
     },
   },
@@ -50,7 +50,7 @@ export const pl = {
         nazwa: "Rok rozliczenia",
         cel: "Stawki zmieniają się co roku (i czasem w trakcie roku). Aplikacja bierze stawki obowiązujące w tym roku.",
         gdzie: "Rok, za który liczysz rachunek.",
-        zakres: "Stawki w aplikacji dotyczą 2026 r. Dla innego roku wpiszesz je z faktury.",
+        zakres: "Stawki w aplikacji dotyczą 2026 i 2027 r. Dla innego roku wpiszesz je z faktury.",
       },
       okres: {
         nazwa: "Okres rozliczeniowy",
@@ -104,25 +104,25 @@ export const pl = {
         nazwa: "Stawka jakościowa [zł/kWh]",
         cel: "Opłata za utrzymanie jakości systemu, doliczana do każdej kWh pobranej z sieci.",
         gdzie: "Na fakturze w części dystrybucji.",
-        zakres: "Stawka ogólnokrajowa ustalana w taryfie — w aplikacji jest wartość na 2026 r.",
+        zakres: "Stawka ogólnokrajowa ustalana w taryfie — w aplikacji są wartości na 2026 i 2027 r.",
       },
       oze: {
         nazwa: "Opłata OZE [zł/kWh]",
         cel: "Opłata na wsparcie odnawialnych źródeł, doliczana do każdej kWh pobranej z sieci.",
         gdzie: "Na fakturze w części dystrybucji (często podana w zł/MWh — podziel przez 1000).",
-        zakres: "Stawka ogólnokrajowa — w aplikacji jest wartość na 2026 r.",
+        zakres: "Stawka ogólnokrajowa — w aplikacji są wartości na 2026 i 2027 r.",
       },
       kogeneracyjna: {
         nazwa: "Opłata kogeneracyjna [zł/kWh]",
         cel: "Opłata na wsparcie wysokosprawnej kogeneracji, doliczana do każdej kWh pobranej z sieci.",
         gdzie: "Na fakturze w części dystrybucji (często w zł/MWh — podziel przez 1000).",
-        zakres: "Stawka ogólnokrajowa — w aplikacji jest wartość na 2026 r.",
+        zakres: "Stawka ogólnokrajowa — w aplikacji są wartości na 2026 i 2027 r.",
       },
       mocowa: {
         nazwa: "Opłata mocowa",
         cel: "Opłata na utrzymanie rezerw mocy w kraju. Dom: ryczałt miesięczny zależny od progu rocznego zużycia. Firma: zł za każdą kWh pobraną w dni robocze 7:00–22:00.",
         gdzie: "Na fakturze (osobna pozycja „opłata mocowa”).",
-        zakres: "Stawki ogólnokrajowe z informacji Prezesa URE — w aplikacji są wartości na 2026 r.",
+        zakres: "Stawki ogólnokrajowe z informacji Prezesa URE — w aplikacji są wartości na 2026 i 2027 r.",
       },
     },
   },
@@ -541,7 +541,7 @@ export const pl = {
       oCoChodzi:
         "Ile firma płaci za energię bierną ponad dopuszczalny tgφ₀ i czy opłaca się bateria kondensatorów, która ją skompensuje.",
       jakDziala:
-        "Opłata za nadwyżkę indukcyjną liczona jest jak w taryfach operatorów 2026: O = k · C_rk · (√((1 + tg²φ)/(1 + tg²φ₀)) − 1) · A. Energia pojemnościowa płatna jest osobno: k · C_rk · E_b. Kompensacja: moc baterii Q = P · (tgφ − tgφ_cel); zwrot = koszt baterii ÷ roczna opłata.",
+        "Opłata za nadwyżkę indukcyjną liczona jest jak w taryfach operatorów na lata 2026–2027: O = k · C_rk · (√((1 + tg²φ)/(1 + tg²φ₀)) − 1) · A. Energia pojemnościowa płatna jest osobno: k · C_rk · E_b. Kompensacja: moc baterii Q = P · (tgφ − tgφ_cel); zwrot = koszt baterii ÷ roczna opłata.",
       poCo:
         "Silniki, sprężarki i zasilacze impulsowe pobierają energię bierną, za którą operator może naliczać opłatę. Bateria kondensatorów często zwraca się szybko — ale przekompensowanie też kosztuje.",
       fizyka:
@@ -623,7 +623,7 @@ export const pl = {
       skladnikStaly: {
         nazwa: "Składnik stały stawki sieciowej [zł/kW/mies.] (opcjonalnie)",
         cel: "Cena każdego kW mocy umownej na miesiąc — i zarazem stawka za kW przekroczenia.",
-        gdzie: "Z faktury. Puste pole = stawka z taryfy 2026 wybranego operatora.",
+        gdzie: "Z faktury. Puste pole = stawka z taryfy wybranego operatora na wybrany rok.",
         zakres: Z_FAKTURY,
       },
       pomiar: {
@@ -670,7 +670,7 @@ export const pl = {
       },
       stawka: {
         nazwa: "Stawka opłaty mocowej z faktury [zł/kWh] (opcjonalnie)",
-        cel: "Pozwala użyć stawki z Twojej faktury zamiast ogólnokrajowej stawki 2026 z aplikacji.",
+        cel: "Pozwala użyć stawki z Twojej faktury zamiast ogólnokrajowej stawki z aplikacji.",
         gdzie: "Na fakturze (pozycja „opłata mocowa”).",
         zakres: Z_FAKTURY,
       },
@@ -911,7 +911,7 @@ export const en: Tlumaczenie<typeof pl> = {
         nazwa: "Distribution system operator (DSO)",
         cel: "The company that delivers electricity through the grid to your meter (not the energy seller). It determines distribution rates: fixed and variable network charge, subscription fee, time zones.",
         gdzie: "On the invoice — in the “distribution” part or in the header (e.g. Tauron Dystrybucja, Energa-Operator, Stoen Operator, Enea Operator, PGE Dystrybucja).",
-        zakres: "For some operators the 2026 rates are in the app (read from the tariff approved by URE); for others you enter them from the invoice.",
+        zakres: "For some operators the 2026 and 2027 rates are in the app (read from the tariff approved by URE); for others you enter them from the invoice.",
       },
     },
   },
@@ -939,7 +939,7 @@ export const en: Tlumaczenie<typeof pl> = {
         nazwa: "Settlement year",
         cel: "Rates change every year (and sometimes during the year). The app uses the rates valid in that year.",
         gdzie: "The year you are calculating the bill for.",
-        zakres: "The rates in the app are for 2026. For another year you enter them from the invoice.",
+        zakres: "The rates in the app are for 2026 and 2027. For another year you enter them from the invoice.",
       },
       okres: {
         nazwa: "Billing period",
@@ -993,25 +993,25 @@ export const en: Tlumaczenie<typeof pl> = {
         nazwa: "Quality charge [PLN/kWh]",
         cel: "A charge for maintaining system quality, added to every kWh drawn from the grid.",
         gdzie: "On the invoice in the distribution part.",
-        zakres: "A national rate set in the tariff — the app has the 2026 value.",
+        zakres: "A national rate set in the tariff — the app has the 2026 and 2027 values.",
       },
       oze: {
         nazwa: "RES charge [PLN/kWh]",
         cel: "A charge supporting renewable sources, added to every kWh drawn from the grid.",
         gdzie: "On the invoice in the distribution part (often in PLN/MWh — divide by 1000).",
-        zakres: "A national rate — the app has the 2026 value.",
+        zakres: "A national rate — the app has the 2026 and 2027 values.",
       },
       kogeneracyjna: {
         nazwa: "Cogeneration charge [PLN/kWh]",
         cel: "A charge supporting high-efficiency cogeneration, added to every kWh drawn from the grid.",
         gdzie: "On the invoice in the distribution part (often in PLN/MWh — divide by 1000).",
-        zakres: "A national rate — the app has the 2026 value.",
+        zakres: "A national rate — the app has the 2026 and 2027 values.",
       },
       mocowa: {
         nazwa: "Capacity charge",
         cel: "A charge for maintaining national power reserves. Home: a monthly flat fee depending on the annual use threshold. Business: PLN for every kWh drawn on working days 7:00–22:00.",
         gdzie: "On the invoice (a separate “capacity charge” item).",
-        zakres: "National rates from the URE President's announcement — the app has the 2026 values.",
+        zakres: "National rates from the URE President's announcement — the app has the 2026 and 2027 values.",
       },
     },
   },
@@ -1428,7 +1428,7 @@ export const en: Tlumaczenie<typeof pl> = {
       oCoChodzi:
         "How much a business pays for reactive energy above the allowed tgφ₀ and whether a capacitor bank that compensates it pays off.",
       jakDziala:
-        "The charge for inductive excess is calculated as in the operators' 2026 tariffs: O = k · C_rk · (√((1 + tg²φ)/(1 + tg²φ₀)) − 1) · A. Capacitive energy is charged separately: k · C_rk · E_b. Compensation: bank power Q = P · (tgφ − tgφ_target); payback = bank cost ÷ annual charge.",
+        "The charge for inductive excess is calculated as in the operators' 2026–2027 tariffs: O = k · C_rk · (√((1 + tg²φ)/(1 + tg²φ₀)) − 1) · A. Capacitive energy is charged separately: k · C_rk · E_b. Compensation: bank power Q = P · (tgφ − tgφ_target); payback = bank cost ÷ annual charge.",
       poCo:
         "Motors, compressors and switch-mode power supplies draw reactive energy, which the operator may charge for. A capacitor bank often pays back quickly — but overcompensation also costs.",
       fizyka:
@@ -1510,7 +1510,7 @@ export const en: Tlumaczenie<typeof pl> = {
       skladnikStaly: {
         nazwa: "Fixed component of the network rate [PLN/kW/month] (optional)",
         cel: "The price of each kW of contracted power per month — and also the rate per kW of excess.",
-        gdzie: "From the invoice. Empty field = the 2026 tariff rate of the selected operator.",
+        gdzie: "From the invoice. Empty field = the tariff rate of the selected operator for the selected year.",
         zakres: Z_FAKTURY_EN,
       },
       pomiar: {
@@ -1557,7 +1557,7 @@ export const en: Tlumaczenie<typeof pl> = {
       },
       stawka: {
         nazwa: "Capacity charge rate from the invoice [PLN/kWh] (optional)",
-        cel: "Lets you use the rate from your invoice instead of the app's national 2026 rate.",
+        cel: "Lets you use the rate from your invoice instead of the app's national rate.",
         gdzie: "On the invoice (“capacity charge” item).",
         zakres: Z_FAKTURY_EN,
       },
@@ -1796,7 +1796,7 @@ export const ru: Tlumaczenie<typeof pl> = {
         nazwa: "Оператор системы распределения (ОСР)",
         cel: "Компания, которая доставляет электроэнергию по сети до вашего счётчика (не продавец энергии). От неё зависят тарифы на распределение: постоянная и переменная сетевая плата, абонентская плата, временные зоны.",
         gdzie: "В счёте — в части «распределение» или в заголовке (например, Tauron Dystrybucja, Energa-Operator, Stoen Operator, Enea Operator, PGE Dystrybucja).",
-        zakres: "Для части операторов ставки 2026 г. есть в приложении (из тарифа, утверждённого URE); для остальных вы вводите их из счёта.",
+        zakres: "Для части операторов ставки 2026 и 2027 гг. есть в приложении (из тарифа, утверждённого URE); для остальных вы вводите их из счёта.",
       },
     },
   },
@@ -1824,7 +1824,7 @@ export const ru: Tlumaczenie<typeof pl> = {
         nazwa: "Год расчёта",
         cel: "Ставки меняются каждый год (а иногда и в течение года). Приложение берёт ставки, действующие в этом году.",
         gdzie: "Год, за который вы считаете счёт.",
-        zakres: "Ставки в приложении относятся к 2026 г. Для другого года вы вводите их из счёта.",
+        zakres: "Ставки в приложении относятся к 2026 и 2027 гг. Для другого года вы вводите их из счёта.",
       },
       okres: {
         nazwa: "Расчётный период",
@@ -1878,25 +1878,25 @@ export const ru: Tlumaczenie<typeof pl> = {
         nazwa: "Ставка за качество [зл/кВт·ч]",
         cel: "Плата за поддержание качества системы, добавляемая к каждому кВт·ч из сети.",
         gdzie: "В счёте в части распределения.",
-        zakres: "Общегосударственная ставка из тарифа — в приложении значение на 2026 г.",
+        zakres: "Общегосударственная ставка из тарифа — в приложении значения на 2026 и 2027 гг.",
       },
       oze: {
         nazwa: "Плата ВИЭ (OZE) [зл/кВт·ч]",
         cel: "Плата на поддержку возобновляемых источников, добавляемая к каждому кВт·ч из сети.",
         gdzie: "В счёте в части распределения (часто в зл/МВт·ч — разделите на 1000).",
-        zakres: "Общегосударственная ставка — в приложении значение на 2026 г.",
+        zakres: "Общегосударственная ставка — в приложении значения на 2026 и 2027 гг.",
       },
       kogeneracyjna: {
         nazwa: "Когенерационная плата [зл/кВт·ч]",
         cel: "Плата на поддержку высокоэффективной когенерации, добавляемая к каждому кВт·ч из сети.",
         gdzie: "В счёте в части распределения (часто в зл/МВт·ч — разделите на 1000).",
-        zakres: "Общегосударственная ставка — в приложении значение на 2026 г.",
+        zakres: "Общегосударственная ставка — в приложении значения на 2026 и 2027 гг.",
       },
       mocowa: {
         nazwa: "Плата за мощность",
         cel: "Плата на поддержание резервов мощности в стране. Дом: ежемесячный фиксированный платёж в зависимости от порога годового потребления. Фирма: зл за каждый кВт·ч, взятый в рабочие дни 7:00–22:00.",
         gdzie: "В счёте (отдельная позиция «плата за мощность»).",
-        zakres: "Общегосударственные ставки из сообщения Председателя URE — в приложении значения на 2026 г.",
+        zakres: "Общегосударственные ставки из сообщения Председателя URE — в приложении значения на 2026 и 2027 гг.",
       },
     },
   },
@@ -2313,7 +2313,7 @@ export const ru: Tlumaczenie<typeof pl> = {
       oCoChodzi:
         "Сколько фирма платит за реактивную энергию сверх допустимого tgφ₀ и окупится ли конденсаторная батарея, которая её скомпенсирует.",
       jakDziala:
-        "Плата за индуктивный избыток считается как в тарифах операторов 2026 г.: O = k · C_rk · (√((1 + tg²φ)/(1 + tg²φ₀)) − 1) · A. Ёмкостная энергия оплачивается отдельно: k · C_rk · E_b. Компенсация: мощность батареи Q = P · (tgφ − tgφ_цель); окупаемость = стоимость батареи ÷ годовая плата.",
+        "Плата за индуктивный избыток считается как в тарифах операторов на 2026–2027 гг.: O = k · C_rk · (√((1 + tg²φ)/(1 + tg²φ₀)) − 1) · A. Ёмкостная энергия оплачивается отдельно: k · C_rk · E_b. Компенсация: мощность батареи Q = P · (tgφ − tgφ_цель); окупаемость = стоимость батареи ÷ годовая плата.",
       poCo:
         "Двигатели, компрессоры и импульсные блоки питания потребляют реактивную энергию, за которую оператор может начислять плату. Конденсаторная батарея часто окупается быстро — но перекомпенсация тоже стоит денег.",
       fizyka:
@@ -2395,7 +2395,7 @@ export const ru: Tlumaczenie<typeof pl> = {
       skladnikStaly: {
         nazwa: "Постоянная составляющая сетевой ставки [зл/кВт/мес.] (необязательно)",
         cel: "Цена каждого кВт договорной мощности в месяц — и одновременно ставка за кВт превышения.",
-        gdzie: "Из счёта. Пустое поле = ставка из тарифа 2026 г. выбранного оператора.",
+        gdzie: "Из счёта. Пустое поле = ставка из тарифа выбранного оператора на выбранный год.",
         zakres: Z_FAKTURY_RU,
       },
       pomiar: {
@@ -2442,7 +2442,7 @@ export const ru: Tlumaczenie<typeof pl> = {
       },
       stawka: {
         nazwa: "Ставка платы за мощность из счёта [зл/кВт·ч] (необязательно)",
-        cel: "Позволяет использовать ставку из вашего счёта вместо общегосударственной ставки 2026 г. из приложения.",
+        cel: "Позволяет использовать ставку из вашего счёта вместо общегосударственной ставки из приложения.",
         gdzie: "В счёте (позиция «плата за мощность»).",
         zakres: Z_FAKTURY_RU,
       },

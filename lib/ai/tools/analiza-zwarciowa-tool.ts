@@ -11,7 +11,7 @@ import type { AiToolDefinition } from "../types"
 import { tekstyOstrzezen, tekstyZalozen } from "./teksty-wyniku"
 
 export const AnalizaZwarciowaToolInput = z.object({
-  napiecieBateriiV: z.number().describe("Napięcie baterii [V], z karty katalogowej/pomiaru. 0 = jeszcze nie podano"),
+  napiecieBateriiV: z.number().describe("Napięcie baterii przy pełnym naładowaniu [V] (liczba ogniw × maks. napięcie ładowania ogniwa z karty katalogowej, NIE znamionowe). 0 = jeszcze nie podano"),
   rezystancjaWewnetrznaBateriiOhm: z
     .number()
     .describe("Rezystancja wewnętrzna baterii [Ω], z karty katalogowej producenta. 0 = jeszcze nie podano"),

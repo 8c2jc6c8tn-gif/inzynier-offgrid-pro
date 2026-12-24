@@ -5,7 +5,7 @@
  */
 
 export type DetekcjaZwarciaEFuseInput = {
-  /** Napięcie nominalne baterii/pakietu [V]. 0 = jeszcze nie wpisano. */
+  /** Napięcie baterii/pakietu przy pełnym naładowaniu [V] (liczba ogniw × maks. napięcie ładowania ogniwa). 0 = jeszcze nie wpisano. */
   napiecieBateriiV: number
   /** Rezystancja wewnętrzna pakietu [Ω]. 0 = jeszcze nie wpisano. */
   rezystancjaWewnetrznaOhm: number

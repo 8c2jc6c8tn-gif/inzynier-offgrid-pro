@@ -6,7 +6,7 @@ import { useWaluta } from "@/lib/waluta/use-waluta"
 import { useKrajProjektu } from "@/lib/projekt/use-projekt"
 import Link from "next/link"
 import { useMemo } from "react"
-import { DANE_ROZLICZEN } from "@/lib/core/dane/rozliczenia-pl-2026"
+import { rokDanych } from "@/lib/core/dane/rozliczenia-pl-2026"
 import { isComputed } from "@/lib/core/calc-result"
 import { calculateRachunek } from "@/lib/core/modules/siec/rachunek-za-prad/calculator"
 import type { Segment } from "@/lib/core/modules/siec/rachunek-za-prad/input"
@@ -81,7 +81,7 @@ const NAZWA: Record<IdScenariusza, string> = {
   D: "UI-SCEN-NAZWA-D",
 }
 
-const ROK_BAZOWY = Number(DANE_ROZLICZEN.stanNa.slice(0, 4))
+const ROK_BAZOWY = rokDanych()
 
 /**
  * Purchases may be paid in any currency (owner decision 24.11.2026): investment, storage cost, service and fuel. Grid rates,

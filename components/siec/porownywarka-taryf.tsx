@@ -66,7 +66,7 @@ export function PorownywarkaTaryf({ segment }: { segment: Segment }) {
       osd: "tauron",
       fazy: "trojfazowa",
       mocUmownaKw: "",
-      rok: "2026",
+      rok: "2027",
       okres: segment === "dom" ? "2" : "1",
       handlowa: "",
       energiaMocowa: "",

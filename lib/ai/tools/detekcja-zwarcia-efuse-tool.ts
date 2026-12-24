@@ -11,7 +11,7 @@ import type { AiToolDefinition } from "../types"
 import { tekstyOstrzezen, tekstyZalozen } from "./teksty-wyniku"
 
 export const DetekcjaZwarciaEFuseToolInput = z.object({
-  napiecieBateriiV: z.number().describe("Napięcie nominalne baterii/pakietu [V]"),
+  napiecieBateriiV: z.number().describe("Napięcie baterii/pakietu przy pełnym naładowaniu [V] (liczba ogniw × maks. napięcie ładowania ogniwa z karty katalogowej, NIE znamionowe — prąd zwarciowy liczymy dla najgorszego przypadku)"),
   rezystancjaWewnetrznaOhm: z.number().describe("Rezystancja wewnętrzna pakietu [Ω] — z pomiaru/karty katalogowej"),
   zdolnoscLaczeniowaTranzystorowA: z.number().describe("Zdolność łączeniowa pojedynczych tranzystorów BMS [A] — z karty katalogowej, tylko od usera"),
 })

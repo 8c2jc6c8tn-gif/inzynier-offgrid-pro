@@ -1456,6 +1456,7 @@ export const dictionaryEn = {
   "SIEC-BRAK-SIECIOWASTALA": "No fixed network rate for this DSO and group in the 2026 tariff data — enter it from your invoice.",
   "SIEC-BRAK-ABONAMENT": "No subscription fee for this DSO, group and billing period in the data — enter it from your invoice.",
   "SIEC-BRAK-JAKOSCIOWA": "No quality rate for this date — enter it from your invoice.",
+  "SIEC-JAKOSCIOWA-STREFOWA": "From 2027, for group C with contracted power above 16 kW the quality rate depends on the time zone (PSE tariff: medium, high and low price zones). The app does not know the zone hours, so enter the rate from your invoice.",
   "SIEC-BRAK-OZE": "No RES fee for this date — enter it from your invoice.",
   "SIEC-BRAK-KOGENERACYJNA": "No cogeneration fee for this date — enter it from your invoice.",
   "SIEC-BRAK-MOCOWA": "No capacity fee rate for this date — enter it from your invoice.",

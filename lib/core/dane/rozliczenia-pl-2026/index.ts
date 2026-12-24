@@ -142,7 +142,28 @@ export function stawkiOsdWRoku(osdId: OsdId, grupa: Grupa, rok: number, dane: Ro
   return wartoscNajdluzej(okresy, rok)?.[grupa] ?? null
 }
 
+/** Year the data file is valid up to — the "current data year" of screens that have no billing date of their own. */
+export function rokDanych(dane: Rozliczenia = DANE_ROZLICZEN): number {
+  return Number(dane.waznoscDo.slice(0, 4))
+}
+
 /** True when the given day is after the file's `waznoscDo` (warning "stawki mogą być nieaktualne"). */
 export function czyPoWaznosci(dataIso: string, dane: Rozliczenia = DANE_ROZLICZEN): boolean {
   return dzien(dataIso) > dzien(dane.waznoscDo)
+}
+
+/**
+ * True when the quality rate of this consumer on the given day is zone-differentiated (group C above the power limit,
+ * data from the file's `stawkaJakosciowaStrefowa`) — the app has no zone hours, so the rate must come from the invoice.
+ */
+export function jakosciowaStrefowa(
+  grupaC: boolean,
+  mocUmownaKw: number,
+  dataIso: string,
+  dane: Rozliczenia = DANE_ROZLICZEN,
+): boolean {
+  const s = dane.krajowe.stawkaJakosciowaStrefowa
+  if (!s || !grupaC || mocUmownaKw <= s.progMocyUmownejKw) return false
+  const d = dzien(dataIso)
+  return dzien(s.odDnia) <= d && d <= dzien(s.doDnia)
 }

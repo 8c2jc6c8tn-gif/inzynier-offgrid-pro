@@ -1468,6 +1468,7 @@ export const dictionaryPl = {
   "SIEC-BRAK-SIECIOWASTALA": "Brak składnika stałego stawki sieciowej dla tego OSD i grupy w danych taryf 2026 — wpisz go z faktury.",
   "SIEC-BRAK-ABONAMENT": "Brak opłaty abonamentowej dla tego OSD, grupy i okresu rozliczeniowego w danych — wpisz ją z faktury.",
   "SIEC-BRAK-JAKOSCIOWA": "Brak stawki jakościowej na tę datę — wpisz ją z faktury.",
+  "SIEC-JAKOSCIOWA-STREFOWA": "Od 2027 dla grup C o mocy umownej powyżej 16 kW stawka jakościowa zależy od strefy czasowej (taryfa PSE: strefy średnich, wysokich i niskich cen). Aplikacja nie zna godzin stref, więc wpisz stawkę z faktury.",
   "SIEC-BRAK-OZE": "Brak opłaty OZE na tę datę — wpisz ją z faktury.",
   "SIEC-BRAK-KOGENERACYJNA": "Brak opłaty kogeneracyjnej na tę datę — wpisz ją z faktury.",
   "SIEC-BRAK-MOCOWA": "Brak stawki opłaty mocowej na tę datę — wpisz ją z faktury.",

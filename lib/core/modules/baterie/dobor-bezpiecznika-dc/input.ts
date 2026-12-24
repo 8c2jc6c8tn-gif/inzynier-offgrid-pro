@@ -7,7 +7,7 @@
  */
 
 export type DoborBezpiecznikaInput = {
-  /** Napięcie nominalne baterii/pakietu [V]. */
+  /** Napięcie baterii/pakietu przy pełnym naładowaniu [V] (liczba ogniw × maks. napięcie ładowania ogniwa) — najgorszy przypadek prądu zwarciowego. */
   napiecieBateriiV: number
   /** Rezystancja wewnętrzna pakietu [Ω] — z pomiaru lub karty katalogowej ogniw. */
   rezystancjaWewnetrznaOhm: number

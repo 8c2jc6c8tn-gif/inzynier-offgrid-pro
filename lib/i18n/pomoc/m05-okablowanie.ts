@@ -403,10 +403,10 @@ export const pl = {
     },
     pola: {
       napiecie: {
-        nazwa: "Napięcie baterii [V]",
-        cel: "Z napięcia i rezystancji wewnętrznej liczony jest prąd zwarcia baterii.",
-        gdzie: "Napięcie znamionowe pakietu.",
-        zakres: "Typowo 12, 24 albo 48 V.",
+        nazwa: "Napięcie baterii przy pełnym naładowaniu [V]",
+        cel: "Z napięcia i rezystancji wewnętrznej liczony jest prąd zwarcia baterii. Naładowana bateria ma napięcie wyższe niż znamionowe, więc prąd zwarcia jest większy — liczymy przypadek najgorszy.",
+        gdzie: "Liczba ogniw szeregowo × maksymalne napięcie ładowania ogniwa z karty katalogowej (typowo 3,65 V dla LiFePO4) albo napięcie końca ładowania ustawione w BMS lub falowniku. Nie wpisuj napięcia znamionowego.",
+        zakres: "Zależy od chemii i liczby ogniw, np. 14,6 V (4 ogniwa LiFePO4), 29,2 V (8), 58,4 V (16).",
       },
       rezystancja: {
         nazwa: "Rezystancja wewnętrzna pakietu [Ω]",
@@ -1213,10 +1213,10 @@ export const en: Tlumaczenie<typeof pl> = {
     },
     pola: {
       napiecie: {
-        nazwa: "Battery voltage [V]",
-        cel: "The battery short-circuit current is calculated from voltage and internal resistance.",
-        gdzie: "The pack's nominal voltage.",
-        zakres: "Typically 12, 24 or 48 V.",
+        nazwa: "Battery voltage when fully charged [V]",
+        cel: "The short-circuit current of the battery is calculated from voltage and internal resistance. A charged battery sits above its nominal voltage, so the short-circuit current is higher — we calculate the worst case.",
+        gdzie: "Number of cells in series × the cell's maximum charge voltage from its datasheet (typically 3.65 V for LiFePO4), or the end-of-charge voltage set in the BMS or inverter. Do not enter the nominal voltage.",
+        zakres: "Depends on chemistry and cell count, e.g. 14.6 V (4 LiFePO4 cells), 29.2 V (8), 58.4 V (16).",
       },
       rezystancja: {
         nazwa: "Pack internal resistance [Ω]",
@@ -2018,10 +2018,10 @@ export const ru: Tlumaczenie<typeof pl> = {
     },
     pola: {
       napiecie: {
-        nazwa: "Напряжение батареи [В]",
-        cel: "По напряжению и внутреннему сопротивлению считается ток КЗ батареи.",
-        gdzie: "Номинальное напряжение пакета.",
-        zakres: "Обычно 12, 24 или 48 В.",
+        nazwa: "Напряжение батареи при полной зарядке [В]",
+        cel: "По напряжению и внутреннему сопротивлению считается ток КЗ батареи. У заряженной батареи напряжение выше номинального, поэтому ток КЗ больше — считаем худший случай.",
+        gdzie: "Число последовательных ячеек × максимальное напряжение заряда ячейки из даташита (обычно 3,65 В для LiFePO4) или напряжение конца заряда, заданное в BMS или инверторе. Номинальное напряжение не вводите.",
+        zakres: "Зависит от химии и числа ячеек, например 14,6 В (4 ячейки LiFePO4), 29,2 В (8), 58,4 В (16).",
       },
       rezystancja: {
         nazwa: "Внутреннее сопротивление пакета [Ом]",

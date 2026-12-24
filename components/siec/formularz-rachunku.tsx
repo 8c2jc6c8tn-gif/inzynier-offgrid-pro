@@ -59,7 +59,7 @@ export function poczatkowyRachunek(segment: Segment): StanRachunku {
   return {
     osd: "tauron",
     grupa: segment === "dom" ? "G11" : "C11",
-    rok: "2026",
+    rok: "2027",
     fazy: "trojfazowa",
     mocUmownaKw: "",
     okres: segment === "dom" ? "2" : "1",

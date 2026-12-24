@@ -64,6 +64,7 @@ export const en: Record<Klucz, string> = {
   "UI-WLK-ZAPOTRZEBOWANIE-DOBOWE": "Daily energy demand",
   "UI-WLK-DNI-AUTONOMII": "Days of autonomy",
   "UI-WLK-NAPIECIE-UKLADU": "System (battery) voltage",
+  "UI-WLK-NAPIECIE-NALADOWANIA": "Battery voltage when fully charged",
   "UI-WLK-POJEMNOSC-UZYTECZNA": "Usable storage capacity",
   "UI-WLK-POJEMNOSC-NOMINALNA": "Nominal storage capacity",
   "UI-WLK-POJEMNOSC-AH": "Nominal storage capacity",
