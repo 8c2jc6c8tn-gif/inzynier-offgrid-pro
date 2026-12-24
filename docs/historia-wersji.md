@@ -2,6 +2,11 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.6] — 24.12.2026
+
+Przegląd dostępności całej aplikacji (automatyczny audyt axe-core 4.14 na 310 trasach, telefon 390 px, motyw jasny i ciemny; przed poprawkami 26 uwag w jasnym motywie, po poprawkach 0 na ekranach użytkownika i 0 w ciemnym). Poprawione: (1) **kontrast wzoru pod wynikiem** (`opacity-70` dawało 3,4–4,4:1, teraz `opacity-85`, powyżej 4,5:1) na ok. 20 ekranach; (2) **kolor „destructive”** (przycisk usuwania konta i ostrzeżenia) ciemniejszy w motywie jasnym, kontrast 4,0 → ok. 4,7:1; (3) **czerwony tekst twardego stopu w motywie ciemnym** („Obwód pre-charge”, „Przechowywanie i recykling ołowiu”) używa tokenu tekstowego zamiast koloru obramowania; (4) **hover przycisku-linku**: rozjaśnianie (kontrast 3,45:1) zastąpione przyciemnieniem; (5) **ikona dzwonka bez powiadomień** dostała rolę `img` (aria-label na samym `span` był niedozwolony); (6) **przewijana tabela porównawcza** jest dostępna z klawiatury (fokus + pierścień).
+
+Wpływ na liczby: brak, zmiany tylko w wyglądzie i atrybutach dostępności. Zmiana barw: przycisk „Usuń konto” i niektóre ostrzeżenia czerwone są o ton ciemniejsze w motywie jasnym.
 ## [3.63.5] — 24.12.2026
 
 Tylko dokumentacja: decyzja D114 (raporty błędów w pełnym zakresie, baza na własnym serwerze VPS) i przekazanie prac kolejnej sesji w `docs/przekazanie-diagnostyka-awarii.md`. W działaniu aplikacji nic się nie zmienia; diagnostyka nie jest jeszcze wdrożona.

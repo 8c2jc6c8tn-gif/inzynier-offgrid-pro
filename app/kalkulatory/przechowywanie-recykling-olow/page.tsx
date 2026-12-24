@@ -18,7 +18,7 @@ function ListaFaktow({ fakty }: { fakty: FaktStopka[] }) {
       {fakty.map((fakt) => (
         <li
           key={fakt.id}
-          className={fakt.hardStop ? "text-small text-werdykt-blad" : "text-small text-muted-foreground"}
+          className={fakt.hardStop ? "text-small text-werdykt-blad-foreground" : "text-small text-muted-foreground"}
         >
           {fakt.hardStop && <ZnakStanu poziom="blad" />}
           {fakt.tekst}

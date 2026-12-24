@@ -97,7 +97,7 @@ export default function ObwodPrechargePage() {
         </WerdyktPanel>
       )}
 
-      <p className="text-small text-werdykt-blad"><ZnakStanu poziom="blad" />{OSTRZEZENIE_BRAK_PRECHARGE}</p>
+      <p className="text-small text-werdykt-blad-foreground"><ZnakStanu poziom="blad" />{OSTRZEZENIE_BRAK_PRECHARGE}</p>
     </main>
   )
 }
