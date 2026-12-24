@@ -25,7 +25,13 @@ const auth = {
   signOut: (...a: unknown[]) => sesja.signOut(...a),
 }
 
-vi.mock("@supabase/ssr", () => ({ createServerClient: () => ({ auth }) }))
+const klient = { opcje: null as null | { cookies: { setAll: (c: { name: string; value: string; options?: object }[]) => void } } }
+vi.mock("@supabase/ssr", () => ({
+  createServerClient: (_url: string, _klucz: string, opcje: NonNullable<typeof klient.opcje>) => {
+    klient.opcje = opcje
+    return { auth }
+  },
+}))
 vi.mock("../server", () => ({ createSupabaseServerClient: async () => ({ auth }) }))
 const redirectMock = vi.fn((url: string) => {
   throw new Error(`NEXT_REDIRECT:${url}`)
@@ -131,6 +137,29 @@ describe("proxy — z kluczami Supabase (bramka włączona)", () => {
   it("używa getUser() (weryfikacja tokenu na serwerze), nie odczytu niezweryfikowanej sesji", async () => {
     await proxy(req("/"))
     expect(sesja.getUser).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe("proxy — flagi cookie sesji wymuszane w setAll (7.10 pkt 2)", () => {
+  beforeEach(() => ustawKlucze(true))
+
+  it("ciasteczko zapisane przez bibliotekę bez HttpOnly wychodzi z HttpOnly, Secure i SameSite=Lax", async () => {
+    vi.stubEnv("NODE_ENV", "production")
+    vi.resetModules()
+    const { proxy: proxyProd } = await import("@/proxy")
+    sesja.user = { id: "u1" }
+    // Biblioteka odświeżająca token woła setAll w trakcie getUser(); tu z opcjami, jakich nie chcemy (httpOnly: false).
+    sesja.getUser.mockImplementation(async () => {
+      klient.opcje!.cookies.setAll([{ name: "sb-test-auth-token", value: "v", options: { httpOnly: false, secure: false, sameSite: "none", path: "/api", maxAge: 400 } }])
+      return { data: { user: sesja.user } }
+    })
+    const res = await proxyProd(req("/"))
+    const ustawione = res.headers.getSetCookie().find((c) => c.startsWith("sb-test-auth-token="))!
+    expect(ustawione).toMatch(/HttpOnly/i)
+    expect(ustawione).toMatch(/Secure/i)
+    expect(ustawione).toMatch(/SameSite=lax/i)
+    expect(ustawione).toMatch(/Path=\/(;|$)/i)
+    expect(ustawione).toMatch(/Max-Age=400/i)
   })
 })
 
