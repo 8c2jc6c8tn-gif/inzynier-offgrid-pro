@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.64.3] — 24.12.2026
+
+`nexus.json`: przed każdą nową wersją Nexus (od 1.60.0) uruchamia `pnpm test` na osobnej kopii bez internetu, haseł i bazy; bez wyniku pozytywnego wersja nie wchodzi. Po podmianie adres `/` musi odpowiedzieć 200, inaczej serwer wraca do poprzedniej wersji. Testy muszą więc działać bez internetu i ustawień. Plik celowo nie opisuje budowania ani startu: te dane dla tego projektu trzyma Nexus. Sprawdzone lokalnie w piaskownicy systemd Nexusa (limit 2 GB, bez internetu), nie na serwerze.
+
+Wpływ na liczby: brak.
+
 ## [3.64.2] — 24.12.2026
 
 Archiwizacja `docs/memory.md` (GOD BOOK W.7, standard 14.6): 171 sekcji z okresu 25.09–26.11.2026 przeniesionych 1:1 do `docs/memory-archiwum/09…15`, plik aktywny zmniejszony z 431 KB do ok. 61 KB, do Skrótu aktywnego dopisany punkt 10 (pułapki i zasady z archiwizowanego okresu), `INDEKS.md` z listą numerów D# per plik. Dowód bezstratności: rekonstrukcja identyczna co do bajta z oryginałem. Tylko dokumentacja, kod bez zmian.
