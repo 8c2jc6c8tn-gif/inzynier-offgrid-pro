@@ -24,6 +24,7 @@
  */
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
+import { obcePochodzenie } from "@/lib/adapters/pochodzenie-zadania"
 import {
   isSupabaseConfigured,
   sessionCookieOptions,
@@ -87,10 +88,18 @@ function zastosujCsp(request: NextRequest, response: NextResponse, nonce: string
   return response
 }
 
+const bladApi = (status: number, kod: string, bladKey: string) => NextResponse.json({ ok: false, kod, bladKey }, { status })
+
 export async function proxy(request: NextRequest) {
   const nonce = crypto.randomUUID()
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set("x-nonce", nonce)
+
+  const api = request.nextUrl.pathname.startsWith("/api/")
+  // 7.10 pkt 4 — przed odświeżeniem sesji i jakąkolwiek logiką, także gdy logowanie nie jest skonfigurowane.
+  if (api && obcePochodzenie(request.method, request.headers)) {
+    return zastosujCsp(request, bladApi(403, "API-OBCE-POCHODZENIE", "UI-BLAD-API-POCHODZENIE"), nonce)
+  }
 
   if (!isSupabaseConfigured()) {
     const response = NextResponse.next({ request: { headers: requestHeaders } })
@@ -116,6 +125,9 @@ export async function proxy(request: NextRequest) {
   // getUser() (nie getSession()) — weryfikuje token bezpośrednio z serwerem Supabase Auth,
   // nie tylko odczytuje niezweryfikowaną zawartość cookie.
   const { data: { user } } = await supabase.auth.getUser()
+
+  // 7.10 pkt 3 — kod wywołujący API dostaje 401 w JSON, nie stronę logowania.
+  if (!user && api) return zastosujCsp(request, bladApi(401, "API-BRAK-SESJI", "UI-BLAD-KONTO-NIEZALOGOWANY"), nonce)
 
   if (!user && !isPublicPath(request.nextUrl.pathname)) {
     const redirectUrl = new URL("/auth/login", request.url)

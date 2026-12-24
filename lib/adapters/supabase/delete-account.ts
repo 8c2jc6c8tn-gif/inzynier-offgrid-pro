@@ -12,11 +12,12 @@
  * nie zbudowany, patrz docs/memory.md).
  */
 import { redirect } from "next/navigation"
+import { consoleReporter } from "@/lib/core/reporter"
 import { createSupabaseServerClient } from "./server"
 import { createSupabaseAdminClient } from "./admin"
 import { isServiceRoleConfigured } from "./config"
 
-export async function deleteAccount(): Promise<{ error?: string; errorKey?: string } | void> {
+export async function deleteAccount(): Promise<{ errorKey: string } | void> {
   const supabase = await createSupabaseServerClient()
   const {
     data: { user },
@@ -30,7 +31,16 @@ export async function deleteAccount(): Promise<{ error?: string; errorKey?: stri
 
   const admin = createSupabaseAdminClient()
   const { error } = await admin.auth.admin.deleteUser(user.id)
-  if (error) return { error: error.message }
+  if (error) {
+    // The service's text goes to the server log only (7.4): the user gets a translation key.
+    consoleReporter.reportError({
+      userMessage: "Nie udało się usunąć konta.",
+      technicalDetails: "auth.admin.deleteUser nie powiodło się",
+      source: "lib/adapters/supabase/delete-account",
+      cause: error,
+    })
+    return { errorKey: "UI-BLAD-KONTO-USUWANIE" }
+  }
 
   await supabase.auth.signOut()
   redirect("/auth/login")

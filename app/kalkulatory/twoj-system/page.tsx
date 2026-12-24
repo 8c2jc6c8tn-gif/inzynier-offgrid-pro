@@ -16,10 +16,11 @@ import { dobowaWhZOdbiornikow, KLUCZ_DRAFTU_ODBIORNIKOW, type DraftOdbiornikow }
 import { useWynikiDoProjektu } from "@/lib/projekt/use-wyniki-do-projektu"
 import { Pole, PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { ZnakStanu } from "@/components/ui/znak-stanu"
 import { WerdyktPanel, type WerdyktPoziom } from "@/components/werdykt"
 import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { useFormaty, useTranslate } from "@/lib/i18n/language-context"
@@ -156,7 +157,13 @@ export default function TwojSystemPage() {
     przekrojGlownyDcMm2: policzony && v.kabelDc && v.kabelDc.przekrojMm2 > 0 ? v.kabelDc.przekrojMm2 : null,
   })
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-KSYS-TYTUL")} ekran="twoj-system" href="/kalkulatory/twoj-system" szerokosc="max-w-xl">
+        {t("UI-KSYS-OPIS")}
+      </EkranWczytuje>
+    )
+  }
 
   const ustaw = <K extends keyof FormularzStan>(pole: K, wartosc: FormularzStan[K]) => setStan((p) => ({ ...p, [pole]: wartosc }))
   const idzDo = (krok: number) => ustaw("krok", Math.min(Math.max(krok, 0), LICZBA_KROKOW - 1))

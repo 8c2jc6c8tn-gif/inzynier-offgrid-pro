@@ -49,6 +49,20 @@ describe("POST /api/odczyt-karty", () => {
     expect(create).not.toHaveBeenCalled()
   })
 
+  it("za duże ciało bez nagłówka content-length: 413 bez wczytania całości", async () => {
+    const { POST } = await import("@/app/api/odczyt-karty/route")
+    let wyslane = 0
+    const body = new ReadableStream({
+      pull(c) {
+        if (++wyslane > 100) return c.close()
+        c.enqueue(new Uint8Array(1024 * 1024))
+      },
+    })
+    const r = await POST(new NextRequest("http://localhost/api/odczyt-karty", { method: "POST", body, duplex: "half" } as never))
+    expect(r.status).toBe(413)
+    expect(wyslane).toBeLessThan(10)
+  })
+
   it("odpowiedź modelu bez narzędzia: 502 z kluczem błędu odczytu", async () => {
     const r = await post({ plik: plik(), zgoda: "tak", podpowiedz: "JA Solar", jezyk: "pl" })
     expect(r.status).toBe(502)

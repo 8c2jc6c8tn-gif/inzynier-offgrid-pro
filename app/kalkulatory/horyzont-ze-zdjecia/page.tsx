@@ -12,6 +12,7 @@ import { PomocPola } from "@/components/ui/pomoc"
 import { StanLadowania } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -199,7 +200,13 @@ export default function HoryzontZeZdjeciaPage() {
   // Releasing the decoded pixels when the screen closes keeps the phone's memory free.
   useEffect(() => () => void (pikseleRef.current = null), [])
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-HORZ-TYTUL")} ekran="horyzont-ze-zdjecia" href="/kalkulatory/horyzont-ze-zdjecia">
+        {t("UI-HORZ-OPIS")}
+      </EkranWczytuje>
+    )
+  }
 
   const v = wynik.value
   const wynikGotowy = isComputed(wynik.status)

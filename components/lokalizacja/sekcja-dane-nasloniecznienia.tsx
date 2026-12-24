@@ -197,10 +197,10 @@ export function SekcjaDanychNaslonecznienia({
       {!lokalizacja ? (
         <StanPusty tytul={t("UI-SEKDANNAS-BRAK-LOKALIZACJI-ZBIERZ")}>
           <div className="flex gap-3">
-            <Link href="/kalkulatory/skaner-dzialki" className="underline">
+            <Link href="/kalkulatory/skaner-dzialki" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
               {t("UI-SEKDANNAS-EKRAN")}
             </Link>
-            <Link href="/kalkulatory/lokalizacja-i-klimat" className="underline">
+            <Link href="/kalkulatory/lokalizacja-i-klimat" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
               {t("UI-SEKDANNAS-EKRAN-2")}
             </Link>
           </div>

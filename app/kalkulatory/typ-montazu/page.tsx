@@ -4,8 +4,8 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { SekcjaDanychNaslonecznienia } from "@/components/lokalizacja/sekcja-dane-nasloniecznienia"
 import { PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania } from "@/components/ui/stany"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
 import { useLokalizacjaProjektu } from "@/lib/lokalizacja/use-lokalizacja-projektu"
 import { TrybDachPlaski } from "./_components/tryb-dach-plaski"
@@ -38,7 +38,13 @@ export default function TypMontazuPage() {
   const { lokalizacja, dane, tmy, wczytano } = useLokalizacjaProjektu()
   const [stan, setStan] = usePersistedDraft<{ tryb: Tryb }>("typ-montazu", { tryb: "" })
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-TYPMON-TYP-MONTAZU")} ekran="typ-montazu" href="/kalkulatory/typ-montazu">
+        {t("UI-TYPMON-GDZIE-STANA-PANELE")}
+      </EkranWczytuje>
+    )
+  }
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-6 p-6">

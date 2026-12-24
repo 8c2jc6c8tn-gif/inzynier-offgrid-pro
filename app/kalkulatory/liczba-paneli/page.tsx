@@ -6,9 +6,10 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Button } from "@/components/ui/button"
 import { Pole, PoleCheckbox } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { WerdyktPanel, poziomZStatusu } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -121,7 +122,13 @@ export default function LiczbaPaneliPage() {
     mocPvKwp: rekomendowany?.mocKwp == null ? null : Number(rekomendowany.mocKwp.toFixed(3)),
   })
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-LICPAN-ILE-PANELI-POTRZEBUJESZ")} ekran="liczba-paneli" href="/kalkulatory/liczba-paneli">
+        {t("UI-LICPAN-LICZBA-PANELI-CZTERECH")}
+      </EkranWczytuje>
+    )
+  }
   const r = result.value
   const rek = r?.warianty.find((w) => w.id === r.rekomendacja) ?? null
   const nD = r?.liczbaPaneliDeficytu ?? null

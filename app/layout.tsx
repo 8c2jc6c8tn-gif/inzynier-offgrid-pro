@@ -17,10 +17,12 @@ import './globals.css'
 
 // latin-ext = polskie znaki diakrytyczne (ą ć ę ł ń ó ś ź ż) — bez tego subsetu nie renderują się
 // poprawnie. Wagi 400-700 pod przełącznik "pogrubiona" w lib/wyglad/storage.ts.
+// Only Inter (the default, `czcionka: "inter"` in lib/wyglad/storage.ts) is preloaded; the other three load on
+// first use (the @font-face rules stay in the CSS). Preloading all four cost ~150 KB on every page (perf review 24.12.2026).
 const inter = Inter({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700'], variable: '--font-inter' })
-const sourceSans = Source_Sans_3({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700'], variable: '--font-source-sans' })
-const roboto = Roboto({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '700'], variable: '--font-roboto' })
-const lato = Lato({ subsets: ['latin', 'latin-ext'], weight: ['400', '700'], variable: '--font-lato' })
+const sourceSans = Source_Sans_3({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700'], variable: '--font-source-sans', preload: false })
+const roboto = Roboto({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '700'], variable: '--font-roboto', preload: false })
+const lato = Lato({ subsets: ['latin', 'latin-ext'], weight: ['400', '700'], variable: '--font-lato', preload: false })
 // Appearance styles (lib/wyglad/style.ts): serif headings/numbers and mono numbers. Both have Cyrillic
 // (D63 open question — Fraunces/Instrument Serif do not, so the RU UI would fall back to Georgia).
 // Variable fonts, not preloaded: only a page with such a style active downloads them.

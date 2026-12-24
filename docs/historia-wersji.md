@@ -2,11 +2,59 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
-## [3.63.0] — 24.12.2026
+## [3.64.0] — 24.12.2026
 
 Nowy ekran **„Twój system w 10 minut” (kreator)** — jedna ścieżka od zużycia do wstępnego doboru całego układu, z jedną stroną werdyktu (analiza rynkowa 04.11.2026, poz. 2). Cztery kroki (zużycie, magazyn, panele PV, instalacja) i krok „Werdykt”: pojemność magazynu (znamionowa i w Ah), napięcie układu, moc falownika, bezpiecznik DC z rozłącznikiem, liczba paneli i moc PV, nadwyżka PV i czas doładowania po dobach autonomii, przekrój kabla DC ze spadkiem napięcia. Kreator **nie ma własnej fizyki** — łączy istniejące silniki („Dobór pojemności”, „Dobór mocy falownika”, „Napięcie systemowe”, „Dobór bezpiecznika i rozłącznika”, „Dobór przekroju kabla”); kabel liczony na prąd najmniejszego bezpiecznika. Zużycie i moc szczytowa można wstawić z listy odbiorników; wyniki trafiają do projektu (pojemność znamionowa, napięcie, falownik, panele, moc PV, przekrój). Strona werdyktu ma druk (PDF z przeglądarki). Uzysk PV (kWh/kWp na dobę miesiąca projektowego) wpisuje użytkownik — kreator nie zgaduje go bez danych pogodowych. Narzędzie AI `policz_twoj_system`. Wyeksportowano funkcję `rekomendujNapiecieV` z silnika „Napięcie systemowe” (ta sama reguła progów 1000/3000 W).
 
 Wpływ na liczby: żaden istniejący ekran nie zmienia wyniku (wyeksportowanie `rekomendujNapiecieV` bez zmiany zachowania). Nowy silnik `kreator/twoj-system` 1.0.0. Przy prądzie DC powyżej ok. 150 A tabela kabli (do 35 mm² Cu) nie ma przekroju — kreator pokazuje wtedy podpowiedź wyższego napięcia zamiast liczby.
+
+## [3.63.5] — 24.12.2026
+
+Tylko dokumentacja: decyzja D114 (raporty błędów w pełnym zakresie, baza na własnym serwerze VPS) i przekazanie prac kolejnej sesji w `docs/przekazanie-diagnostyka-awarii.md`. W działaniu aplikacji nic się nie zmienia; diagnostyka nie jest jeszcze wdrożona.
+
+Wpływ na liczby: brak.
+
+## [3.63.4] — 24.12.2026
+
+Ekran „Uziemienie małej instalacji” (M12/E38) mówi do właściciela jachtu właściwymi słowami. Krytyczne ostrzeżenie o podwójnym połączeniu N–PE ma osobny tekst dla jachtu (keja, kadłub, metalowe części jachtu) zamiast słupka, kampera, podwozia i karoserii; tekst dla kampera nie wspomina już o jachcie. Tak samo dopasowane: opis pętli zwarcia, schemat i zdanie o samym połączeniu z ziemią (na jachcie: z wodą). PL/EN/RU. Kody i poziomy ostrzeżeń bez zmian; kalkulator 1.3.1.
+
+Wpływ na liczby: brak.
+
+## [3.63.3] — 24.12.2026
+
+Naprawy bezpieczeństwa po audycie Y.11, przebieg 5 (B1–B5, D113). (1) **Adres powrotu po logowaniu** przyjmuje wyłącznie ścieżkę w tej aplikacji: odrzuca `\`, znaki sterujące, zbyt długie adresy i powrót na ekran logowania (wcześniej spreparowany link mógł po zalogowaniu kluczem dostępu przenieść na obcą stronę). (2) **Asystent AI ma limity po stronie serwera:** 2000 znaków pytania, 30 pytań na godzinę z jednego adresu i 200 na dobę w całej aplikacji; po wyczerpaniu pokazuje, za ile minut spróbować. Przy utracie połączenia pokazuje błąd zamiast zostawać na „Pytam…”. (3) **`/api/*` bez sesji** zwraca kod 401, a nie przekierowanie na stronę logowania. (4) **Żądania zmieniające do `/api/*`** z obcej strony albo bez podanego pochodzenia są odrzucane (403). (5) Usuwanie konta nie pokazuje surowego tekstu błędu usługi, a rozmiar zdjęcia karty jest liczony z faktycznie odebranych danych. Testy e2e nie zawieszają się już przy zamykaniu serwera i czekają na leniwie wczytywane obrazy pulpitu.
+
+Wpływ na liczby: brak.
+
+## [3.63.2] — 24.12.2026
+
+Cele dotyku na telefonie, część druga (po 3.62.3). Na ekranie dotykowym (`pointer: coarse`) mają teraz 44 px: linki menu pulpitu (były 31 px), nazwa projektu w nagłówku i link „Projekty i porównanie” na pulpicie (były 19 px), przycisk motywu (32 px, w zawijanym nagłówku ściskał się do 31 px), przyciski „↑ ↓ Ukryj/Pokaż” kafli w Ustawieniach (28 px) oraz linki „Ekran 1/Ekran 2” w pustym stanie danych nasłonecznienia (24 px). Na myszy bez zmian. Pomiar: Playwright, emulacja iPhone’a 13, elementy `a`, `button`, `select` niższe lub węższe niż 40 px.
+
+Wpływ na liczby: brak. Zmiany tylko w wyglądzie przy obsłudze dotykiem.
+
+## [3.63.1] — 24.12.2026
+
+Audyt zgodności kodu ze standardem (Y.11, przebieg 5): pełny rejestr i reguły dopisane od 18.10.2026. Pięć nowych niezgodności w obsłudze logowania i AI (B1–B5) opisanych z dowodami w `docs/audyt-zgodnosci-kodu.md`; naprawa czeka na decyzję właściciela. Tylko dokumentacja, kod bez zmian.
+
+Wpływ na liczby: brak.
+
+## [3.63.0] — 24.12.2026
+
+Narzut na kursie zawsze podnosi przeliczoną kwotę (D112, decyzja właściciela). Dotąd narzut z Ustawień podnosił tylko kwoty przeliczane ze złotych; przy przeliczaniu waluty na złote je obniżał, więc zakup w euro wychodził taniej, im wyższy narzut. Teraz każda kwota wpisana w innej walucie niż waluta rozliczeniowa rośnie o narzut, dokładnie raz, także na ekranach liczących w złotych i pokazujących wynik w innej walucie. Kwota wpisana w walucie rozliczeniowej nie zmienia się. Pole narzutu jest widoczne w Ustawieniach także przy walucie zł, a przeliczenie pod polem kwoty podaje, że zawiera narzut. Udostępnione porównanie paneli w tej samej walucie u nadawcy i odbiorcy nie jest już przeliczane po kursach z różnych dni.
+
+Wpływ na liczby: tylko przy narzucie większym niż 0 i kwotach w innej walucie niż rozliczeniowa. Przykład: 100 € przy kursie 4,30 zł i narzucie 5% to 451,50 zł (wcześniej ok. 409,50 zł). Przy narzucie 0 (domyślnym) bez zmian. Odebrane porównanie paneli w tej samej walucie zachowuje kwoty nadawcy.
+
+## [3.62.5] — 24.12.2026
+
+Wydajność: ekrany czekające na dane zapisane na urządzeniu pokazują nagłówek od razu. 16 ekranów (Orientacja powierzchni, Tor słońca, Porównywarka paneli, Zima bez sieci, Liczba paneli, Kąt i azymut, Odstęp rzędów, Typ montażu, Wschód–zachód, Złoty środek, Horyzont ze zdjęcia, Analiza zacienienia, Symulacja mrozu, Raport kryzysowy, Magazyn firmy, Agregat jako zapas) zwracało do czasu odczytu projektu i lokalizacji sam szkielet, więc HTML z serwera nie miał tytułu, a pierwszy tekst pojawiał się dopiero po pobraniu i hydratacji całego JS (w pomiarze: ok. 5,4 s na wolnym telefonie wobec ok. 0,8 s na pozostałych ekranach). Nowy komponent `EkranWczytuje` (`components/wzorce/ekran-wczytuje.tsx`) oddaje od razu nawigację, tytuł z „i” i opis, a szkielet tylko pod nimi, w tym samym `<main>` co gotowy ekran (bez przesunięć układu; CLS 0). Pierwszy tekst: 5,4 → 0,8 s. To samo dla `/projekty`, które do tej pory było pustym `<main>`. Test-strażnik: żaden ekran kalkulatora nie zwraca samego szkieletu (`lib/__tests__/ekran-wczytuje.test.tsx`).
+
+Wpływ na liczby: brak. Zmiany tylko w kolejności pojawiania się treści przy ładowaniu.
+
+## [3.62.4] — 24.12.2026
+
+Wydajność pierwszego ładowania pulpitu (przegląd wydajności, pomiar na buildzie produkcyjnym w emulacji iPhone’a 13, łącze „wolne 4G” 1,6 Mb/s, procesor spowolniony ×4). Trzy znaleziska: (1) **kafle pulpitu ładowały pełne obrazy Boba 600×900 (88–178 KB każdy, razem ok. 2 MB), choć wyświetlają tylko górny kwadrat ≤ 128 px**; teraz kafel używa lekkiej kopii 384×384 (`modul-NN-kafel.webp`, 25–51 KB, razem ok. 0,6 MB; generator `scripts/generuj-obrazy-kafli.py`, test-strażnik `lib/pulpit/__tests__/obrazy-kafli.test.ts`), pełne obrazy zostają dla banera strony modułu; (2) **cztery rodziny czcionek miały preload na każdej stronie**, a domyślna jest tylko Inter — pozostałe trzy (Source Sans, Roboto, Lato) ładują się dopiero po wybraniu w Ustawieniach (oszczędność ok. 180 KB na każdej stronie); (3) **pulpit „skakał” po hydratacji** (CLS 0,42): nazwa projektu w nagłówku i karta „Mój projekt” pojawiały się dopiero po odczycie z pamięci urządzenia i spychały kafle w dół; teraz miejsce jest zarezerwowane (CLS 0,02). Pomiar pulpitu: największy element (LCP) 4,4 → 2,2 s, zdarzenie load 15 → 7 s, czcionki 10 plików/311 KB → 2 pliki/130 KB.
+
+Wpływ na liczby: brak. Zmiany tylko w ładowaniu zasobów i układzie pulpitu. Skutek uboczny: Service Worker prekesza dodatkowe ok. 0,6 MB (lekkie kopie obok pełnych obrazów).
 
 ## [3.62.3] — 24.12.2026
 

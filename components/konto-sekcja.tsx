@@ -73,8 +73,8 @@ function UsunKontoPrzycisk() {
     setUsuwam(true)
     setBlad(null)
     const wynik = await deleteAccount()
-    if (wynik?.errorKey || wynik?.error) {
-      setBlad(wynik.errorKey ? t(wynik.errorKey) : (wynik.error ?? null))
+    if (wynik?.errorKey) {
+      setBlad(t(wynik.errorKey))
       setUsuwam(false)
     }
   }

@@ -15,7 +15,7 @@ import {
   wilgocZalecaneUziemienie,
 } from "./warnings"
 
-export const CALCULATOR_VERSION = "1.3.0"
+export const CALCULATOR_VERSION = "1.3.1"
 
 const FORMULA =
   "230\\,V_{AC} \\Rightarrow PE_{obudowa\\ falownika} \\wedge PE_{gniazda\\ 230\\,V} \\wedge (N\\text{–}PE)_{falownik} \\wedge RCD_{30\\,mA};\\ 12/24\\,V_{DC} \\Rightarrow PE \\text{ zwykle niewymagane}"
@@ -118,7 +118,7 @@ export function calculateUziemienieMaleInstalacje(
     if (polaczenieNPE !== "tak") warnings.push(brakPolaczeniaNPE(polaczenieNPE))
     if (rcd30mA !== "tak") warnings.push(brakRcd30mA(rcd30mA))
     // Shore power (D57): PE comes from the grid — the inverter's N–PE bond must be open then, or there are two N–PE bonds.
-    if (pytajORozlaczanieNPE && npeRozlaczane !== null && npeRozlaczane !== "tak") warnings.push(podwojnePolaczenieNPE(npeRozlaczane))
+    if (pytajORozlaczanieNPE && npeRozlaczane !== null && npeRozlaczane !== "tak") warnings.push(podwojnePolaczenieNPE(npeRozlaczane, miejsce))
     if (miejsce === "jacht") {
       warnings.push(jachtPolaczenieWJednymPunkcie())
       if (zasilanieZewnetrzne === "tak") warnings.push(jachtKejaSeparatorGalwaniczny())

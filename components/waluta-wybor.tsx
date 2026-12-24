@@ -51,6 +51,20 @@ export function WalutaWybor() {
         </select>
       </label>
 
+      <label className="flex flex-col gap-1 text-small">
+        {t("UI-WAL-NARZUT")}
+        <input
+          inputMode="decimal"
+          className="min-h-9 rounded-md border bg-background px-2"
+          defaultValue={narzutProc}
+          onBlur={(e) => {
+            const n = Number(e.target.value.replace(",", "."))
+            zapiszPreferencje({ ...stan.preferencja, narzutProc: Number.isFinite(n) ? Math.min(20, Math.max(0, n)) : 0 })
+          }}
+        />
+        <span className="text-muted-foreground">{t("UI-WAL-NARZUT-OPIS")}</span>
+      </label>
+
       {kod !== WALUTA_BAZOWA && (
         <>
           <label className="flex flex-col gap-1 text-small">
@@ -62,19 +76,6 @@ export function WalutaWybor() {
               key={kod}
               onBlur={(e) => ustawReczny(e.target.value)}
             />
-          </label>
-          <label className="flex flex-col gap-1 text-small">
-            {t("UI-WAL-NARZUT")}
-            <input
-              inputMode="decimal"
-              className="min-h-9 rounded-md border bg-background px-2"
-              defaultValue={narzutProc}
-              onBlur={(e) => {
-                const n = Number(e.target.value.replace(",", "."))
-                zapiszPreferencje({ ...stan.preferencja, narzutProc: Number.isFinite(n) ? Math.min(20, Math.max(0, n)) : 0 })
-              }}
-            />
-            <span className="text-muted-foreground">{t("UI-WAL-NARZUT-OPIS")}</span>
           </label>
           {!automatyczny && <p className="text-small">{t("UI-WAL-RECZNY-TYLKO", { waluta: kod })}</p>}
           {brakKursu && <p className="text-small text-destructive">{t("UI-WAL-BRAK-KURSU", { waluta: kod })}</p>}

@@ -46,7 +46,17 @@ export async function zatrzymaj(proces) {
   } catch {
     return
   }
+  // On SIGTERM `next start` waits (server.close) for every open connection, and the test browser may keep one alive
+  // for good — the run then hung until the CI job limit. The server has nothing to save, so it is killed after 10 s.
+  const ubij = setTimeout(() => {
+    try {
+      process.kill(-proces.pid, 'SIGKILL')
+    } catch {
+      // already gone
+    }
+  }, 10_000)
   await wyszedl
+  clearTimeout(ubij)
 }
 
 /**
@@ -93,4 +103,21 @@ export async function konfiguracjaSw() {
 /** Names of the app's caches in the browser. */
 export async function nazwyCache(page) {
   return page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('offgrid')))
+}
+
+/**
+ * Every image of the page with its loading result. The tiles use loading="lazy" and the `load` event does not wait for
+ * lazy images, so each one is brought into view and given up to `limitMs` to load or fail; a missing file still gives ok: false.
+ */
+export function stanObrazow(page, limitMs = 10_000) {
+  return page.evaluate(async (limit) => {
+    const koniec = Date.now() + limit
+    const wynik = []
+    for (const img of [...document.images]) {
+      img.scrollIntoView()
+      while (!(img.complete && img.currentSrc) && Date.now() < koniec) await new Promise((r) => setTimeout(r, 50))
+      wynik.push({ src: img.currentSrc || img.src, ok: img.complete && img.naturalWidth > 0 })
+    }
+    return wynik
+  }, limitMs)
 }
