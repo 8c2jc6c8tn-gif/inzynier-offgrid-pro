@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.62.6] — 24.12.2026
+
+Cele dotyku na telefonie, część druga (po 3.62.3). Na ekranie dotykowym (`pointer: coarse`) mają teraz 44 px: linki menu pulpitu (były 31 px), nazwa projektu w nagłówku i link „Projekty i porównanie” na pulpicie (były 19 px), przycisk motywu (32 px, w zawijanym nagłówku ściskał się do 31 px), przyciski „↑ ↓ Ukryj/Pokaż” kafli w Ustawieniach (28 px) oraz linki „Ekran 1/Ekran 2” w pustym stanie danych nasłonecznienia (24 px). Na myszy bez zmian. Pomiar: Playwright, emulacja iPhone’a 13, elementy `a`, `button`, `select` niższe lub węższe niż 40 px.
+
+Wpływ na liczby: brak. Zmiany tylko w wyglądzie przy obsłudze dotykiem.
+
 ## [3.62.5] — 24.12.2026
 
 Wydajność: ekrany czekające na dane zapisane na urządzeniu pokazują nagłówek od razu. 16 ekranów (Orientacja powierzchni, Tor słońca, Porównywarka paneli, Zima bez sieci, Liczba paneli, Kąt i azymut, Odstęp rzędów, Typ montażu, Wschód–zachód, Złoty środek, Horyzont ze zdjęcia, Analiza zacienienia, Symulacja mrozu, Raport kryzysowy, Magazyn firmy, Agregat jako zapas) zwracało do czasu odczytu projektu i lokalizacji sam szkielet, więc HTML z serwera nie miał tytułu, a pierwszy tekst pojawiał się dopiero po pobraniu i hydratacji całego JS (w pomiarze: ok. 5,4 s na wolnym telefonie wobec ok. 0,8 s na pozostałych ekranach). Nowy komponent `EkranWczytuje` (`components/wzorce/ekran-wczytuje.tsx`) oddaje od razu nawigację, tytuł z „i” i opis, a szkielet tylko pod nimi, w tym samym `<main>` co gotowy ekran (bez przesunięć układu; CLS 0). Pierwszy tekst: 5,4 → 0,8 s. To samo dla `/projekty`, które do tej pory było pustym `<main>`. Test-strażnik: żaden ekran kalkulatora nie zwraca samego szkieletu (`lib/__tests__/ekran-wczytuje.test.tsx`).

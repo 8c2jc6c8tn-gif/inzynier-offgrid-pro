@@ -90,33 +90,33 @@ export default function PulpitPage() {
           <span className="font-mono text-caption uppercase tracking-widest text-muted-foreground">
             {t("UI-PUL-INZYNIER-OFFGRID-PRO")}
           </span>
-          <ProjektWNawigacji rezerwujMiejsce className="w-fit rounded-md text-small font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none" />
+          <ProjektWNawigacji rezerwujMiejsce className="w-fit rounded-md text-small font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" />
         </span>
         <nav className="flex flex-wrap items-center gap-1">
           <Link
             href="/moduly/1"
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
           >
             <IkonaKafla kafelId={1} className="mr-1 inline size-4 align-text-bottom" />
             {t("UI-PUL-LOKALIZACJA-TEREN")}
           </Link>
           <Link
             href="/moduly/13"
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
           >
             <IkonaKafla kafelId={13} className="mr-1 inline size-4 align-text-bottom" />
             {t("UI-PUL-TRYB-LIVE")}
           </Link>
           <Link
             href="/perspektywy"
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
           >
             <Ikona nazwa={IKONA.flask} className="mr-1 inline size-4 align-text-bottom" />
             {t("UI-PERSP-LINK")}
           </Link>
           <Link
             href={USTAWIENIA_KAFEL.href}
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
           >
             <IkonaKafla kafelId={USTAWIENIA_KAFEL.id} className="mr-1 inline size-4 align-text-bottom" />
             {t("UI-PUL-USTAWIENIA")}
