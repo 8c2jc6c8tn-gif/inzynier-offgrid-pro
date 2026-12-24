@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.4] — 24.12.2026
+
+Domknięcie punktu B12 audytu Y.11 (przebieg 5): usunięte puste listy zapadkowe `scripts/i18n-ui-guard-baseline.json` i `scripts/stopy-guard-baseline.json` razem z obsługą listy w strażnikach `check-i18n-ui-guard` i `check-stopy-guard` (11.9: pusta lista = strażnik w pełni ostry, plik do usunięcia) oraz jednorazowym narzędziem `scripts/migracja-i18n-ui.mjs`, które bez listy nie ma już czego migrować. Strażniki działają tak samo ostro jak przed zmianą (każdy nowy tekst wpisany wprost albo twardy stop bez wpisu w rejestrze dalej zatrzymuje CI). Dopisana kontrola różnicowa przebiegu 5 dla zmian z 3.62.6 i 3.63.3.
+
+Wpływ na liczby: brak. Zmiany tylko w skryptach kontrolnych i dokumentacji.
+
 ## [3.63.3] — 24.12.2026
 
 Naprawy bezpieczeństwa po audycie Y.11, przebieg 5 (B1–B5, D113). (1) **Adres powrotu po logowaniu** przyjmuje wyłącznie ścieżkę w tej aplikacji: odrzuca `\`, znaki sterujące, zbyt długie adresy i powrót na ekran logowania (wcześniej spreparowany link mógł po zalogowaniu kluczem dostępu przenieść na obcą stronę). (2) **Asystent AI ma limity po stronie serwera:** 2000 znaków pytania, 30 pytań na godzinę z jednego adresu i 200 na dobę w całej aplikacji; po wyczerpaniu pokazuje, za ile minut spróbować. Przy utracie połączenia pokazuje błąd zamiast zostawać na „Pytam…”. (3) **`/api/*` bez sesji** zwraca kod 401, a nie przekierowanie na stronę logowania. (4) **Żądania zmieniające do `/api/*`** z obcej strony albo bez podanego pochodzenia są odrzucane (403). (5) Usuwanie konta nie pokazuje surowego tekstu błędu usługi, a rozmiar zdjęcia karty jest liczony z faktycznie odebranych danych. Testy e2e nie zawieszają się już przy zamykaniu serwera i czekają na leniwie wczytywane obrazy pulpitu.

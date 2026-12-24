@@ -9,8 +9,7 @@ twardy stop, dopisz go tutaj (nie usuwaj starych pozycji przy zmianach — `docs
 **[29.09.2026] Kompletność sprawdza strażnik** `pnpm check:stopy-guard` (`scripts/check-stopy-guard.mjs`,
 standard 4.3 + 11.9): każdy kod, który może wyjść z `level: "critical"` w `lib/core/**`, musi być tu wymieniony
 jako `KOD` (w odwrotnych apostrofach), albo być wyjątkiem w `scripts/stopy-guard-wyjatki.json` (walidacja danych /
-poza zakresem modelu — sekcja na końcu), albo stać na liście zapadkowej `scripts/stopy-guard-baseline.json` (stare
-stopy jeszcze niewpisane; lista tylko maleje). Kod wymieniony tutaj, którego nie ma już w `lib/core`, też jest
+poza zakresem modelu — sekcja na końcu). Lista zapadkowa `scripts/stopy-guard-baseline.json` jest opróżniona i usunięta (3.63.4, 11.9). Kod wymieniony tutaj, którego nie ma już w `lib/core`, też jest
 błędem (nieaktualny indeks).
 
 Zakres tego rejestru: **fakty inżynierskie/bezpieczeństwa** ("to jest niebezpieczne/uszkodzi

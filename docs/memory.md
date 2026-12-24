@@ -3074,3 +3074,7 @@ Kursy w `useKursyWalut` i `KursOd` są **bez** narzutu; narzut dokładają tylko
 ## Audyt Y.11, przebieg 5 (24.12.2026)
 
 Raport: `docs/audyt-zgodnosci-kodu.md`. Pięć nowych naruszeń bezpieczeństwa (B1–B5), naprawione w 3.63.3 (D113). **Nowe `/api/*` z POST:** działa tylko z nagłówkiem `Origin` własnej strony — `curl` i testy muszą go podać. **Pułapka:** sprawdzenie `startsWith("/") && !startsWith("//")` nie chroni przed obcym adresem — `new URL("/\\host", origin)` i `"/<tab>/host"` dają host `host`; adres powrotu trzeba rozwiązać względem stałego originu i porównać origin (7.10 pkt 5). **Korekta zapisu:** asystent czatowy nie miał limitu wywołań, choć lista zadań tak twierdziła; limiter jest tylko w `app/api/odczyt-karty/route.ts`.
+
+## Y.11 przebieg 5 — domknięcie B12 (3.63.4, 24.12.2026)
+
+Puste listy zapadkowe (11.9) usunięte razem z logiką listy w `check-i18n-ui-guard.mjs` i `check-stopy-guard.mjs` oraz narzędziem `migracja-i18n-ui.mjs`. **Pułapka przy takim sprzątaniu:** `existsSync` w `check-i18n-ui-guard.mjs` służy też do listowania katalogów, więc import zostaje (wyszło dopiero przy uruchomieniu strażnika). Pełny audyt Y.11 po tym samym dniu jest zbędny: przebieg 5 objął cały rejestr, a po nim zmieniło się 33 pliki, sprawdzone różnicowo (raport, dopisek 2).
