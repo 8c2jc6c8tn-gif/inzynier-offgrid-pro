@@ -136,6 +136,7 @@ export default function PulpitPage() {
             </Link>
           ) : (
             <span
+              role="img"
               className="px-1 text-muted-foreground"
               title={t("UI-PUL-BRAK-POWIADOMIEN")}
               aria-label={t("UI-PUL-BRAK-POWIADOMIEN")}
