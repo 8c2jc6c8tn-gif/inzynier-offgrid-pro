@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.2] — 24.12.2026
+
+Naprawy bezpieczeństwa po audycie Y.11, przebieg 5 (B1–B5, D113). (1) **Adres powrotu po logowaniu** przyjmuje wyłącznie ścieżkę w tej aplikacji: odrzuca `\`, znaki sterujące, zbyt długie adresy i powrót na ekran logowania (wcześniej spreparowany link mógł po zalogowaniu kluczem dostępu przenieść na obcą stronę). (2) **Asystent AI ma limity po stronie serwera:** 2000 znaków pytania, 30 pytań na godzinę z jednego adresu i 200 na dobę w całej aplikacji; po wyczerpaniu pokazuje, za ile minut spróbować. Przy utracie połączenia pokazuje błąd zamiast zostawać na „Pytam…”. (3) **`/api/*` bez sesji** zwraca kod 401, a nie przekierowanie na stronę logowania. (4) **Żądania zmieniające do `/api/*`** z obcej strony albo bez podanego pochodzenia są odrzucane (403). (5) Usuwanie konta nie pokazuje surowego tekstu błędu usługi, a rozmiar zdjęcia karty jest liczony z faktycznie odebranych danych.
+
+Wpływ na liczby: brak.
+
 ## [3.63.1] — 24.12.2026
 
 Audyt zgodności kodu ze standardem (Y.11, przebieg 5): pełny rejestr i reguły dopisane od 18.10.2026. Pięć nowych niezgodności w obsłudze logowania i AI (B1–B5) opisanych z dowodami w `docs/audyt-zgodnosci-kodu.md`; naprawa czeka na decyzję właściciela. Tylko dokumentacja, kod bez zmian.

@@ -65,10 +65,11 @@ export function AsystentAi() {
     setOdpowiedz(null)
     const ekran = sciezka?.startsWith("/kalkulatory/") ? sciezka.slice("/kalkulatory/".length).split("/")[0] : undefined
     const wartosci = Object.fromEntries(Object.entries(wartosciProjektu ?? {}).map(([id, w]) => [id, w.v]))
-    const wynik = await pytajAsystenta(pytanie, jezyk, { ekran, wartosci })
+    // Lost connection or a refused action: show the error instead of leaving the button on „Pytam…”.
+    const wynik = await pytajAsystenta(pytanie, jezyk, { ekran, wartosci }).catch(() => ({ bladKey: "UI-ASYAI-BLAD-OGOLNY", params: undefined }))
     setWysylanie(false)
     if ("bladKey" in wynik) {
-      setBlad(wynik.bladKey)
+      setBlad(t(wynik.bladKey, wynik.params))
       return
     }
     setOdpowiedz(wynik.odpowiedz)
@@ -111,7 +112,7 @@ export function AsystentAi() {
           </Button>
           {blad && (
             <p role="alert" className="text-small text-werdykt-blad-foreground">
-              {t(blad)}
+              {blad}
             </p>
           )}
           {odpowiedz && (
