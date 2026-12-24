@@ -3068,3 +3068,7 @@ Metoda: `pnpm build` + `next start -p <port>`, Playwright z `devices['iPhone 13'
 ## Narzut na kursie (3.63.0, 24.12.2026, D112)
 
 Kursy w `useKursyWalut` i `KursOd` są **bez** narzutu; narzut dokładają tylko `przeliczMiedzyWalutami` / `kwotaDoPln`. **Pułapka:** nie dawać im `kursEfektywny` z narzutem — policzyłby się dwa razy. Ekrany z `obliczeniaWPln` pokazują wynik przez `useZl` po kursie z narzutem, dlatego kwota wchodzi do PLN przez `kwotaDoPln`, nie przez zwykłe przeliczenie (inaczej 100 € wpisane i pokazane w € dałoby 110 € przy 5%).
+
+## Audyt Y.11, przebieg 5 (24.12.2026)
+
+Raport: `docs/audyt-zgodnosci-kodu.md`. Pięć nowych naruszeń bezpieczeństwa (B1–B5), kod bez zmian do decyzji właściciela. **Pułapka:** sprawdzenie `startsWith("/") && !startsWith("//")` nie chroni przed obcym adresem — `new URL("/\\host", origin)` i `"/<tab>/host"` dają host `host`; adres powrotu trzeba rozwiązać względem stałego originu i porównać origin (7.10 pkt 5). **Korekta zapisu:** asystent czatowy nie miał limitu wywołań, choć lista zadań tak twierdziła; limiter jest tylko w `app/api/odczyt-karty/route.ts`.
