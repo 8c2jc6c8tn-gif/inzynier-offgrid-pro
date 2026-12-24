@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.62.1] — 24.12.2026
+
+Ciasteczka sesji logowania zawsze z flagami bezpieczeństwa (standard 7.10 pkt 2, wymienione dla tego projektu w `AKTUALIZACJE.md` z 9.12.2026). Dotąd flagi `HttpOnly`, `Secure`, `SameSite=Lax` były podane tylko w opcjach klienta logowania, a przy zapisie ciasteczka (odświeżenie sesji w `proxy.ts`, zapis z akcji serwera) brano opcje przekazane przez bibliotekę, które mogłyby je osłabić. Teraz funkcja `wymusOpcjeCiasteczka` nakłada flagi na każde ciasteczko sesji, a resztę opcji (czas życia, domena) zostawia. Nowe testy: funkcja (nadpisanie słabszych flag, zachowanie `maxAge`, w tym 0 przy wylogowaniu) i `proxy.ts` z ciasteczkiem zapisanym przez bibliotekę bez `HttpOnly` (test pada bez poprawki).
+
+Wpływ na liczby: brak. Logowanie działa tak samo; zmieniają się wyłącznie nagłówki `Set-Cookie`.
+
 ## [3.62.0] — 23.12.2026
 
 Prąd zwarciowy baterii z napięcia pełnego naładowania (D111, decyzja właściciela). „Analiza zwarciowa”, „Dobór bezpiecznika DC” i „Detekcja zwarcia e-fuse” pytają teraz o **napięcie baterii przy pełnym naładowaniu** (liczba ogniw × maksymalne napięcie ładowania ogniwa z karty katalogowej albo napięcie końca ładowania z BMS/falownika), a nie o znamionowe: naładowana bateria ma napięcie wyższe, więc prąd zwarciowy z napięcia znamionowego wychodził zaniżony, w stronę niebezpieczną. Nowa liczba projektu „Napięcie baterii przy pełnym naładowaniu” (`napiecieNaladowaniaV`) łączy te trzy ekrany; pole nie bierze już „napięcia układu” z projektu. Etykiety, pomoc pól (PL/EN/RU) i opisy narzędzi AI zmienione; w „Doborze bezpiecznika DC” przykładowa wartość startowa 58,4 V (16 ogniw LiFePO4 po 3,65 V) zamiast 48 V. Silniki „Analiza zwarciowa”, „Dobór bezpiecznika DC” i „Detekcja zwarcia e-fuse” 1.1.0 (wzór bez zmian).

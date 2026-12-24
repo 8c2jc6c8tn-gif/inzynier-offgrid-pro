@@ -29,6 +29,7 @@ import {
   sessionCookieOptions,
   supabaseAnonKey,
   supabaseUrl,
+  wymusOpcjeCiasteczka,
 } from "@/lib/adapters/supabase/config"
 
 const PUBLIC_PATH_PREFIXES = ["/auth/"]
@@ -107,7 +108,7 @@ export async function proxy(request: NextRequest) {
       setAll(cookiesToSet) {
         for (const { name, value } of cookiesToSet) request.cookies.set(name, value)
         response = NextResponse.next({ request: { headers: requestHeaders } })
-        for (const { name, value, options } of cookiesToSet) response.cookies.set(name, value, options)
+        for (const { name, value, options } of cookiesToSet) response.cookies.set(name, value, wymusOpcjeCiasteczka(options))
       },
     },
   })
