@@ -90,7 +90,7 @@ export default function PulpitPage() {
           <span className="font-mono text-caption uppercase tracking-widest text-muted-foreground">
             {t("UI-PUL-INZYNIER-OFFGRID-PRO")}
           </span>
-          <ProjektWNawigacji className="w-fit rounded-md text-small font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none" />
+          <ProjektWNawigacji rezerwujMiejsce className="w-fit rounded-md text-small font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none" />
         </span>
         <nav className="flex flex-wrap items-center gap-1">
           <Link

@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.62.4] — 24.12.2026
+
+Wydajność pierwszego ładowania pulpitu (przegląd wydajności, pomiar na buildzie produkcyjnym w emulacji iPhone’a 13, łącze „wolne 4G” 1,6 Mb/s, procesor spowolniony ×4). Trzy znaleziska: (1) **kafle pulpitu ładowały pełne obrazy Boba 600×900 (88–178 KB każdy, razem ok. 2 MB), choć wyświetlają tylko górny kwadrat ≤ 128 px**; teraz kafel używa lekkiej kopii 384×384 (`modul-NN-kafel.webp`, 25–51 KB, razem ok. 0,6 MB; generator `scripts/generuj-obrazy-kafli.py`, test-strażnik `lib/pulpit/__tests__/obrazy-kafli.test.ts`), pełne obrazy zostają dla banera strony modułu; (2) **cztery rodziny czcionek miały preload na każdej stronie**, a domyślna jest tylko Inter — pozostałe trzy (Source Sans, Roboto, Lato) ładują się dopiero po wybraniu w Ustawieniach (oszczędność ok. 180 KB na każdej stronie); (3) **pulpit „skakał” po hydratacji** (CLS 0,42): nazwa projektu w nagłówku i karta „Mój projekt” pojawiały się dopiero po odczycie z pamięci urządzenia i spychały kafle w dół; teraz miejsce jest zarezerwowane (CLS 0,02). Pomiar pulpitu: największy element (LCP) 4,4 → 2,2 s, zdarzenie load 15 → 7 s, czcionki 10 plików/311 KB → 2 pliki/130 KB.
+
+Wpływ na liczby: brak. Zmiany tylko w ładowaniu zasobów i układzie pulpitu. Skutek uboczny: Service Worker prekesza dodatkowe ok. 0,6 MB (lekkie kopie obok pełnych obrazów).
+
 ## [3.62.3] — 24.12.2026
 
 Interfejs na telefonie (iPhone). Audyt 310 tras w emulacji iPhone’a 13 (390 px): żaden ekran nie wystaje poza szerokość, ale 33 ekrany miały pola formularza z czcionką poniżej 16 px (iOS Safari przybliża wtedy całą stronę przy kliknięciu pola i sam jej nie oddala) oraz bardzo małe cele dotyku. (1) **Pola tekstowe, listy wyboru i pola wielowierszowe mają na ekranie dotykowym 16 px** (jedna reguła w `globals.css`, `@media (pointer: coarse)`); na komputerze rozmiary bez zmian. (2) **„?” i „i” mają niewidoczny obszar dotyku 44 px** (wcześniej 16×19 px przy każdym polu). (3) **„← Wstecz”, link projektu i okruszki** mają na dotyku wysokość min. 44 px (okruszki 28 px). (4) **Jeden komponent `LinkPowrotu`** zamiast pięciu skopiowanych linków „← Pulpit” (lista modułu, projekty, ustawienia, perspektywy, wpis perspektywy).
