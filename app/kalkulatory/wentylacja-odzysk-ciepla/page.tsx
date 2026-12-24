@@ -11,7 +11,7 @@ import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
 import { POBOR_WENTYLATOROW_MAX_W, POBOR_WENTYLATOROW_MIN_W } from "@/lib/core/modules/ogrzewanie/wentylacja-odzysk-ciepla/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   wydajnoscCentraliM3H: string
@@ -28,6 +28,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function WentylacjaOdzyskCieplaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("wentylacja-odzysk-ciepla", STAN_POCZATKOWY)
   const { wydajnoscCentraliM3H, sprawnoscRekuperatoraPct, deltaTK, poborWentylatorowW } = stan
@@ -116,7 +117,7 @@ export default function WentylacjaOdzyskCieplaPage() {
         <p className="text-small text-muted-foreground">{t("UI-WENODZCIE-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom="ok" etykieta={t("UI-WENODZCIE-ODZYSKANE-CIEPLO")}>
-          <WynikGlowny>{result.value.odzyskaneCieploKw.toFixed(2)} kW</WynikGlowny>
+          <WynikGlowny>{fx(result.value.odzyskaneCieploKw, 2)} kW</WynikGlowny>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>
       )}

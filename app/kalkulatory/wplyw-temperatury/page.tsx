@@ -17,7 +17,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   temperaturaOtoczeniaC: string
@@ -34,6 +34,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function WplywTemperaturyPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("wplyw-temperatury", STAN_POCZATKOWY, {
     projekt: { gammaPctNaC: "gammaPmaxPctNaC", mocNominalnaW: "mocPaneluWp" },
@@ -128,7 +129,7 @@ export default function WplywTemperaturyPage() {
         <p className="text-small text-muted-foreground">{t("UI-WPLTEM-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom="ok" etykieta={t("UI-WPLTEM-MOC-RZECZYWISTA-PANELU")}>
-          <WynikGlowny>{result.value.mocRzeczywistaW.toFixed(0)} W</WynikGlowny>
+          <WynikGlowny>{fx(result.value.mocRzeczywistaW, 0)} W</WynikGlowny>
           <p className="mt-2 text-small">
             {t("UI-WPLTEM-TEMPERATURA-PANELU-STRATA", { temperaturaPanelaC: result.value.temperaturaPanelaC.toFixed(0), strataPct: result.value.strataPct.toFixed(1) })}
           </p>

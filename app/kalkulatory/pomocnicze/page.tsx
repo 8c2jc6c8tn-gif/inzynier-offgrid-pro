@@ -9,7 +9,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Pole, PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { EFFICIENCY_DEFAULT, EFFICIENCY_MAX, EFFICIENCY_MIN } from "@/lib/core/modules/zapotrzebowanie/kalkulatory-pomocnicze/constants"
 
 type Mode = KalkulatoryPomocniczeInput["mode"]
@@ -40,6 +40,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function KalkulatoryPomocniczePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("pomocnicze", STAN_POCZATKOWY)
   const { mode, powerW, voltageV, efficiency, capacityAh, energyWh } = stan
@@ -172,7 +173,7 @@ export default function KalkulatoryPomocniczePage() {
           <p className="mt-1">{t("UI-POM-POLICZYC-SPRAWDZ-DANE")}</p>
         ) : (
           <p className="mt-1 text-h1 font-semibold">
-            {Number.isFinite(result.value) ? result.value.toFixed(3) : "—"} {result.unit}
+            {Number.isFinite(result.value) ? fx(result.value, 3) : "—"} {result.unit}
           </p>
         )}
 

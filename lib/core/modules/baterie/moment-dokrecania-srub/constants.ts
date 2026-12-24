@@ -117,11 +117,12 @@ export function znajdzTypOgniwa(id: string): TypOgniwa | undefined {
   return TYPY_OGNIW.find((t) => t.id === id)
 }
 
-export function formatujMoment(spec: SpecyfikacjaMomentu): string {
+/** `formatuj` bound to the UI language (`useFormatLiczby`) — the domain never picks a locale itself (17.13). */
+export function formatujMoment(spec: SpecyfikacjaMomentu, formatuj: (x: number) => string): string {
   if (spec.rodzaj === "zakres") {
-    return `${spec.minNm.toLocaleString("pl-PL")}–${spec.maxNm.toLocaleString("pl-PL")} N·m`
+    return `${formatuj(spec.minNm)}–${formatuj(spec.maxNm)} N·m`
   }
-  return `maks. ${spec.maxNm.toLocaleString("pl-PL")} N·m`
+  return `maks. ${formatuj(spec.maxNm)} N·m`
 }
 
 /** 1:1 z instrukcją właściciela projektu (2026-09-13): "jeśli nie ma twojego ogniwa, sprawdź w

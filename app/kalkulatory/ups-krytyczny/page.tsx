@@ -14,7 +14,7 @@ import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { KartaPorownawcza, type Kolumna } from "@/components/wzorce/karta-porownawcza"
 import type { EtapOdciecia } from "@/lib/core/modules/bezpieczenstwo/ups-krytyczny/calculator"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 const initialItems: UrzadzenieKrytyczne[] = DOMYSLNE_URZADZENIA_KRYTYCZNE.map((def) => ({
   id: def.id,
@@ -53,6 +53,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function UpsKrytycznyPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   // `pojemnoscAh` is not linked: a UPS usually has its own small battery, not the main bank (owner decision 26.11.2026).
   const [stan, setStan] = usePersistedDraft<FormularzStan>("ups-krytyczny", STAN_POCZATKOWY)
@@ -223,7 +224,7 @@ export default function UpsKrytycznyPage() {
         <p className="text-small text-muted-foreground">{t("UI-UPSKRY-ZAZNACZ-PRZYNAJMNIEJ-JEDNO")}</p>
       ) : (
         <WerdyktPanel poziom={hasCritical ? "blad" : hasWarning ? "uwaga" : "ok"} etykieta={t("UI-UPSKRY-CZAS-PODTRZYMANIA")}>
-          <WynikGlowny>{result.value.czasPodtrzymaniaH.toFixed(2)} h</WynikGlowny>
+          <WynikGlowny>{fx(result.value.czasPodtrzymaniaH, 2)} h</WynikGlowny>
           <p className="mt-2 text-small">{t("UI-UPSKRY-LACZNY-POBOR-MOCY", { laczonyPoborW: result.value.laczonyPoborW.toFixed(0) })}</p>
           {result.value.planOdciecia && (
             <div className="mt-3 flex flex-col gap-2">

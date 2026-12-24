@@ -9,7 +9,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Pole } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { COP_MAX, COP_MIN, MOC_CIEPLNA_KW_MAX } from "@/lib/core/modules/ogrzewanie/cop-pompy-ciepla/constants"
 import { SekcjaDoborMocy } from "./sekcja-dobor-mocy"
 import { SekcjaKrzywaGrzewcza } from "./sekcja-krzywa-grzewcza"
@@ -25,6 +25,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function CopPompyCieplaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("cop-pompy-ciepla", STAN_POCZATKOWY)
   const { mocCieplnaKw, cop } = stan
@@ -83,7 +84,7 @@ export default function CopPompyCieplaPage() {
           <p className="mt-1">{t("UI-COPPOMCIE-POLICZYC-SPRAWDZ-DANE")}</p>
         ) : (
           <p className="mt-1 text-h1 font-semibold">
-            {result.value.toFixed(2)} {result.unit}
+            {fx(result.value, 2)} {result.unit}
           </p>
         )}
 

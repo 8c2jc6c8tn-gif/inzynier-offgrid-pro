@@ -12,7 +12,7 @@ import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { SekcjaCrl } from "./sekcja-crl"
 import { MIN_ODLEGLOSC_OD_ZWODU_M, WSPOLCZYNNIK_MARGINESU_UC } from "@/lib/core/modules/okablowanie/ochrona-przepieciowa-spd/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { PolaBudynkuUkryteInfo } from "@/components/pola-budynku-ukryte-info"
 import { czyUkryjPolaBudynku } from "@/lib/obiekt/ukrywanie-dla-kampera"
 import { useRodzajObiektu } from "@/lib/obiekt/use-rodzaj-obiektu"
@@ -36,6 +36,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function OchronaPrzepieciowaSpdPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("ochrona-przepieciowa-spd", STAN_POCZATKOWY)
   const { vocMaxStringuV, odlegloscOdZwoduM, ucSpdV, uziemienieViaGsw } = stan
@@ -165,7 +166,7 @@ export default function OchronaPrzepieciowaSpdPage() {
       <WerdyktPanel poziom={verdictPoziom[verdict]} etykieta={verdictLabel[verdict]}>
         {verdict !== "invalid" && verdict !== "incomplete" && (
           <WynikGlowny>
-            {result.value.typWymagany}, Uc ≥ {result.value.ucMinimalneV.toFixed(0)} V
+            {result.value.typWymagany}, Uc ≥ {fx(result.value.ucMinimalneV, 0)} V
           </WynikGlowny>
         )}
         <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />

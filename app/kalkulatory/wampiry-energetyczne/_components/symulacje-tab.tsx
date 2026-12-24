@@ -11,7 +11,7 @@ import { WerdyktPanel, poziomZStatusu } from "@/components/werdykt"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { StanPusty } from "@/components/ui/stany"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 function PrzyciskWpiszSume({ sumaStandbyW, onClick }: { sumaStandbyW: number; onClick: () => void }) {
   const t = useTranslate()
@@ -49,6 +49,7 @@ export function SymulacjeTab({
   kosztRocznyObliczenia: KosztRocznyStandbyInput
   walutaCeny: StanWalutyPola
 }) {
+  const { fx } = useFormaty()
   const symbol = useSymbolWaluty()
   const t = useTranslate()
   const wynikAutonomia = useMemo(() => calculateAutonomiaStandby(autonomia), [autonomia])
@@ -101,7 +102,7 @@ export function SymulacjeTab({
           <StanPusty tytul={t("UI-WAMENE-COMSYMTAB-WPISZ-POBOR-STANDBY")} />
         ) : (
           <WerdyktPanel poziom={poziomZStatusu(wynikAutonomia.status)}>
-            <WynikGlowny>{wynikAutonomia.value.godzinyDoWyczerpania.toFixed(1)} h</WynikGlowny>
+            <WynikGlowny>{fx(wynikAutonomia.value.godzinyDoWyczerpania, 1)} h</WynikGlowny>
             {wynikAutonomia.value.godzinyDoWyczerpaniaZredukowany !== null && (
               <p className="mt-1 text-small">
                 {t("UI-WAMENE-COMSYMTAB-REDUKCJI", { godzinyDoWyczerpaniaZredukowany: wynikAutonomia.value.godzinyDoWyczerpaniaZredukowany.toFixed(1) })}

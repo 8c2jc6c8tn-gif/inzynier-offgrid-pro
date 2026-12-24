@@ -2,7 +2,7 @@
 
 import type { PunktGps } from "@/lib/core/modules/lokalizacja/skaner-dzialki/input"
 import { liczba } from "@/lib/lokalizacja/model-dzialki"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { Ikona, IKONA } from "@/components/ui/ikona"
 
 /**
@@ -19,6 +19,7 @@ export function ListaPunktow({
   pokazWysokosc: boolean
   onZmien: (punkty: PunktGps[]) => void
 }) {
+  const { fx } = useFormaty()
   const t = useTranslate()
   if (punkty.length === 0) return <p className="text-small text-muted-foreground">{t("UI-LISPUN-BRAK-PUNKTOW")}</p>
   // Długie obrysy (np. 70 wierzchołków budynku z ULDK) — lista zwinięta, geometria i tak jest na mapie.
@@ -29,7 +30,7 @@ export function ListaPunktow({
         <li key={`${i}-${p.szerokosc}-${p.dlugosc}`} className="flex flex-wrap items-center gap-2">
           <span className="w-6 text-right font-semibold">{i + 1}.</span>
           <span className="tabular-nums text-muted-foreground">
-            {p.szerokosc.toFixed(6)}, {p.dlugosc.toFixed(6)}
+            {fx(p.szerokosc, 6)}, {fx(p.dlugosc, 6)}
           </span>
           {pokazWysokosc && (
             <label className="flex items-center gap-1">

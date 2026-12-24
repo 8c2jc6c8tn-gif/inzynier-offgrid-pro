@@ -1358,3 +1358,13 @@ Status: 🔎 nowe
 Dlaczego warto zgłosić do new-app-standards: każda aplikacja z 9.0a ma ten sam rejestr i może przepuścić przez niego losowe dane jednym skryptem; to najtańszy przegląd całej aplikacji, jaki udało się wykonać.
 
 Status: 🔎 nowe
+
+
+## [24.12.2026] 17.13 `toFixed` w JSX: liczenie trafień grepem zawyża problem trzykrotnie; test na drzewie składni rozróżnia treść JSX od parametru `t()`
+
+**Problem:** reguła z 10.12.2026 (17.13, źródło szkieletowy D215) każe wykrywać `.toFixed(` w treści JSX. W tym projekcie `grep` dał 148 trafień w 80 plikach, ale `t(kod, { x: v.toFixed(1) })` jest poprawne (nasze `podstaw` zamienia kropkę w parametrze na separator języka), a ścieżki SVG, `Number(x.toFixed(2))` zapisywane do projektu i wartości pól edycji też są poprawne. Realnie błędne były 44 miejsca (wynik główny ekranów wypisywany wprost jako dziecko JSX, „12.5 W” w polskim interfejsie), w 37 plikach.
+**Rozwiązanie:** (1) formatownik `fx(x, n)` obok `f0…f3` w haku formatującym: **dokładnie** `n` miejsc po przecinku, bo `f1` (najwyżej 1 miejsce) zmieniłoby „1,50” w „1,5”; (2) test `lib/__tests__/liczby-w-widoku.test.ts` na drzewie składni: zabrania `toLocale…String("literał")` i `Intl.*Format("literał")` poza krótką listą wyjątków z uzasadnieniem oraz `toFixed` jako treści JSX (przejście po przodkach: `t(…)` i atrybut JSX przerywają szukanie); (3) migrację zrobił jednorazowy skrypt na drzewie składni (podmiana wywołania, dopisanie `fx` do istniejącego `useFormaty()` albo nowej linii z importem), a typecheck i lint zamknęły resztę (jeden efekt wymagał `useCallback`, bo formatter trafił do tablicy zależności).
+**Uzupełnienie 17.13 pkt 3:** test z reguły zabraniającej stałego locale w tym projekcie nie istniał mimo reguły od 18.10.2026 (audyt Y.11 znalazł 181 miejsc, migracja je usunęła, ale nic nie pilnowało nawrotu); znalazł jedno pozostałe (`formatujMoment`). Funkcje domenowe zwracające tekst z liczbą powinny przyjmować formatownik jako parametr (domena nie wybiera locale), co test wymusza pośrednio.
+Dlaczego warto zgłosić do new-app-standards: szkielet i zero-waste mają ten sam układ (hak formatujący + `t()` z parametrami), więc ta sama pułapka z liczeniem grepem; gotowy test (ok. 100 linii, zależność: `typescript`) można dołączyć do `docs/przyklady/i18n/` jako przykład referencyjny.
+
+Status: 🔎 nowe

@@ -12,7 +12,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { LICZBA_PANELI_SANITY_MAX } from "@/lib/core/modules/pv/konfigurator-stringow/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type Mode = KonfiguratorStringowInput["mode"]
 
@@ -41,6 +41,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function KonfiguratorStringowPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("konfigurator-stringow", STAN_POCZATKOWY, {
     // `liczbaPaneli` is not linked: it is the whole array in the pure series OR the pure parallel mode, not one string.
@@ -168,7 +169,7 @@ export default function KonfiguratorStringowPage() {
           <p className="mt-1">{t("UI-KONSTR-POLICZYC-SPRAWDZ-DANE")}</p>
         ) : (
           <WynikGlowny>
-            {result.value.voltageV.toFixed(1)} V{" \u00a0/\u00a0 "}{result.value.currentA.toFixed(2)} A
+            {fx(result.value.voltageV, 1)} V{" \u00a0/\u00a0 "}{fx(result.value.currentA, 2)} A
           </WynikGlowny>
         )}
         <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />

@@ -10,7 +10,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   wymianyPowietrzaNaH: string
@@ -25,6 +25,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function InfiltracjaPowietrzaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("infiltracja-powietrza", STAN_POCZATKOWY)
   const { wymianyPowietrzaNaH, kubaturaBudynkuM3, deltaTK } = stan
@@ -100,7 +101,7 @@ export default function InfiltracjaPowietrzaPage() {
         <p className="text-small text-muted-foreground">{t("UI-INFPOW-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom="ok" etykieta={t("UI-INFPOW-STRATA-CIEPLA-INFILTRACJE")}>
-          <WynikGlowny>{result.value.strataCieplnaKw.toFixed(2)} kW</WynikGlowny>
+          <WynikGlowny>{fx(result.value.strataCieplnaKw, 2)} kW</WynikGlowny>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>
       )}

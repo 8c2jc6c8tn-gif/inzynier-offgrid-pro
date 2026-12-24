@@ -10,7 +10,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   minNapiecieRoboczeV: string
@@ -23,6 +23,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function RyzykoNiskiegoNapieciaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("ryzyko-niskiego-napiecia", STAN_POCZATKOWY)
   const { minNapiecieRoboczeV, aktualneNapiecieSystemuV } = stan
@@ -85,7 +86,7 @@ export default function RyzykoNiskiegoNapieciaPage() {
         <p className="text-small text-muted-foreground">{t("UI-RYZNISNAP-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasCritical ? "blad" : "ok"} etykieta={hasCritical ? t("UI-RYZNISNAP-POMPA-WYLACZY") : t("UI-RYZNISNAP-MARGINES-PROGU-WYLACZENIA")}>
-          <WynikGlowny>{result.value.marginesV.toFixed(1)} V</WynikGlowny>
+          <WynikGlowny>{fx(result.value.marginesV, 1)} V</WynikGlowny>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>
       )}
