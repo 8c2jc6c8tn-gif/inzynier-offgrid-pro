@@ -12,7 +12,7 @@ export function ProjektWNawigacji({ className }: { className?: string }) {
   const projekt = useAktywnyProjekt()
   if (!lista || !projekt) return null
   return (
-    <Link href="/projekty" className={className ?? "w-fit text-xs text-muted-foreground hover:text-foreground hover:underline"}>
+    <Link href="/projekty" className={className ?? "inline-flex w-fit items-center text-xs text-muted-foreground hover:text-foreground hover:underline pointer-coarse:min-h-11"}>
       {t("UI-PRJ-NAW-PROJEKT", { nazwa: nazwaProjektu(projekt, lista, t) })}
     </Link>
   )

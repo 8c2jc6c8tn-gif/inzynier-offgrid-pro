@@ -6,7 +6,6 @@
  * autosave: nie dotyczy — every action writes at once (`lib/projekt/operacje.ts`, `magazyn-wartosci.ts`); the name field saves
  * on every change through `zmienNazwe`.
  */
-import Link from "next/link"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Pole, PoleCheckbox, PoleSelect } from "@/components/ui/pole"
@@ -21,6 +20,7 @@ import { zapiszWartosci } from "@/lib/projekt/magazyn-wartosci"
 import { useListaProjektow, useWartosciProjektu, useWartosciWieluProjektow } from "@/lib/projekt/use-projekt"
 import { GRUPY_WIELKOSCI, ID_WIELKOSCI, takaSamaLiczba, WIELKOSCI, type WartosciProjektu, type WielkoscId } from "@/lib/projekt/wielkosci"
 import type { Projekt } from "@/lib/projekt/projekty"
+import { LinkPowrotu } from "@/components/ui/link-powrotu"
 
 const KLUCZ_GRUPY: Record<(typeof GRUPY_WIELKOSCI)[number], string> = {
   lokalizacja: "UI-PRJ-G-LOKALIZACJA",
@@ -87,9 +87,7 @@ export default function ProjektyPage() {
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
       <div>
-        <Link href="/" className="rounded-md text-small text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none">
-          {t("UI-MOD-PULPIT")}
-        </Link>
+        <LinkPowrotu href="/">{t("UI-MOD-PULPIT")}</LinkPowrotu>
         <h1 className="mt-2 text-h1 font-semibold">{t("UI-PRJ-TYTUL")}</h1>
         <p className="mt-1 text-small text-muted-foreground">{t("UI-PRJ-OPIS")}</p>
         <p className="mt-1 text-small text-muted-foreground">{t("UI-PRJ-KRAJ-OPIS")}</p>

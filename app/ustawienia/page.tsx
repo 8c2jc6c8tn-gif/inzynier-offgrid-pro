@@ -28,6 +28,7 @@ import {
   type PulpitState,
 } from "@/lib/pulpit/storage"
 import { cn } from "@/lib/utils"
+import { LinkPowrotu } from "@/components/ui/link-powrotu"
 
 export default function UstawieniaPage() {
   const stan = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
@@ -73,12 +74,7 @@ export default function UstawieniaPage() {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
       <div>
-        <Link
-          href="/"
-          className="rounded-md text-small text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          {t("UI-UST-PULPIT")}
-        </Link>
+        <LinkPowrotu href="/">{t("UI-UST-PULPIT")}</LinkPowrotu>
         {/* Kafel 14 nie ma miejsca w siatce pulpitu, więc Bob (D84) pokazuje się tu, jak na stronach modułów. */}
         <IlustracjaKafla kafelId={USTAWIENIA_KAFEL.id} wariant="baner" />
         <h1 className="mt-2 text-h1 font-semibold">

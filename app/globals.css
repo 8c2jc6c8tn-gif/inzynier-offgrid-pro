@@ -285,6 +285,18 @@
   }
 }
 
+/* iOS Safari zooms the whole page when a focused text field has a computed font size under 16 px and does not zoom
+   back by itself — a calculator form then jumps sideways on every tap. Compact fields (text-small, text-caption, w-14
+   number cells) keep their desktop size; a touch screen gets 16 px. Unlayered on purpose: it must win over the
+   utilities layer whatever class a screen puts on the control. Checkbox, radio, range, colour and file keep their size. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 /* WCAG 2.2.2 / 2.3.3: a person who asked the system for less motion gets none from the shadcn open/close animations
    (tw-animate-css) or the skeleton pulse; the one component with its own rule (kafle-ikony.css) keeps it. */
 @media (prefers-reduced-motion: reduce) {
