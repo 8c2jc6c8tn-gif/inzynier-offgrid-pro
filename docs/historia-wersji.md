@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.62.4] — 24.12.2026
+
+Data i godzina zgodnie z językiem interfejsu (standard 17.13). Cztery miejsca wypisywały znacznik czasu przez `toLocaleString()` albo `toLocaleTimeString()` bez podanego locale, więc format szedł za ustawieniami przeglądarki, a nie za językiem aplikacji: „Pobrano” przy kursach walut (`waluta-wybor`), czas zdarzeń w historii (`historia-zdarzen`) oraz czas próbki i alarmu w „Pomiarach na żywo”. Dodane `formatujDateICzas` i `formatujCzas` w `lib/i18n/liczby.ts` oraz hak `useFormatCzasu()`; test `liczby-w-widoku` zabrania teraz także wywołań `toLocale…String()` bez locale. Przy okazji usunięty jednorazowy skrypt `scripts/migracja-i18n-ui.mjs` (lista zapadkowa tekstów interfejsu jest pusta) i zweryfikowana z kodem lista zadań (14 wpisów oznaczonych jako zrobione).
+
+Wpływ na liczby: brak. Zmienia się tylko zapis daty i godziny (np. „18.10.2026, 14:05:09” w polskim, „18/10/2026, 14:05:09” w angielskim interfejsie).
+
 ## [3.62.3] — 24.12.2026
 
 Interfejs na telefonie (iPhone). Audyt 310 tras w emulacji iPhone’a 13 (390 px): żaden ekran nie wystaje poza szerokość, ale 33 ekrany miały pola formularza z czcionką poniżej 16 px (iOS Safari przybliża wtedy całą stronę przy kliknięciu pola i sam jej nie oddala) oraz bardzo małe cele dotyku. (1) **Pola tekstowe, listy wyboru i pola wielowierszowe mają na ekranie dotykowym 16 px** (jedna reguła w `globals.css`, `@media (pointer: coarse)`); na komputerze rozmiary bez zmian. (2) **„?” i „i” mają niewidoczny obszar dotyku 44 px** (wcześniej 16×19 px przy każdym polu). (3) **„← Wstecz”, link projektu i okruszki** mają na dotyku wysokość min. 44 px (okruszki 28 px). (4) **Jeden komponent `LinkPowrotu`** zamiast pięciu skopiowanych linków „← Pulpit” (lista modułu, projekty, ustawienia, perspektywy, wpis perspektywy).

@@ -10,7 +10,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react"
 import { DEFAULT_LANGUAGE, type Language } from "./language"
 import { getServerSnapshot, getSnapshot, subscribe } from "./storage"
-import { formatujLiczbe } from "./liczby"
+import { formatujCzas, formatujDateICzas, formatujLiczbe } from "./liczby"
 import { t } from "./t"
 import { czyZaladowany, subskrybujSlowniki, zaladujJezyk } from "./rejestr-slownikow"
 import { kursEfektywny, symbolWaluty } from "@/lib/waluta/przelicz"
@@ -82,6 +82,18 @@ export function useTranslate(stalaPln = false) {
 export function useFormatLiczby() {
   const language = useLanguage()
   return useCallback((x: number, opcje?: Intl.NumberFormatOptions) => formatujLiczbe(x, language, opcje), [language])
+}
+
+/** Date-time and time-of-day formatters bound to the UI language (replace `toLocaleString()` without a locale in screens, 17.13). */
+export function useFormatCzasu() {
+  const language = useLanguage()
+  return useMemo(
+    () => ({
+      dataICzas: (ms: number | Date) => formatujDateICzas(new Date(ms), language),
+      czas: (ms: number | Date) => formatujCzas(new Date(ms), language),
+    }),
+    [language],
+  )
 }
 
 /** The usual roundings of screens, bound to the UI language: `f0`…`f3` = at most 0…3 decimal places (stable between renders). */

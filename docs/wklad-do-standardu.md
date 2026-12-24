@@ -1368,3 +1368,12 @@ Status: 🔎 nowe
 Dlaczego warto zgłosić do new-app-standards: szkielet i zero-waste mają ten sam układ (hak formatujący + `t()` z parametrami), więc ta sama pułapka z liczeniem grepem; gotowy test (ok. 100 linii, zależność: `typescript`) można dołączyć do `docs/przyklady/i18n/` jako przykład referencyjny.
 
 Status: 🔎 nowe
+
+
+## [24.12.2026] 17.13 pkt 3: wywołanie `toLocale…String()` bez argumentu też łamie regułę; test powinien to zabraniać, nie tylko literał locale
+
+**Problem:** reguła 17.13 zabrania stałego locale (`toLocaleString("pl-PL")`), a test-strażnik tego projektu pilnował wyłącznie literałów. Wywołanie bez argumentu (`new Date(ms).toLocaleString()`, `toLocaleTimeString()`) przechodziło, choć używa locale przeglądarki: w interfejsie angielskim na polskiej przeglądarce data była po polsku i odwrotnie. Znalazły to dopiero ręczne przejście listy zadań z kodem (4 miejsca: kursy walut, historia zdarzeń, pomiary na żywo).
+**Rozwiązanie:** w teście na drzewie składni dodać gałąź `if (!n.arguments[0])` dla `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` (wyjątek tylko moduł formatujący); formattery `formatujDateICzas` i `formatujCzas` obok `formatujDate` oraz hak zwracający je związane z językiem UI.
+Dlaczego warto zgłosić do new-app-standards: każda aplikacja rodziny z wielojęzycznym UI ma ten sam test i ten sam wyłom; poprawka to dwie linie w teście przykładowym (`docs/przyklady/i18n/`) i jedno zdanie w 17.13 pkt 3 („także bez argumentu”).
+
+Status: 🔎 nowe
