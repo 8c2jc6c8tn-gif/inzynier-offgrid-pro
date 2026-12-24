@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.64.1] — 24.12.2026
+
+Data i godzina zgodnie z językiem interfejsu (standard 17.13). Cztery miejsca wypisywały znacznik czasu przez `toLocaleString()` albo `toLocaleTimeString()` bez podanego locale, więc format szedł za ustawieniami przeglądarki, a nie za językiem aplikacji: „Pobrano” przy kursach walut (`waluta-wybor`), czas zdarzeń w historii (`historia-zdarzen`) oraz czas próbki i alarmu w „Pomiarach na żywo”. Dodane `formatujDateICzas` i `formatujCzas` w `lib/i18n/liczby.ts` oraz hak `useFormatCzasu()`; test `liczby-w-widoku` zabrania teraz także wywołań `toLocale…String()` bez locale. Przy okazji usunięty jednorazowy skrypt `scripts/migracja-i18n-ui.mjs` (lista zapadkowa tekstów interfejsu jest pusta) i zweryfikowana z kodem lista zadań (14 wpisów oznaczonych jako zrobione).
+
+Wpływ na liczby: brak. Zmienia się tylko zapis daty i godziny (np. „18.10.2026, 14:05:09” w polskim, „18/10/2026, 14:05:09” w angielskim interfejsie).
+
 ## [3.64.0] — 24.12.2026
 
 Nowy ekran **„Twój system w 10 minut” (kreator)** — jedna ścieżka od zużycia do wstępnego doboru całego układu, z jedną stroną werdyktu (analiza rynkowa 04.11.2026, poz. 2). Cztery kroki (zużycie, magazyn, panele PV, instalacja) i krok „Werdykt”: pojemność magazynu (znamionowa i w Ah), napięcie układu, moc falownika, bezpiecznik DC z rozłącznikiem, liczba paneli i moc PV, nadwyżka PV i czas doładowania po dobach autonomii, przekrój kabla DC ze spadkiem napięcia. Kreator **nie ma własnej fizyki** — łączy istniejące silniki („Dobór pojemności”, „Dobór mocy falownika”, „Napięcie systemowe”, „Dobór bezpiecznika i rozłącznika”, „Dobór przekroju kabla”); kabel liczony na prąd najmniejszego bezpiecznika. Zużycie i moc szczytowa można wstawić z listy odbiorników; wyniki trafiają do projektu (pojemność znamionowa, napięcie, falownik, panele, moc PV, przekrój). Strona werdyktu ma druk (PDF z przeglądarki). Uzysk PV (kWh/kWp na dobę miesiąca projektowego) wpisuje użytkownik — kreator nie zgaduje go bez danych pogodowych. Narzędzie AI `policz_twoj_system`. Wyeksportowano funkcję `rekomendujNapiecieV` z silnika „Napięcie systemowe” (ta sama reguła progów 1000/3000 W).
