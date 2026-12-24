@@ -22,6 +22,9 @@ Powiązane: [01 Architektura](01-architektura.md) · [05 Baza danych i offline-f
 
 **Uzasadnienie.** Zachowanie mapowania 1:1 to warunek integralności (rozdział 14) i szybkiej nawigacji między dokumentem specyfikacji a kodem — ktoś czytający specyfikację musi umieć od razu znaleźć odpowiadający jej kod, i odwrotnie.
 
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 03.12.2026, D240), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **„Zduplikowane pole” bywa inną wielkością o podobnej nazwie.** Przed scaleniem dwóch pól w jedno źródło (19.5, 3.1) sprawdza się jednostkę oraz warunki pomiaru i definicję wielkości. Przykład: krotność wymiany powietrza `n` (wentylacja w warunkach pracy) i zmierzone `n50` (szczelność przy 50 Pa) to różne liczby, łączy je dopiero model infiltracji z normy; podstawienie jednej za drugą zawyżyłoby straty kilkadziesiąt razy. Różne wielkości wiąże się wzorem ze źródłem, nie podstawieniem, a brak pomiaru daje jawny komunikat w wyniku, nie ciche zero (3.7 pkt 1).
+
+
 ## 2.3. Model rekordu/projektu użytkownika
 
 **Reguła.** Główna jednostka pracy w aplikacji (projekt, wpis, rekord — nazwa zależy od domeny) zawiera co najmniej: identyfikator, nazwę, kontekst ogólny (np. lokalizację, kategorię), `schema_version`, datę utworzenia i modyfikacji, parametry domenowe, wybrane warianty, wyniki logiki domenowej, ostrzeżenia, załączniki (zdjęcia/notatki), historię decyzji, oraz — jeśli domena tego wymaga — harmonogram i kosztorys.
@@ -39,6 +42,9 @@ Powiązane: [01 Architektura](01-architektura.md) · [05 Baza danych i offline-f
 [07.10.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpisy z 05.10.2026), decyzja właściciela repo. **Kolejność: migracja przed scaleniem z domyślnymi.** Migracja działa na **surowych danych** zapisu (gdy `schema_version` jest niższa), dopiero potem następuje scalenie z wartościami domyślnymi nowej wersji. Odwrotna kolejność gubi informację „to pole nie istniało”: nowe pole dostaje domyślną wartość korzystniejszą dla wyniku, zanim migracja zdąży wybrać wariant bezpieczny dla starego projektu. Błąd jest cichy (projekt się otwiera i liczy, tylko z innym założeniem). Test: stary zapis bez nowego pola, po wczytaniu niesie wartość z migracji, nie z domyślnych.
 
 **Właściwość z katalogu skopiowana do zapisu.** Zapis projektu, który niesie kopię stałej z katalogu (np. µ, λ, ρ materiału), nie dostanie poprawki katalogu. Albo zapis odwołuje się do pozycji katalogu po id, albo każda zmiana wartości w katalogu idzie z migracją podmieniającą wyłącznie dawne wartości domyślne (nie wartości zmienione przez użytkownika).
+
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 02.12.2026, D232), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Nadpisanie ręczne to obecność klucza, nie zero.** W polu „z projektu + nadpisz ręcznie” nadpisanie przechowuje się jako obecność klucza (albo `null` = brak nadpisania), nigdy jako 0. Gdy pole dotąd wyłącznie ręczne dostaje podpowiedź z projektu, zapisane wcześniej zera zmieniają znaczenie (dawniej „nie wliczone”, teraz blokowałyby podpowiedź na zawsze) — taka zmiana zawsze podnosi wersję schematu i ma migrację starych zer, a UI odróżnia „puste pole = wróć do wartości z projektu” od „wpisane 0 = świadomie wyłączone”.
+
 
 ## 2.5. Zakaz luźnych struktur między warstwami
 

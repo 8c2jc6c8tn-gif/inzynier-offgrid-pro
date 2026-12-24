@@ -1,6 +1,6 @@
 # 10 — Testy
 
-Powiązane: [03 Jądro logiki domenowej](03-jadro-obliczeniowe.md) · [02 Model danych](02-model-danych.md) · [11 CI/Deployment](11-ci-deployment.md)
+Powiązane: [03 Jądro logiki domenowej](03-jadro-obliczeniowe.md) · [02 Model danych](02-model-danych.md) · [11 CI/Deployment](11-ci-deployment.md) · [21 Diagnostyka awarii](21-diagnostyka-awarii.md) [10.12.2026]
 
 ---
 
@@ -28,17 +28,32 @@ Dla każdej funkcji/modułu logiki domenowej, obowiązkowo:
 
 Testy są deterministyczne — brak losowości, brak zależności od czasu systemowego czy zewnętrznej sieci w teście jednostkowym.
 
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 28.11.2026, D229) i zero-waste (U.4, wpis z 23.11.2026, B-061/B-064), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Dwie ciche pułapki danych testowych.**
+1. **Fikstura z wynikami kilku modułów powstaje z jednego zestawu danych wejściowych** (helper „policz dla geometrii X”), nigdy przez sklejenie stałego wyniku jednego modułu z innymi danymi drugiego. Realny przypadek: wynik fundamentów dla szerokości 6 m sklejony z belką liczoną dla 2 i 12 m — test był zielony, dopóki belka liczyła podpory sama; gdy zaczęła brać je z fundamentów (jedno źródło, 3.1), test padł bez żadnego błędu w aplikacji.
+2. **Testy logiki terminów nie używają stałych dat kalendarzowych.** Data „w przyszłości” po swoim upływie testuje już inny przypadek i może przechodzić z błędnego powodu. Daty względne do „teraz” (`addDays(n)`), a granice (pierwszy i ostatni dzień miesiąca, koniec roku, 0 dni do terminu, zmiana czasu) ustawia się jawnie zegarem testowym (np. `vi.setSystemTime`). Opcjonalnie strażnik (11.9) zgłaszający literały `20\d\d-\d\d-\d\d` w testach modułów domenowych.
+
+
 ## 10.3. Test integracyjny całego jądra na danych domyślnych
 
 **Reguła.** Dla projektów z architekturą wielomodułową (rozdział 01.2) — jeden test rejestrujący wszystkie moduły, przeliczający je na danych domyślnych nowego projektu, sprawdzający że żaden moduł nie kończy status `BŁĄD` na danych startowych, i weryfikujący że propagacja zmian (kaskada "dirty") poprawnie przechodzi przez cały graf zależności.
 
 **Uzasadnienie.** Ten pojedynczy test wyłapuje całą klasę błędów integracyjnych, których żaden test jednostkowy pojedynczego modułu nie zobaczy — sprawdzone w praktyce jako skuteczne (realnie wykrywał błędy przed wdrożeniem).
 
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpisy z 04.11.2026 D212, 23.11.2026 #43 i 27.11.2026 D227), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Spójność aplikacji, nie tylko poprawność modułów.** Tysiące zielonych testów modułów nie wykryły w jednym projekcie martwych pól formularzy, parametru globalnego docierającego do części modułów ani map UI pomijających jedną czwartą modułów. Test modułu sprawdza moduł względem jego wejść, nie to, czy czyta wszystko, co powinien. Dlatego obok testu z 10.3:
+1. **Skan całego jądra na pustych i zerowych danych** — wszystkie wyniki przeszukane na `NaN`/`Infinity` (z 3.3: niemożliwe dane dają brak wyniku, nie NaN).
+2. **Test kompletności każdej ręcznej mapy „identyfikator modułu → nazwa / trasa / klucz i18n”** względem rejestru modułów, plus „każda trasa z mapy ma stronę”. Bez niego alert pokazywał surowy identyfikator bez przycisku naprawy.
+3. **Nowy parametr globalny (np. liczba kondygnacji) dostaje test „z parametrem i bez”** we wszystkich modułach, które z definicji od niego zależą (3.1).
+4. **Sonda wrażliwości grafu** jako narzędzie audytowe (15.25 pkt 2): zbuduj jądro ze stanu domyślnego, zmieniaj po kolei każdy liść Seeda (liczba, bool, wybór ze scenariuszy dla enumów), przeliczaj i porównuj wyniki i statusy z bazą; wynik to macierz „pole → moduły, które zareagowały”. Uruchamiana osobną konfiguracją poza `npm test`, bo niczego nie asertuje; przy nowym polu albo module sprawdza się, czy pole dociera do modułów, które powinny od niego zależeć, a po naprawie powiązania dopisuje się zwykły test „zmiana X zmienia Y”.
+
+
 ## 10.4. Definicja ukończenia zadania (DoD)
 
 Zadanie jest ukończone, gdy: kod działa, testy przechodzą, typowanie nie zgłasza nowych błędów, nie ma martwego kodu ani nieużywanych importów, dokumentacja (w tym `docs/memory.md` jeśli dotyczy — rozdział 14) została zaktualizowana, zmiana nie narusza innych modułów.
 
 [29.09.2026] ✅ DODANO — dla ekranu (nowego albo zmienionego) DoD obejmuje dodatkowo komplet warstw z **8.12** (autosave, tłumaczenia we wszystkich językach minimalnego zestawu, `?` przy polach, „i” przy tytule, opis narzędzia AI) oraz zielone strażniki 11.9.
+
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 04.11.2026, D213), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Atrapy z prototypu przed wydaniem.** Szablon z prototypu UI (v0, Figma) w domyślnym seedzie wygląda jak prawdziwe dane i przechodzi każdy test, który sprawdza właśnie te wartości. Lista przed wydaniem obejmuje: (1) nowy, pusty projekt pokazuje brak danych, nie wartości przykładowe; (2) w komponentach nie ma stałych liczb ani dat zastępujących wynik modułu. Naprawa istniejących danych: migracja zeruje wyłącznie stan identyczny z atrapą (porównanie z zachowaną kopią szablonu), żeby nie skasować prawdziwej pracy użytkownika.
+
 
 ## 10.5. Kompleksowy audyt modułu wg 8 uniwersalnych kryteriów (K1–K8)
 
@@ -82,6 +97,9 @@ Legenda statusu przy prowadzeniu audytu: ✅ sprawdzone i potwierdzone · ❌ sp
 [16.09.2026] ✅ DODANO — źródło: zero-waste (U.4). Etykieta "flaky, uruchom ponownie" bez diagnozy jest kuszącym skrótem, który w praktyce tego projektu za każdym razem krył realny błąd produkcyjny, nie szum środowiskowy (patrz 16.7 — trzykrotnie ten sam wzorzec błędu znaleziony właśnie dzięki odmowie tego skrótu).
 
 **Reguła.** Niestabilny test e2e wymaga, PRZED jakąkolwiek etykietą "flaky": powtórzenia w izolacji i pod obciążeniem, oraz realnej diagnozy stanu/DOM-u w chwili awarii (nie samego faktu, że test czasem czerwony). Dopiero brak powtarzalności PO takiej diagnozie kwalifikuje coś jako szum środowiskowy — nigdy sam brak powtórzenia w kolejnym przebiegu CI.
+
+[10.12.2026] ✅ DODANO — źródło: zero-waste (U.4, wpis z 23.11.2026, B-070), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Technika diagnozy i kryterium zamknięcia.** Przy teście padającym w części przebiegów dwie kolejne intuicyjne diagnozy („test niestabilny”, „SW wisi / artefakt wersji przeglądarki”) były błędne; rozstrzygnął pomiar. (1) Zdarzenia sieci z przeglądarki przez CDP (`Network.requestWillBeSent` / `loadingFailed`) pokazały, że dokument przychodzi poprawnie i po ~10 ms jest przerywany przeładowaniem. (2) Logi zdarzeń strony (`online`, `pagehide`) zbiera się kanałem, który przeżywa przeładowanie (`console.log` przechwytywany przez test), nie zmienną w oknie. (3) Błąd przerywany jest zamknięty dopiero po serii N pełnych przebiegów z rzędu na zielono (tu 8), nigdy po jednym.
+
 
 ## 10.8. E2E offline dla Service Workera własnego — bez nowych zależności
 

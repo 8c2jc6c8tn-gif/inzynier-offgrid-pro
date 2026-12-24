@@ -1,6 +1,6 @@
 # 07 — Bezpieczeństwo i prywatność
 
-Powiązane: [06 API i sieć](06-api-i-siec.md) · [09 Zasady i granice AI](09-ai-w-produkcie.md) · [11 CI/Deployment](11-ci-deployment.md)
+Powiązane: [06 API i sieć](06-api-i-siec.md) · [09 Zasady i granice AI](09-ai-w-produkcie.md) · [11 CI/Deployment](11-ci-deployment.md) · [21 Diagnostyka awarii](21-diagnostyka-awarii.md) [10.12.2026]
 
 ---
 
@@ -49,6 +49,11 @@ Powiązane: [06 API i sieć](06-api-i-siec.md) · [09 Zasady i granice AI](09-ai
 
 [24.09.2026] ✅ DODANO — źródło: inzynier-offgrid-pro (U.4), ta sama praca co skrypt kopiujący plik workera do `public/` (rozdz. 11.7). Biblioteka z własnym Web Workerem (np. MapLibre GL 6) wymaga w CSP dyrektywy **`worker-src 'self' blob:`** — bez niej przeglądarka blokuje uruchomienie workera nawet gdy plik fizycznie istnieje pod poprawną ścieżką (11.7), błąd nieodróżnialny na pierwszy rzut oka od samego brakującego pliku.
 
+[09.12.2026] ✅ DODANO — źródło: przegląd kodu projektów downstream na prośbę właściciela repo (inzynier-offgrid-pro `proxy.ts`, inzynier-szkieletowy-pro `next.config.mjs`, zero-waste `lib/security/csp.ts`). Dwie rzeczy, które projekty rodziny już stosują, a standard dotąd nie nazywał:
+
+- **Minimalny komplet dyrektyw CSP poza `script-src`.** Do `default-src 'self'` i `frame-ancestors 'none'` dopisz zawsze `base-uri 'self'` (wstrzyknięty `<base href>` nie przekieruje względnych adresów skryptów na obcą domenę) i `form-action 'self'` (wstrzyknięty formularz nie wyśle danych na obcy adres). Obie nic nie kosztują w aplikacji, która nie wysyła formularzy poza własny origin. `connect-src`/`img-src` budowane z jawnej listy originów, które kod realnie odpytuje, każdy z komentarzem, skąd się wziął (wzorzec zero-waste i offgrid), nigdy z `*`.
+- **CSP ustawiana dynamicznie (nonce, 7.3 (b)) trafia na każdą ścieżkę zwrotu middleware/proxy**, także na przekierowanie do logowania i odpowiedź bez skonfigurowanego backendu. Jedna funkcja dokładająca nagłówek, wołana przy każdym `return` (offgrid: `zastosujCsp`), zamiast dopisywania nagłówka tylko na ścieżce „szczęśliwej”.
+
 ## 7.4. Checklist bezpieczeństwa kodu (definicja ukończenia — patrz też 10.4, 14.6)
 
 - Brak sekretów w repozytorium (konfiguracja wyłącznie przez zmienne środowiskowe).
@@ -58,6 +63,8 @@ Powiązane: [06 API i sieć](06-api-i-siec.md) · [09 Zasady i granice AI](09-ai
 - Zakaz budowania komend powłoki przez konkatenację tekstu (parametryzowane wywołania zawsze).
 - Zapytania SQL wyłącznie przez ORM/query builder z parametrami wiązanymi (bind parameters) — zakaz budowania SQL przez konkatenację/interpolację surowego tekstu, niezależnie od tego, czy backend to Supabase czy inny Postgres/baza. *(dopisane 15.09.2026 — źródło: właściciel repo, audyt zabezpieczenia sesji. To osobne zagrożenie od RLS z 6.5: RLS rozstrzyga, do których wierszy zapytanie ma prawo dotrzeć — parametryzacja rozstrzyga, czy dane wejściowe mogą w ogóle zmienić treść samego zapytania. Projekt może mieć wzorcową RLS i nadal być podatny na SQL injection, jeśli gdziekolwiek buduje zapytanie przez konkatenację stringów.)*
 - Nowa funkcja korzystająca z API przeglądarki wymagającego uprawnienia (geolokalizacja, kamera, mikrofon, itd.) zaczyna od sprawdzenia nagłówka `Permissions-Policy` (7.3) — szablonowy nagłówek mógł już domyślnie wyłączyć to uprawnienie (np. `geolocation=()`), po cichu blokując funkcję bez błędu tłumaczącego przyczynę. *(dopisane 24.09.2026 — źródło: inzynier-offgrid-pro (U.4), realny przypadek: nowa funkcja GPS nie działała, przyczyną był szablonowy `Permissions-Policy: geolocation=()` ustawiony wcześniej z zupełnie innego powodu.)*
+- Każdy endpoint przyjmujący treść od klienta (Route Handler, Server Action, proxy do zewnętrznego API, w tym proxy AI) najpierw sprawdza **rozmiar surowego żądania** (twardy limit znaków/bajtów przed `JSON.parse`), potem kształt przez schemat (np. zod `safeParse`) z limitami długości tablic i stringów. Odpowiedź błędu to kod, nie surowy tekst wyjątku. Klucz API użytkownika (BYOK, 9.x) przekazywany nagłówkiem nigdy nie jest logowany ani zapisywany. *(dopisane 09.12.2026 — źródło: inzynier-szkieletowy-pro `app/api/ai/czat/route.ts`, inzynier-offgrid-pro `app/api/pvgis/*`.)*
+- Limit rozmiaru i typu wgrywanego pliku egzekwowany **po stronie serwera magazynu** (np. Supabase Storage: `file_size_limit`, `allowed_mime_types` na buckecie), nie tylko przez kompresję/walidację w kliencie — podpisany URL uploadu da się wywołać bezpośrednio, z pominięciem aplikacji. Prywatne pliki serwowane wyłącznie przez krótkotrwały podpisany URL (minuty), a ścieżka pliku budowana z sesji (właściciel/grupa z `auth.uid()`), nigdy z parametru żądania. *(dopisane 09.12.2026 — źródło: zero-waste, migracja `0008_photos_storage_limits.sql`, `app/api/photos/download-url/route.ts`.)*
 
 ## 7.5. Prywatność lokalna-domyślna
 
@@ -70,6 +77,8 @@ Powiązane: [06 API i sieć](06-api-i-siec.md) · [09 Zasady i granice AI](09-ai
 **Uzasadnienie.** To rozszerza zasadę offline-first (rozdział 05) o wymiar prywatności, nie tylko dostępności — "działa bez internetu" i "nic nie wycieka bez zgody" to dwie osobne, równie ważne właściwości.
 
 **Konsekwencja przy funkcjach lokalizacyjnych/społecznościowych.** Jeśli aplikacja udostępnia przybliżoną lokalizację innym użytkownikom (np. do porównań regionalnych czy funkcji społecznościowych), pozycja jest zaokrąglana do siatki/gminy, **nigdy** dokładny punkt GPS. To nie jest tylko kwestia prywatności w sensie ogólnym — jeśli lokalizacja wskazuje coś o wysokiej wartości lub wrażliwości (np. adres domowy, duża instalacja, magazyn), ujawnienie dokładnego punktu to realne ryzyko fizyczne (np. włamania), nie tylko cyfrowe. Rozdzielczość ma to uwzględniać od pierwszej wersji, nie jako poprawkę po fakcie.
+
+[10.12.2026] ✅ DODANO — **Raporty błędów (rozdz. 21).** Diagnostyka awarii stosuje tę regułę tak: automatyczna wysyłka raportów jest opt-in, a komunikat zgody mówi, co jest i czego nie jest wysyłane (21.5). Raport z definicji nie zawiera danych wrażliwych z tej sekcji (21.3). Usunięcie danych wysłanych realizuje 30-dniowa retencja serwera (21.7), bo raport nie ma identyfikatora użytkownika, po którym dałoby się go wskazać.
 
 ## 7.6. Bezpieczeństwo płatności i freemium
 
@@ -86,3 +95,39 @@ Egzekwowanie limitów tier'u freemium wyłącznie po stronie serwera, nigdy tylk
 **Pliki wgrywane przez użytkownika jako osobny wektor.** SVG i podobne formaty mogące nieść wykonywalną zawartość (skrypty w SVG, aktywna treść w niektórych typach dokumentów) nigdy nie są renderowane bezpośrednio inline z danych użytkownika — albo oczyszczone z aktywnej zawartości po stronie serwera przed zapisem, albo serwowane z osobnej domeny/`sandbox` bez uprawnień do wykonania skryptu. Uzupełnia to kontrolę formatu uploadów z 7.4 (tam: rozmiar/typ pliku; tutaj: co ten plik może zrobić, jeśli mimo poprawnego typu niesie aktywną zawartość).
 
 **Granica.** To domyka model zagrożenia razem z 18.5 (cookie/CSRF) i 7.3 (CSP): 7.7 ogranicza, żeby złośliwy skrypt **nie powstał** w DOM-ie w pierwszej kolejności; CSP (7.3) ogranicza, co taki skrypt mógłby zrobić, gdyby jednak powstał; 18.5 ogranicza, co zyskałby atakujący, gdyby jednak się wykonał. Żadna pojedyncza warstwa nie jest wystarczająca sama — to świadomie obrona w głąb, nie redundancja do uproszczenia.
+
+## 7.8. Utwardzenie warstwy bazy: funkcje Postgres/Supabase RPC
+
+[09.12.2026] ✅ DODANO — źródło: przegląd kodu projektów downstream na prośbę właściciela repo. zero-waste (migracje `0002`, `0007`, `0015`) znalazł i załatał w audytach dwie luki tej samej klasy; inzynier-offgrid-pro (migracja `0003`) utwardził `search_path`. Dotyczy każdego projektu rodziny na Supabase/Postgres (18.4).
+
+**Model zagrożenia, który łatwo przeoczyć.** Klucz `anon` Supabase jest publiczny, a konto może założyć każdy. Każda funkcja, którą rola `anon` albo `authenticated` może wykonać, jest więc wywoływalna **bezpośrednio** (`/rest/v1/rpc/<nazwa>`), z pominięciem Route Handlera i całej logiki aplikacji. Komentarz „nasz kod nigdy nie przekaże cudzego id” niczego nie chroni. Wzorzec „klient → Route Handler → RPC” sugeruje, że Route Handler jest bramą, a nią nie jest: ochrona wrażliwej operacji (limit prób, losowość, sprawdzenie uprawnień) żyje **w samej funkcji SQL**, Route Handler (walidacja kształtu, CSRF) jest warstwą dodatkową, nigdy jedyną. *(uzupełnione 09.12.2026 — zero-waste B-071, `docs/wklad-do-standardu.md` z 23.11.2026.)*
+
+**Reguły.**
+1. **Publiczna funkcja nie przyjmuje identyfikatora właściciela.** Tożsamość ustala sama, przez `auth.uid()`; brak sesji to błąd, nie wynik „odmowa”. Gdy logika wymaga wersji z parametrem `owner_id` (np. wołanej z innej funkcji), to osobna funkcja wewnętrzna bez grantu dla `anon`/`authenticated`. Rozdzielenie na dwie funkcje zamiast warunku `if p_owner_id <> auth.uid()` jest celowe: warunek da się kiedyś usunąć przy refaktorze, brakującego parametru nie.
+2. **Brak grantu nie odbiera dostępu.** Nowa funkcja w Postgresie ma domyślnie `EXECUTE` dla `PUBLIC` (w Supabase dodatkowo dla `anon` i `authenticated`). Funkcja tylko dla harmonogramu (`pg_cron`) albo administratora dostaje jawne `revoke execute on function ... from public, anon, authenticated;` w tej samej migracji, w której powstaje.
+3. **Każda funkcja `security definer` ma stały `search_path`** — najlepiej `set search_path = ''` i w pełni kwalifikowane nazwy (`public.tabela`); dopuszczalne `set search_path = public`, gdy treść tego wymaga. Bez tego funkcja działa ze ścieżką wywołującego i obcy schemat może podstawić tabelę (linter Supabase: `function_search_path_mutable`).
+4. **RLS włączone na każdej tabeli z danymi użytkownika**, także pomocniczej (np. licznik limitu zapytań), z politykami `auth.uid() = owner_id` dla każdej operacji, której tabela potrzebuje.
+5. **Test przeglądowy przy każdej nowej migracji z funkcją**: kto może ją wywołać (`\df+` / `information_schema.routine_privileges`), co się stanie, gdy wywoła ją bezpośrednio z obcymi argumentami. Zapytanie kontrolne: `select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute');` — wynik zawiera wyłącznie funkcje celowo publiczne, każdą z uzasadnieniem. *(uzupełnione 09.12.2026 — zero-waste B-073.)*
+
+## 7.9. Sekrety do zgadywania: kody zaproszeń, tokeny w adresie, limity prób
+
+[09.12.2026] ✅ DODANO — źródło: zero-waste (migracje `0015_invite_hardening.sql`, `0006_calendar_subscription.sql`, `0002_rate_limits.sql`), audyt bezpieczeństwa D158/B-071. Uzupełnia 18.11 (limit w bazie, nie w pamięci procesu).
+
+**Losowość.** Każdy kod lub token dający dostęp (zaproszenie do grupy 18.7, link resetu, token subskrypcji kalendarza) powstaje z generatora kryptograficznego: `gen_random_uuid()` w Postgresie, `crypto.randomUUID()`/`crypto.getRandomValues()` w JS. Nigdy `random()`, `Math.random()` ani skrót z czasu (`md5(random()::text || clock_timestamp()::text)`) — czas jest odgadywalny, a `random()` nie jest kryptograficzny.
+
+**Krótki kod wymaga limitu prób.** Kod czytelny dla człowieka (np. 8 znaków hex = 32 bity) jest bezpieczny tylko razem z krótkim TTL (minuty), jednorazowością (kasowany po użyciu) i limitem prób na użytkownika (np. 5 na 10 minut), liczonym dla **każdej** próby, także nieudanej.
+
+**Pułapka transakcji.** Wywołanie RPC to jedna transakcja. Jeśli zły kod kończy się `raise exception`, wycofuje się także zapis próby do licznika, więc limit nigdy nie liczy prób nieudanych, czyli jedynych, o które chodzi. Zły lub wygasły kod zwraca `NULL` (aplikacja mapuje to na zwykły błąd 400), wyjątek zostaje tylko dla „limit wyczerpany”. Równoległe próby tego samego użytkownika serializuje `pg_advisory_xact_lock(hashtextextended('<cel>:' || auth.uid()::text, 0))` przed zliczeniem, inaczej wysłane naraz widzą ten sam stan licznika.
+
+**Token w adresie dla klientów bez sesji** (np. kalendarz subskrybowany przez Apple/Google): token jest całą autoryzacją, więc kryptograficzny, rotowalny jednym nadpisaniem (stary adres przestaje działać natychmiast), objęty limitem zapytań, a endpoint czyta dane przez funkcję `security definer` (7.8), nie przez otwartą politykę RLS. Przechowywanie jawne zamiast skrótu jest dopuszczalne tylko jako świadoma decyzja zapisana w rejestrze decyzji (zero-waste: użytkownik musi móc ponownie skopiować adres).
+
+## 7.10. Bramka logowania w middleware/proxy (Next.js + Supabase)
+
+[09.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (`proxy.ts`, `lib/auth/ciasteczka.ts`, `lib/auth/bezpieczny-powrot.ts`), inzynier-offgrid-pro (`proxy.ts`), zero-waste (`middleware.ts`). Wszystkie trzy projekty z kodem doszły niezależnie do tego samego kształtu; to jego wspólny mianownik. W Next 16 plik nazywa się `proxy.ts` (dawniej `middleware.ts`), zasady są te same.
+
+1. **Weryfikacja sesji po stronie serwera tylko przez `getUser()` albo `getClaims()`** (sprawdzają token), nigdy `getSession()` (czyta niezweryfikowaną zawartość cookie). Dotyczy middleware/proxy, Route Handlerów i Server Components.
+2. **Flagi cookie sesji wymuszane w `setAll`, nie tylko podane w `cookieOptions`.** Jedna funkcja nakłada `httpOnly: true`, `secure` (produkcja), `sameSite: 'lax'`, `path: '/'` na **każde** ciasteczko zapisywane przez bibliotekę auth, nadpisując jej opcje (szkieletowy: `wymuszoneOpcjeCiasteczka`). Zamyka pułapkę z 18.5 (biblioteka po cichu zapisuje cookie bez `HttpOnly`). `Lax`, nie `Strict`, bo magic link i OAuth przychodzą nawigacją z innej domeny (18.2).
+3. **Bramka w middleware/proxy, nie w layoutach** — biegnie przed renderowaniem, więc żadna strona nie „mignie” niezalogowanemu. Ścieżki publiczne jako jawna, krótka lista prefiksów. `/api/*` bez sesji dostaje `401` z kodem, nie przekierowanie do strony logowania.
+4. **Sprawdzenie CSRF (18.5) jako pierwszy krok dla mutacji `/api/*`**, przed odświeżeniem sesji i jakąkolwiek logiką (zero-waste).
+5. **Adres powrotu po logowaniu (18.2, open redirect) przez jedną funkcję walidującą**: dla powrotu w obrębie tej samej aplikacji przyjmuje wyłącznie ścieżkę względną (pełny URL dopuszcza tylko jawna allowlista własnych domen z 18.2, osobno, nigdy przez ten sam parametr bez sprawdzenia); odrzuca pełny URL, `//host`, znak `\`, znaki sterujące i nadmierną długość; rozwiązuje ścieżkę względem stałego, fikcyjnego originu i odrzuca wynik, który go opuszcza; odrzuca ścieżki samego logowania (pętla). Przy każdym odrzuceniu zwraca domyślne `/`. Przykład: inzynier-szkieletowy-pro `lib/auth/bezpieczny-powrot.ts` z testami.
+6. **Bez skonfigurowanego backendu auth bramka jest jawnie wyłączona** (komentarz i dokumentacja projektu), żeby nikt nie uznał samego istnienia pliku za działające logowanie. Produkcja bez konfiguracji to błąd wdrożenia, nie tryb pracy.

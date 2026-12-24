@@ -64,7 +64,7 @@ if (blokujace.length > 0) {
     "\nJeśli podatność jest świadomie zaakceptowana (np. brak łatki, ryzyko nie dotyczy sposobu użycia biblioteki),",
   )
   console.error(
-    "odnotuj to z powodem w docs/memory.md i dopiero wtedy zwolnij tę bramkę — nie omijaj jej bez wpisu.",
+    "odnotuj to z powodem w rejestrze decyzji (rejestr-decyzji.md, standard 11.5) i dopiero wtedy zwolnij tę bramkę — nie omijaj jej bez wpisu.",
   )
   process.exit(1)
 }
