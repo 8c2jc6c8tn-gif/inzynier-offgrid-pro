@@ -2,11 +2,17 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
-## [3.63.4] — 24.12.2026
+## [3.63.5] — 24.12.2026
 
 Interfejs na telefonie, trzecia partia. (1) **Nagłówek pulpitu** na telefonie (poniżej 640 px) zajmuje 82 px zamiast 190: nazwa programu i jeden rząd ikon (lokalizacja, tryb Live, perspektywy, ustawienia, dzwonek, motyw); podpisy ikon zostają dla czytników ekranu i w podpowiedziach, a nazwa projektu jest w karcie „Mój projekt” tuż pod spodem (na szerszych ekranach nagłówek bez zmian). Karta projektu i odstępy pulpitu są niższe; pierwszy rząd kafli zaczyna się o ok. 190 px wyżej. (2) **Cele dotyku 44 px** na ekranie dotykowym (`pointer: coarse`) w całej aplikacji, wg pomiaru w emulacji iPhone’a 13 na ok. 320 ekranach: wszystkie rozmiary przycisku `Button` (też szerokość), okruszki nad ekranami (były 28 px), linki „zobacz też” i „→” pod wynikami, pola w tabelach i formularzach (były 32–40 px), podsumowania rozwijanych sekcji, zaznaczanie grup kolorów w Ustawieniach, pole wyboru w `PoleCheckbox`. Strażnik w `lib/__tests__/cele-dotyku.test.tsx` pilnuje, żeby nowe pole z `min-h-8/9/10` miało też minimum dla dotyku. Pominięte celowo: moduły pogodowe, pliki zmieniane w otwartych PR #372 i #373, linki w środku zdania (wyjątek WCAG 2.5.8) i przyciski mapy (biblioteka MapLibre).
 
 Wpływ na liczby: brak. Zmiany tylko w wyglądzie i układzie na telefonie.
+
+## [3.63.4] — 24.12.2026
+
+Ekran „Uziemienie małej instalacji” (M12/E38) mówi do właściciela jachtu właściwymi słowami. Krytyczne ostrzeżenie o podwójnym połączeniu N–PE ma osobny tekst dla jachtu (keja, kadłub, metalowe części jachtu) zamiast słupka, kampera, podwozia i karoserii; tekst dla kampera nie wspomina już o jachcie. Tak samo dopasowane: opis pętli zwarcia, schemat i zdanie o samym połączeniu z ziemią (na jachcie: z wodą). PL/EN/RU. Kody i poziomy ostrzeżeń bez zmian; kalkulator 1.3.1.
+
+Wpływ na liczby: brak.
 
 ## [3.63.3] — 24.12.2026
 
