@@ -29,7 +29,7 @@ export function ThemeToggle() {
       onClick={przelacz}
       title={t("UI-THETOG-KLIKNIJ-ZMIENIC", { opis: t(opis) })}
       aria-label={t("UI-THETOG-KLIKNIJ-PRZELACZYC-KOLEJNY", { opis: t(opis) })}
-      className="flex h-8 w-8 items-center justify-center rounded-md border text-sm hover:bg-muted"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border text-sm hover:bg-muted pointer-coarse:h-11 pointer-coarse:w-11"
     >
       <Ikona nazwa={ikona} className="size-4" />
     </button>

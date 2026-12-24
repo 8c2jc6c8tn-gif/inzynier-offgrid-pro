@@ -28,7 +28,7 @@ export function KartaProjektu() {
         <h2 className="mr-auto text-h3 font-semibold">
           {t("UI-PRJ-KARTA-TYTUL")}: {nazwaProjektu(projekt, lista, t)}
         </h2>
-        <Link href="/projekty" className="text-small underline decoration-muted-foreground/50 hover:decoration-foreground">
+        <Link href="/projekty" className="inline-flex items-center text-small underline decoration-muted-foreground/50 hover:decoration-foreground pointer-coarse:min-h-11">
           {t("UI-PRJ-KARTA-LINK")}
         </Link>
       </div>
@@ -55,7 +55,7 @@ function KartaProjektuRezerwa() {
     <div aria-hidden="true" className="mb-6 flex flex-col gap-3 rounded-lg border p-4">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="mr-auto text-h3 font-semibold">{PUSTA_LINIA}</span>
-        <span className="text-small">{PUSTA_LINIA}</span>
+        <span className="inline-flex items-center text-small pointer-coarse:min-h-11">{PUSTA_LINIA}</span>
       </div>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
         {KLUCZOWE.map((id) => (
