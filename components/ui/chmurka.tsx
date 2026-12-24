@@ -47,7 +47,12 @@ export function Chmurka({
 }) {
   const telefon = useTelefon()
   const t = useTranslate()
-  const wyzwalacz = "outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+  // On a touch screen the visible „?” / „i” stays small, but an invisible 44 px square around it takes the tap
+  // (Apple HIG) — a 16 px target next to a field label was missed on almost every tap.
+  const wyzwalacz =
+    "relative outline-none focus-visible:ring-2 focus-visible:ring-ring rounded " +
+    "pointer-coarse:before:absolute pointer-coarse:before:left-1/2 pointer-coarse:before:top-1/2 pointer-coarse:before:size-11 " +
+    "pointer-coarse:before:-translate-x-1/2 pointer-coarse:before:-translate-y-1/2"
 
   if (telefon) {
     return (

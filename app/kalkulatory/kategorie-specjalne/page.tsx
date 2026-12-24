@@ -13,7 +13,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { KLUCZ_KATEGORII, KLUCZE_PRZYKLADOWYCH_WARSZTAT, etykieta } from "@/components/zapotrzebowanie/etykiety-stalych"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   kategoria: Kategoria
@@ -26,6 +26,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function KategorieSpecjalnePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("kategorie-specjalne", STAN_POCZATKOWY)
   const { kategoria, pozycje } = stan
@@ -156,7 +157,7 @@ export default function KategorieSpecjalnePage() {
         <p className="text-small text-muted-foreground">{t("UI-KATSPE-DODAJ-PRZYNAJMNIEJ-JEDNO")}</p>
       ) : (
         <WerdyktPanel poziom="ok" etykieta={t("UI-KATSPE-ZAPOTRZEBOWANIE-DOBOWE-TEJ")}>
-          <WynikGlowny>{(result.value.energiaWh / 1000).toFixed(2)} kWh</WynikGlowny>
+          <WynikGlowny>{fx((result.value.energiaWh / 1000), 2)} kWh</WynikGlowny>
           {result.warnings.map((w) => (
             <p key={w.code} className="mt-1 text-small">
               {w.message ?? t(w.i18nKey ?? w.code, w.params)}

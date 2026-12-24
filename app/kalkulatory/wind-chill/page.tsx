@@ -9,7 +9,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
 import {
   WIND_CHILL_A,
@@ -32,6 +32,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function WindChillPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("wind-chill", STAN_POCZATKOWY)
   const { temperaturaC, predkoscWiatruKmh } = stan
@@ -115,7 +116,7 @@ export default function WindChillPage() {
         </WerdyktPanel>
       ) : (
         <WerdyktPanel poziom="ok" etykieta={t("UI-WINCHI-TEMPERATURA-ODCZUWALNA")}>
-          <WynikGlowny>{result.value.temperaturaOdczuwalnaC.toFixed(1)} °C</WynikGlowny>
+          <WynikGlowny>{fx(result.value.temperaturaOdczuwalnaC, 1)} °C</WynikGlowny>
           <WynikSzczegoly assumptions={result.assumptions} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>
       )}

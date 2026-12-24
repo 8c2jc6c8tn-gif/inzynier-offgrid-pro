@@ -20,19 +20,19 @@ export function NawigacjaEkranu({ href }: { href: string }) {
   return (
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link href={wstecz} className="w-fit text-sm text-muted-foreground hover:text-foreground hover:underline">
+        <Link href={wstecz} className="inline-flex w-fit items-center text-sm text-muted-foreground hover:text-foreground hover:underline pointer-coarse:min-h-11 pointer-coarse:pr-4">
           {t("UI-NAWEKR-WSTECZ")}
         </Link>
         <ProjektWNawigacji />
       </div>
       <nav aria-label={t("UI-NAWEKR-OKRUSZKI")} className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
+        <Link href="/" className="hover:text-foreground hover:underline pointer-coarse:py-1.5">
           {t("UI-NAWEKR-PULPIT")}
         </Link>
         {wynik && (
           <>
             <span aria-hidden="true">/</span>
-            <Link href={wstecz} className="hover:text-foreground hover:underline">
+            <Link href={wstecz} className="hover:text-foreground hover:underline pointer-coarse:py-1.5">
               <NazwaKafla kafel={wynik.kafel} />
             </Link>
             <span aria-hidden="true">/</span>

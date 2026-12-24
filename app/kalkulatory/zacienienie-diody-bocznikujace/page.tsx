@@ -11,7 +11,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { LICZBA_SEKCJI_DIOD_BOCZNIKUJACYCH } from "@/lib/core/modules/pv/zacienienie-diody-bocznikujace/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   mocPaneluNominalnaW: string
@@ -26,6 +26,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function ZacienienieDiodyBocznikujacePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("zacienienie-diody-bocznikujace", STAN_POCZATKOWY, {
     projekt: { mocPaneluNominalnaW: "mocPaneluWp", liczbaPaneliWStringu: "liczbaPaneliWStringu" },
@@ -114,7 +115,7 @@ export default function ZacienienieDiodyBocznikujacePage() {
         <p className="text-small text-muted-foreground">{t("UI-ZACDIOBOC-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasCritical ? "blad" : hasWarning ? "uwaga" : "ok"} etykieta={t("UI-ZACDIOBOC-STRATA-MOCY-ZACIENIONEGO")}>
-          <WynikGlowny>{result.value.strataPaneluPct.toFixed(1)}%</WynikGlowny>
+          <WynikGlowny>{fx(result.value.strataPaneluPct, 1)}%</WynikGlowny>
           <p className="mt-2 text-small">
             {t("UI-ZACDIOBOC-MOC-RZECZYWISTA-PANELU", { mocPaneluRzeczywistaW: result.value.mocPaneluRzeczywistaW.toFixed(0), p: Number(mocPaneluNominalnaW || 0).toFixed(0) })}
           </p>

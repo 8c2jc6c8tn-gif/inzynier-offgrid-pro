@@ -17,7 +17,7 @@ import { WIELKOSCI, WIELKOSCI_LISTA, type ProbkaTelemetrii, type Wielkosc } from
 import { pustyRejestr, type Rejestr } from "@/lib/core/telemetria/rejestr"
 import { generujDemo, type ScenariuszSymulatora } from "@/lib/core/telemetria/symulator"
 import type { StatusPolaczenia, TelemetrySource } from "@/lib/core/telemetria/zrodlo"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useFormaty, useTranslate } from "@/lib/i18n/language-context"
 import { cn } from "@/lib/utils"
 
 interface WierszProgu {
@@ -51,10 +51,10 @@ const KLASA_PRIORYTETU: Record<PriorytetAlarmu, string> = {
   krytyczny: "border-werdykt-blad-border bg-werdykt-blad-bg",
 }
 
-const formatuj = (x: number) => (Math.abs(x) >= 100 ? x.toFixed(0) : x.toFixed(1))
-
 export default function PomiaryNaZywoPage() {
   const t = useTranslate()
+  const { fx } = useFormaty()
+  const formatuj = useCallback((x: number) => (Math.abs(x) >= 100 ? fx(x, 0) : fx(x, 1)), [fx])
   // autosave: user choices (source, window, stale limit, thresholds); samples live in the sample store.
   const [zapisany, setSzkic] = usePersistedDraft<Szkic>("pomiary-na-zywo", SZKIC_POCZATKOWY)
   const szkic = useMemo<Szkic>(() => ({ ...SZKIC_POCZATKOWY, ...zapisany }), [zapisany])
@@ -178,7 +178,7 @@ export default function PomiaryNaZywoPage() {
         body: t("UI-M13-LIVE-POWIADOM-TRESC", { kanal: a.kanal, wielkosc: t(`UI-M13-TEL-W-${a.wielkosc.toUpperCase()}`), wartosc: formatuj(a.wartosc), jednostka: WIELKOSCI[a.wielkosc].jednostka }),
       })
     }
-  }, [alarmy, szkic.powiadomieniaMin, zgoda, t])
+  }, [alarmy, szkic.powiadomieniaMin, zgoda, t, formatuj])
   const priorytetNaKanale = (p: ProbkaTelemetrii): PriorytetAlarmu | null => {
     const a = alarmy.filter((al) => al.kanal === p.kanal && al.wielkosc === p.wielkosc)
     return a.length === 0 ? null : a[0].priorytet

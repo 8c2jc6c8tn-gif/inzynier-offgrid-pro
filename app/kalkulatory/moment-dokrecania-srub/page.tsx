@@ -18,7 +18,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { ListaChecklist } from "@/components/wzorce/lista-checklist"
 import { StanPusty } from "@/components/ui/stany"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useFormatLiczby, useTranslate } from "@/lib/i18n/language-context"
 import { ZnakStanu } from "@/components/ui/znak-stanu"
 
 type FormularzStan = {
@@ -33,6 +33,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 
 export default function MomentDokrecaniaSrubPage() {
   const t = useTranslate()
+  const formatLiczbe = useFormatLiczby()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("moment-dokrecania-srub", STAN_POCZATKOWY)
   const { potwierdzoneIds, typOgniwaId } = stan
 
@@ -61,9 +62,9 @@ export default function MomentDokrecaniaSrubPage() {
         if (!typOgniwa) return item
         const idGwintu = typOgniwa.gwint === "M6" ? "terminal-m6" : "terminal-m8"
         if (item.id !== idGwintu) return item
-        return { ...item, moment: formatujMoment(typOgniwa.moment) }
+        return { ...item, moment: formatujMoment(typOgniwa.moment, (x) => formatLiczbe(x)) }
       }),
-    [typOgniwa],
+    [typOgniwa, formatLiczbe],
   )
 
   function toggle(id: string) {

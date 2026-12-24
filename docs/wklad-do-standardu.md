@@ -1207,11 +1207,11 @@ Status: ✅ przekazane CZĘŚCIOWO do new-app-standards (18.10.2026). Zostaje ot
 
 ## [18.10.2026] Skala rozmiarów ikon: minimum czytelności 80 px zatwierdzone i pilnowane tokenem
 Uzupełnienie wpisów z 16.10.2026 po decyzji właściciela (D90). (1) **Minimum czytelności ilustracji kafla: 80 px** — decyzja właściciela, wartość z oceny Claude, nie z pomiaru na urządzeniach; zapisana jako token `--ikona-min` w `app/globals.css`, a test `lib/__tests__/skala-ikon.test.ts` sprawdza, że token istnieje, wynosi 80 i że opakowania ilustracji (`components/ilustracja-kafla.tsx`, `app/page.tsx`) mają `min-w-(--ikona-min)` obok górnego limitu `--ikona-kafel`. Reguła dla standardu: minimum czytelności ma być tokenem obok limitu i mieć test, nie liczbą w opisie. (2) **Nadal otwarte, nie do wniesienia jako liczby:** minimalna grubość kreski i zakaz napisów w ilustracjach (propozycja: 1 px na minimalnym rozmiarze, czyli około 3,2 jednostki `viewBox 256` przy 80 px; obecne ilustracje mają 0,8–3) oraz próba na prawdziwych telefonach 1×/2×/3× (dziś tylko emulator Playwrighta przy 1×).
-Status: 🔎 nowe
+Status: ✅ przekazane CZĘŚCIOWO do new-app-standards (10.12.2026, GOD BOOK v2.58, 8.16). Zostaje otwarte: liczba 80 px to decyzja właściciela projektu, nie pomiar; próba na prawdziwym telefonie niewykonana 🔎.
 
 ## [18.10.2026, aktualizacja] Skala rozmiarów ikon: minimalna kreska ustalona jako zapadka, rozmiary zmierzone w emulatorze
 Uzupełnienie wpisów z 16.10.2026 po decyzji właściciela („rób to”). (1) **Minimalna kreska ilustracji: 1 px na minimalnym rozmiarze wyświetlania**, czyli przy `viewBox 256` i 80 px 3,2 jednostki (256/80), napisów w ilustracjach nie ma; reguła egzekwowana testem jako **zapadka** (istniejący dług 65 cienkich kresek i 23 napisy w nieużywanych już ilustracjach SVG może tylko maleć), a nie jako twardy zakaz, bo przerysowanie nieużywanych ilustracji nie ma sensu. Do standardu: minimum kreski wylicza się z minimalnego rozmiaru i `viewBox` (`viewBox / minimalny_rozmiar`), nie z gustu. (2) **Rozmiary zmierzone w emulatorze** (nie na urządzeniu): przy szerokości 320–1180 px i gęstości 1×, 2×, 3× ilustracja kafla miała zawsze 112 albo 128 px; obraz źródłowy 600 px (maskotka) i 384 px (ikony 3D) wystarcza do 3×. Prawdziwy telefon nadal niesprawdzony przez nikogo, więc nie traktować tego jako pomiaru na urządzeniach.
-Status: 🔎 nowe
+Status: ✅ przekazane CZĘŚCIOWO do new-app-standards (10.12.2026, GOD BOOK v2.58, 8.16: kreska 1 px na minimalnym rozmiarze, zapadka). Zostaje otwarte: rozmiary zmierzone tylko w emulatorze, próba na telefonie niewykonana 🔎.
 
 ## 16.10.2026 — dwie rekomendacje z pracy nad wersją 3.29.0 (do decyzji sesji nad `new-app-standards`)
 
@@ -1234,7 +1234,7 @@ Status: ✅ przekazane CZĘŚCIOWO do new-app-standards (18.10.2026). Zostaje ot
 4. **Specyficzne dla offgrida (do usunięcia przy kopiowaniu):** ścieżki `lib/core/modules` i `lib/i18n/ui/formuly`, prefiks `UI-FORMULA-`, wyjątek `-STAWKI`, nazwy znaczników `kdep`/`p`, wyrażenie regularne rozpoznające szablony `${…}` jako `{pN}`.
 5. **Kopiowanie jako przykład referencyjny:** po stronie projektu nic nie stoi na przeszkodzie (test to kod własny, bez zewnętrznych licencji); kopię do `docs/przyklady/i18n/` wykonuje sesja nad `new-app-standards` po swojej decyzji. **Czego brakuje do „generatora jednym poleceniem”:** skryptu zapisującego literał do słownika — nie istnieje i nie został napisany; jeśli ma powstać, to w tym projekcie dopiero po decyzji właściciela, bo dotyka 320 linii słownika i ponad 100 modułów.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (18.10.2026, GOD BOOK v2.52; oznaczone przy synchronizacji 24.12.2026).
 
 
 ## [18.10.2026] Formatowanie liczb i dat wg języka UI: jeden hak i test zakazujący sztywnego locale (do 17.12, audyt Y.11 poz. 8)
@@ -1244,7 +1244,7 @@ Status: 🔎 nowe
 **Pułapka:** pomocniki modułowe `const f1 = (x) => …` używane w funkcjach poza komponentami wymagają przekazania formattera parametrem — hak ich nie obsłuży.
 Dlaczego warto zgłosić do new-app-standards: ta sama luka jest w każdym projekcie rodziny z więcej niż jednym językiem (poz. 8 rejestru Y.11 mówi to samo); gotowy wzorzec i test oszczędzają audyt od zera.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (18.10.2026, GOD BOOK v2.53, 17.13; oznaczone przy synchronizacji 24.12.2026).
 
 ## [18.10.2026, uzupełnienie odpowiedzi o generator tłumaczenia wzoru] Generator napisany i działa (zastępuje pkt 1 i 5 odpowiedzi wyżej)
 
@@ -1256,7 +1256,7 @@ Status: 🔎 nowe
 - **Sprawdzone na próbie:** sztuczny rozjazd, nowy klucz i pojedynczy backslash zostały wykryte, a `--write` naprawił rozjazd i dodał klucz; stan wyjściowy: 101 kluczy, 0 problemów.
 - **Specyficzne dla offgrida (do zmiany przy kopiowaniu):** ścieżki `lib/core/modules` i `lib/i18n/ui/formuly.ts`, prefiks `UI-FORMULA-`, wyjątek `-STAWKI`. Skrypt można skopiować do `docs/przyklady/i18n/` jako przykład referencyjny — decyzja sesji nad `new-app-standards`.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (18.10.2026, GOD BOOK v2.52, `docs/przyklady/i18n/generuj-formuly.mjs`; oznaczone przy synchronizacji 24.12.2026).
 
 ## [19.10.2026] Brak danych w normie: pole użytkownika bez wartości domyślnej + status szacunku + założenie z użytymi danymi (D94–D96)
 
@@ -1265,7 +1265,7 @@ Status: 🔎 nowe
 **Pułapka:** geometria wyprowadzana z istniejących pól może się zdegenerować (pion: rzut paneli = 0) — wtedy zwracamy brak wyniku z wyjaśnieniem, nie podstawiamy wartości.
 Dlaczego warto zgłosić do new-app-standards: każdy projekt rodziny liczący fizykę napotka lukę normy; ten wzorzec odpowiada na standard 3.3 (`ESTIMATE`) konkretną praktyką dla pól wejściowych i komunikatów.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (10.12.2026, GOD BOOK v2.58, 3.7 pkt 4).
 
 ## [20.10.2026] Domeny rodziny aplikacji PWA: angielska domena-kotwica jako jedyny origin, krajowe domeny jako landingi reklamowe
 
@@ -1274,7 +1274,7 @@ Status: 🔎 nowe
 **Pułapka do sprawdzenia przed cenami:** sklepy wymagają własnego systemu zakupów w aplikacji i prowizji za treści cyfrowe — może zmienić model cen wersji ze sklepu.
 Dlaczego warto zgłosić do new-app-standards: każda kolejna apka rodziny staje przed tym samym wyborem domeny, a zmiana po publicznym wdrożeniu jest droga; wzorzec dałby się wpisać do rozdziału o wdrożeniu/PWA jako lista kontrolna „zanim kupisz domenę”.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (10.12.2026, GOD BOOK v2.58, 11.10).
 
 ## [20.10.2026] Sprawdzanie dostępności domeny przez RDAP: liczy się kod odpowiedzi, nie treść, a „wolna” to nie „da się kupić”
 
@@ -1282,7 +1282,7 @@ Status: 🔎 nowe
 **Rozwiązanie:** zawsze czytać kod HTTP (404 = brak wpisu, 200 = zarejestrowana, 429 = ponowić po przerwie, nie oceniać), nigdy nie wnioskować z treści; sprawdzać domenę kontrolną (znana zajęta i znana wolna); traktować wynik jako wstępny, a wiążący jest koszyk rejestratora; kupować od razu po sprawdzeniu.
 Dlaczego warto zgłosić do new-app-standards: lekcja uogólnia się na każde sprawdzanie stanu przez API (nie czytaj sukcesu z obecności ciała odpowiedzi) i dotyczy każdego projektu rodziny wybierającego nazwę i domenę.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (10.12.2026, GOD BOOK v2.58, 11.10).
 
 
 ## [03.11.2026] Rejestr „perspektyw” cudzych technologii: każda liczba z oznaczeniem pochodzenia i kryteriami powrotu
@@ -1291,7 +1291,7 @@ Status: 🔎 nowe
 **Rozwiązanie:** osobny plik `docs/perspektywy-projektow.md` z szablonem wpisu (opis procesu → deklaracje producenta → bilans masy i energii → koszt za jednostkę → porównanie z alternatywami → realność → sens dla apki → kryteria powrotu → luki) i obowiązkowym oznaczeniem każdej liczby: źródło odczytane / deklaracja producenta / wyliczenie własne / założenie / wiedza ogólna. Rachunek najpierw od dołu (stechiometria i fizyka), dopiero potem porównanie z deklaracją — pokazuje, czy deklaracja leży w zakresie, czy na jego skraju.
 Dlaczego warto zgłosić do new-app-standards: każda apka rodziny dostaje takie pytania od użytkowników, a oznaczenie pochodzenia liczby jest tym samym mechanizmem co status obliczenia (`ESTIMATE`) w kodzie, tylko dla dokumentacji.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (10.12.2026, GOD BOOK v2.58; wymienione w AKTUALIZACJE.md jako wniesione).
 
 ## [04.11.2026] Teksty ekranów: jeden plik na język, nie jeden plik z trzema językami (wydajność pierwszego ładowania)
 
@@ -1300,7 +1300,7 @@ Status: 🔎 nowe
 **Pułapka:** pliki w starym układzie z innych gałęzi dają konflikty przy scalaniu; skrypt rozdzielający stary plik na trzy (`scripts/podziel-plik-ui.mjs`) rozwiązuje to w sekundy.
 Dlaczego warto zgłosić do new-app-standards: każda apka rodziny z i18n z 17.1a ma ten sam wzorzec i wyrośnie na ten sam problem; lepiej wpisać układ „plik na język” w 17.1a, zanim kolejne projekty zbudują setki plików w układzie, który trzeba potem rozdzielać.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (10.12.2026, GOD BOOK v2.58, 17.1a).
 
 ## [05.11.2026] Narzędzia konsumenta paczki środowiskowej: test na atrapie wydania i próba na prawdziwej paczce 0.1.0
 
@@ -1309,7 +1309,7 @@ Status: 🔎 nowe
 **Pułapka:** repo `dane-srodowiskowe` ma domyślną gałąź inną niż `main` (płytki klon trafia na gałąź bez plików); treść wydania jest na `main`, a `git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main` jest potrzebny jawnie.
 Dlaczego warto zgłosić do new-app-standards: ten test można dołączyć do przykładu jako gotowy dowód zgodności dla każdego nowego konsumenta (kopiuje się razem ze skryptami), zamiast każdy projekt pisał własny.
 
-Status: 🔎 nowe
+Status: ✅ przekazane do new-app-standards (10.12.2026, GOD BOOK v2.58, `docs/przyklady/dane-srodowiskowe/narzedzia.test.ts`).
 
 ## [09.11.2026] Autozapis z opóźnieniem gubi ostatnią zmianę przy wyjściu z ekranu; odczyt cudzego szkicu musi znać jego walutę
 
@@ -1317,5 +1317,54 @@ Status: 🔎 nowe
 **Rozwiązanie (do wdrożenia w tym repo, audyt `docs/audyt-powiazan-ekranow-2026-11-09.md`, etapy N1–N2):** przy odmontowaniu oraz na `pagehide`/`visibilitychange → hidden` zapisać od razu stan oczekujący (stan trzymany w `ref`); hak odczytu cudzego szkicu przyjmuje listę pól kwotowych i docelową denominację i sam przelicza według zapisanej waluty szkicu. Test haka: zmiana → odmontowanie przed upływem opóźnienia → magazyn zawiera nową wartość.
 **Pułapka:** testy jednostkowe kalkulatorów i strażniki tego nie łapią — oba błędy są w warstwie przepływu danych między ekranami, której żaden ekran osobno nie testuje. Pomiar przepływu: skrypt `scripts/audyt-powiazan-ekranow.mjs` (macierz „ekran czyta dane spoza siebie” per moduł).
 Dlaczego warto zgłosić do new-app-standards: każda apka rodziny używa tego samego wzorca autozapisu z rozdziału 5 i tej samej waluty wyświetlania; reguła „opóźniony zapis musi się dopełnić przy wyjściu” i „odczyt cudzego Seed przelicza kwoty według jego denominacji” pasuje do 5.5 jako wymóg, nie zalecenie.
+
+Status: ✅ przekazane do new-app-standards (10.12.2026, GOD BOOK v2.58, 5.7).
+
+
+## [24.12.2026] Cykl sprawdzania standardu zawodzi po cichu, gdy nie ma procesu stale działającego: 67 dni zaległości, brak sygnału na starcie sesji
+
+**Problem:** GOD BOOK Y.6 każe sprawdzać `AKTUALIZACJE.md` w cyklu adaptacyjnym (do 48 h), a sama reguła zakłada, że coś ten cykl uruchamia („Routine self-bind”). W sesjach chmurowych (kontener znika po sesji) nic go nie uruchamia, więc w tym projekcie ostatnia synchronizacja była 18.10.2026, a źródło miało już 14 kolejnych wersji GOD BOOK (v2.50 → v2.63) i nowy obowiązkowy rozdział 21 (diagnostyka awarii). Nikt tego nie zauważył, dopóki właściciel nie zapytał wprost, czy wkład jest prowadzony. Sam wpis wkładu też stał 6 tygodni (ostatni z 09.11.2026).
+**Rozwiązanie / propozycja reguły:** na starcie każdej sesji nad projektem downstream AI porównuje datę ostatniej synchronizacji z `docs/memory.md` z dzisiejszą i **zgłasza przekroczenie `interwał_h` jednym zdaniem** (bez czytania całego `AKTUALIZACJE.md`); to samo dla daty ostatniego wpisu w `docs/wklad-do-standardu.md` (porównaj z listą PR scalonych od tej daty). Opcja twardsza: zaplanowane zadanie (`create_trigger`) raz na dobę, które tylko sprawdza `git fetch` źródła i otwiera wątek, gdy jest nowy wiersz. Fakt do zapisania w standardzie: „cykl bez mechanizmu uruchamiającego jest życzeniem, nie cyklem”.
+**Pułapka:** dopiero po znalezieniu źródła okazało się, że jest to repo prywatne tego samego konta, niewidoczne w liście repozytoriów projektu; projekt nie miał go dopisanego jako zasób dostępny w sesji. Wskazanie, gdzie leży źródło standardu (nazwa repo), powinno być w `CLAUDE.md` projektu (tu było tylko „`new-app-standards`” bez właściciela).
+Dlaczego warto zgłosić do new-app-standards: każdy projekt rodziny uruchamiany z sesji chmurowych ma ten sam brak wyzwalacza, a koszt zaległości rośnie z każdą wersją (tu: obowiązkowy rozdział 21 i luki w ochronie sesji z 7.10 pozostawały niewidoczne przez dwa miesiące).
+
+Status: 🔎 nowe
+
+
+## [24.12.2026] Pole, którego znaczenie się zmienia, a nazwa zostaje: kłamie nazwa, nie etykieta (prąd zwarciowy z napięcia znamionowego → pełnego naładowania)
+
+**Problem:** wzór prądu zwarciowego baterii `I = U / R` przyjmował w silnikach pole `napiecieBateriiV` jako napięcie znamionowe; naładowana bateria ma napięcie wyższe (LiFePO4 16S: 58,4 V wobec 51,2 V), więc wynik był zaniżony o ok. 14% — w stronę niebezpieczną dla doboru bezpiecznika i zdolności wyłączania. Decyzja właściciela: liczyć z napięcia pełnego naładowania (D111, 3.62.0).
+**Rozwiązanie i pułapka:** zmieniono znaczenie pola w trzech silnikach (wersja silnika 1.1.0), etykiety, pomoc PL/EN/RU i opisy narzędzi AI, ale **nazwa pola w kodzie została** (zmiana nazwy dotykałaby formatu zapisanych szkiców, a to już wymagałoby migracji i podbicia schematu). Skutek: nazwa `napiecieBateriiV` w kodzie nie mówi „przy pełnym naładowaniu”; zapisane szkice zachowują stare, znamionowe napięcie i nic ich nie koryguje. Trzeba było zapisać to w komentarzu `input.ts` i w `docs/memory.md`.
+**Reguła do rozważenia (3.1/2.x):** zmiana znaczenia pola zapisywanego w szkicu użytkownika to zmiana kontraktu jak zmiana jednostki: albo nowe pole z migracją (stare wartości oznaczone „do potwierdzenia”), albo jawny, wersjonowany znacznik znaczenia w szkicu; sama zmiana etykiety zostawia po cichu błędne dane u istniejących użytkowników. Dla wielkości bezpieczeństwa (prąd zwarciowy, zdolność wyłączania) wartość z nieaktualnym znaczeniem powinna wywołać ostrzeżenie, nie tylko brak poprawki.
+Dlaczego warto zgłosić do new-app-standards: ta klasa (zmiana definicji wielkości przy niezmienionym polu) dotyczy każdej aplikacji z autozapisem szkiców i obliczeniami bezpieczeństwa; powiązana z 2.x (migracja przed scaleniem z domyślnymi) i 3.7.
+
+Status: 🔎 nowe
+
+
+## [24.12.2026] Test „zegar przesunięty”: cały pakiet z ustawioną datą w przyszłości wykrywa testy zależne od kalendarza, zanim wykryje je Nowy Rok
+
+**Problem:** reguła 10.2 (10.12.2026) zabrania stałych dat w testach logiki terminów, ale nie ma sposobu, by sprawdzić **cały istniejący pakiet** na zależność od prawdziwej daty. Aplikacja z okresami ważności danych (tu: stawki 2027 ważne do 31.12.2027, rok domyślny rachunku) ryzykuje, że po przekroczeniu granicy okresu część testów zacznie padać bez zmiany w kodzie.
+**Rozwiązanie:** tymczasowa konfiguracja Vitest dokładająca do `setupFiles` plik z `vi.useFakeTimers({ toFake: ["Date"] })` i `vi.setSystemTime(new Date(process.env.FAKE_NOW))`; uruchomienie całego pakietu (≈ 3 min) dla dat po najbliższej granicy okresu i rok po niej. Fałszowany jest tylko `Date`, więc liczniki czasu i asynchroniczność testów nie zmieniają zachowania. W tym projekcie: 4361/4361 zielone dla 15.01.2027 i 01.03.2028, więc test dopuszcza datę; metodę można uczynić jednorazowym kontrolnym przebiegiem przed końcem roku (nie stałym krokiem CI).
+Dlaczego warto zgłosić do new-app-standards: kosztuje 10 linii, a daje dowód zamiast przekonania „testy nie zależą od daty”; pasuje do 10.2 jako technika sprawdzenia istniejącego pakietu.
+
+Status: 🔎 nowe
+
+
+## [24.12.2026] Przegląd losowymi danymi przez warstwę narzędzi AI: jedna pętla sprawdza wszystkie kalkulatory naraz, a znak współczynnika z karty musi być walidowany
+
+**Problem:** 288 narzędzi AI wołają 285 kalkulatorów; ręczne testy brzegowe per moduł nie wyłapały nieskończoności w symulacji ładowania (moc = 0) ani dodatniego współczynnika temperaturowego β/γ (zgubiony minus przy przepisywaniu z karty), który obniżał wyliczone napięcie na mrozie i pozwalał ekranowi pokazać „bezpiecznie” przy przekroczonym limicie wejścia falownika (3.60.0). Test jednostkowy w jednym module wręcz zakładał dodatnie β i przeszedł.
+**Rozwiązanie:** jedna pętla przez rejestr narzędzi AI (wspólna warstwa wejścia, bo każde narzędzie woła kalkulator): 150 zestawów danych na narzędzie (typowe, zerowe, skrajne), asercje: brak wyjątku, brak `NaN`/`Infinity` w wyniku, wynik zgodny ze schematem narzędzia, brak niepodstawionych `{parametrów}` w tekstach. Rozszerza 10.3 pkt 1 („skan całego jądra na pustych i zerowych danych”) o losowe i skrajne wartości oraz o warstwę, która istnieje w każdej aplikacji rodziny z rejestrem narzędzi (9.0a).
+**Reguła do rozważenia (04, 10.3):** współczynnik z karty katalogowej o znanym znaku (β, γ ujemne) jest walidowany co do znaku jako twardy błąd danych, a nie tylko zakres wielkości; zgubiony minus działa w stronę niebezpieczną (zaniżone napięcie na mrozie), więc to klasa „opcjonalne wejście przesuwające wynik w stronę mniej bezpieczną” z wpisu z 28.09.2026.
+Dlaczego warto zgłosić do new-app-standards: każda aplikacja z 9.0a ma ten sam rejestr i może przepuścić przez niego losowe dane jednym skryptem; to najtańszy przegląd całej aplikacji, jaki udało się wykonać.
+
+Status: 🔎 nowe
+
+
+## [24.12.2026] 17.13 `toFixed` w JSX: liczenie trafień grepem zawyża problem trzykrotnie; test na drzewie składni rozróżnia treść JSX od parametru `t()`
+
+**Problem:** reguła z 10.12.2026 (17.13, źródło szkieletowy D215) każe wykrywać `.toFixed(` w treści JSX. W tym projekcie `grep` dał 148 trafień w 80 plikach, ale `t(kod, { x: v.toFixed(1) })` jest poprawne (nasze `podstaw` zamienia kropkę w parametrze na separator języka), a ścieżki SVG, `Number(x.toFixed(2))` zapisywane do projektu i wartości pól edycji też są poprawne. Realnie błędne były 44 miejsca (wynik główny ekranów wypisywany wprost jako dziecko JSX, „12.5 W” w polskim interfejsie), w 37 plikach.
+**Rozwiązanie:** (1) formatownik `fx(x, n)` obok `f0…f3` w haku formatującym: **dokładnie** `n` miejsc po przecinku, bo `f1` (najwyżej 1 miejsce) zmieniłoby „1,50” w „1,5”; (2) test `lib/__tests__/liczby-w-widoku.test.ts` na drzewie składni: zabrania `toLocale…String("literał")` i `Intl.*Format("literał")` poza krótką listą wyjątków z uzasadnieniem oraz `toFixed` jako treści JSX (przejście po przodkach: `t(…)` i atrybut JSX przerywają szukanie); (3) migrację zrobił jednorazowy skrypt na drzewie składni (podmiana wywołania, dopisanie `fx` do istniejącego `useFormaty()` albo nowej linii z importem), a typecheck i lint zamknęły resztę (jeden efekt wymagał `useCallback`, bo formatter trafił do tablicy zależności).
+**Uzupełnienie 17.13 pkt 3:** test z reguły zabraniającej stałego locale w tym projekcie nie istniał mimo reguły od 18.10.2026 (audyt Y.11 znalazł 181 miejsc, migracja je usunęła, ale nic nie pilnowało nawrotu); znalazł jedno pozostałe (`formatujMoment`). Funkcje domenowe zwracające tekst z liczbą powinny przyjmować formatownik jako parametr (domena nie wybiera locale), co test wymusza pośrednio.
+Dlaczego warto zgłosić do new-app-standards: szkielet i zero-waste mają ten sam układ (hak formatujący + `t()` z parametrami), więc ta sama pułapka z liczeniem grepem; gotowy test (ok. 100 linii, zależność: `typescript`) można dołączyć do `docs/przyklady/i18n/` jako przykład referencyjny.
 
 Status: 🔎 nowe

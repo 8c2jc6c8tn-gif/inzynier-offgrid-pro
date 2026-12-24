@@ -43,3 +43,15 @@ Powiązane: [05 Baza danych i offline-first](05-baza-danych-offline.md) · [07 B
 **Reguła.** Gdy taki mechanizm istnieje: waliduj docelowy URL przed wykonaniem żądania — zablokuj adresy wskazujące na sieć wewnętrzną/lokalną (`127.0.0.1`, `localhost`, `169.254.169.254` — adres metadanych chmurowych AWS/GCP/Azure, zakresy prywatne `10.x`/`172.16-31.x`/`192.168.x`), zablokuj protokoły inne niż `http`/`https` (nie `file://`, `ftp://`, `gopher://`), nie podążaj automatycznie za przekierowaniem bez ponownej walidacji nowego adresu (przekierowanie może prowadzić z zewnętrznego adresu na wewnętrzny).
 
 **Uzasadnienie.** Bez tej walidacji serwer aplikacji staje się dla atakującego narzędziem do odpytywania sieci wewnętrznej/infrastruktury chmurowej, do której atakujący sam nie ma bezpośredniego dostępu — serwer "pożycza" swoją uprzywilejowaną pozycję sieciową.
+
+## 6.7. Endpoint zwracający kolekcję: zawsze strony i kursor
+
+[10.12.2026] ✅ DODANO — źródło: zero-waste (U.4, wpis z 23.11.2026, D154-1), decyzja właściciela repo (przegląd U.4 z 09.12.2026). PostgREST (Supabase) domyślnie ucina odpowiedź po 1000 wierszach **bez błędu**. Endpoint synchronizacji zwracający wszystkie zmiany po `since` jednym zapytaniem i ustawiający kursor na „teraz” przy dużym koncie po cichu gubił resztę danych, a kursor i tak przeskakiwał — nowe urządzenie nigdy ich nie dostawało. Ten sam błąd dotyczył eksportu konta (RODO), gdzie niepełny plik jest uchybieniem.
+
+**Reguła.**
+1. Każdy endpoint zwracający zbiór (synchronizacja, eksport, listy) zwraca strony z flagą `hasMore`; klient pętli i zapisuje kursor po **każdej** stronie, więc przerwana pierwsza synchronizacja się wznawia; pętla przerywa się, gdy kursor się nie przesuwa.
+2. Kursor to znacznik ostatniego oddanego rekordu (np. `updated_at`), nie czas serwera. Strona nigdy nie kończy się w środku grupy rekordów o tym samym znaczniku: ostatnią grupę się obcina, a gdy cała strona to jedna grupa, dociąga się resztę tej grupy.
+3. Znacznik „pobrano do” brany **przed** zapytaniem, żeby wiersz zapisany w trakcie nie wypadł między dwa pobrania.
+4. Testy sprawdzają stronę pełną, niepełną i przypadek „cała strona to jeden znacznik”.
+
+**Uzasadnienie.** Limit jest cichy, a objaw (brak danych u nowego urządzenia) nie wskazuje na źródło.

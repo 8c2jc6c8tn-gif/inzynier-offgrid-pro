@@ -11,7 +11,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { K1_ISC_MAX, PROG_LICZBY_STRINGOW } from "@/lib/core/modules/pv/ochrona-stringow/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   iscStcA: string
@@ -32,6 +32,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function OchronaStringowPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("ochrona-stringow", STAN_POCZATKOWY, {
     projekt: { iscStcA: "iscStcA", liczbaStringowRownoleglych: "liczbaStringowRownoleglych" },
@@ -168,7 +169,7 @@ export default function OchronaStringowPage() {
       <WerdyktPanel poziom={verdictPoziom[verdict]} etykieta={verdictLabel[verdict]}>
         {verdict !== "invalid" && verdict !== "incomplete" && (
           <WynikGlowny>
-            {result.value.inMinA.toFixed(2)}–{result.value.inMaxA.toFixed(2)} A
+            {fx(result.value.inMinA, 2)}–{fx(result.value.inMaxA, 2)} A
           </WynikGlowny>
         )}
         <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />

@@ -56,7 +56,8 @@ if (blokujace.length > 0) {
     "\nJeśli podatność jest świadomie zaakceptowana (np. brak łatki, ryzyko nie dotyczy sposobu użycia biblioteki),",
   )
   console.error(
-    "odnotuj to z powodem w docs/memory.md i dopiero wtedy zwolnij tę bramkę — nie omijaj jej bez wpisu.",
+    "odnotuj to z powodem w rejestrze decyzji projektu (Biblia: rejestr-decyzji.md; bez Biblii: docs/memory.md)\n" +
+      "i dopiero wtedy zwolnij tę bramkę — nie omijaj jej bez wpisu. Akceptacja po identyfikatorze ogłoszenia (GHSA), nie po nazwie pakietu (standard 11.5).",
   )
   process.exit(1)
 }

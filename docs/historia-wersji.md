@@ -8,6 +8,24 @@ Nowy ekran **„Twój system w 10 minut” (kreator)** — jedna ścieżka od zu
 
 Wpływ na liczby: żaden istniejący ekran nie zmienia wyniku (wyeksportowanie `rekomendujNapiecieV` bez zmiany zachowania). Nowy silnik `kreator/twoj-system` 1.0.0. Przy prądzie DC powyżej ok. 150 A tabela kabli (do 35 mm² Cu) nie ma przekroju — kreator pokazuje wtedy podpowiedź wyższego napięcia zamiast liczby.
 
+## [3.62.3] — 24.12.2026
+
+Interfejs na telefonie (iPhone). Audyt 310 tras w emulacji iPhone’a 13 (390 px): żaden ekran nie wystaje poza szerokość, ale 33 ekrany miały pola formularza z czcionką poniżej 16 px (iOS Safari przybliża wtedy całą stronę przy kliknięciu pola i sam jej nie oddala) oraz bardzo małe cele dotyku. (1) **Pola tekstowe, listy wyboru i pola wielowierszowe mają na ekranie dotykowym 16 px** (jedna reguła w `globals.css`, `@media (pointer: coarse)`); na komputerze rozmiary bez zmian. (2) **„?” i „i” mają niewidoczny obszar dotyku 44 px** (wcześniej 16×19 px przy każdym polu). (3) **„← Wstecz”, link projektu i okruszki** mają na dotyku wysokość min. 44 px (okruszki 28 px). (4) **Jeden komponent `LinkPowrotu`** zamiast pięciu skopiowanych linków „← Pulpit” (lista modułu, projekty, ustawienia, perspektywy, wpis perspektywy).
+
+Wpływ na liczby: brak. Zmiany tylko w wyglądzie i obsłudze dotykiem.
+
+## [3.62.2] — 24.12.2026
+
+Liczby wyników zgodnie z językiem interfejsu (standard 17.13, D215 z rodziny aplikacji). 37 ekranów wypisywało wynik główny wprost z `toFixed` („12.5 W”, „1.25 DC/AC”), więc w polskim i rosyjskim interfejsie liczba miała kropkę zamiast przecinka (teksty przekazywane przez `t()` miały separator poprawny, te wypisane bezpośrednio w JSX nie). Nowy formatownik `fx(x, n)` z `useFormaty()` daje dokładnie `n` miejsc po przecinku, z separatorem języka; użyty w 44 miejscach (m.in. wynik główny „Straty okablowania DC”, „Wind chill”, „COP pompy ciepła”, „UPS krytyczny”, „Dobór pojemności baterii”, lista punktów lokalizacji; „Pomiary na żywo” formatuje przez ten sam hak). Moment dokręcania śrub (`formatujMoment`) nie używa już stałego `pl-PL`: przyjmuje formatownik języka (angielski „4–4.5 N·m”). Nowy test `liczby-w-widoku` skanuje źródła po drzewie składni i zabrania stałego locale oraz `toFixed` wypisanego wprost jako treść JSX.
+
+Wpływ na liczby: brak (te same wartości i liczba miejsc po przecinku; zmienia się tylko zapis: separator i grupowanie tysięcy wg języka, np. „1 234,5” zamiast „1234.5”).
+
+## [3.62.1] — 24.12.2026
+
+Ciasteczka sesji logowania zawsze z flagami bezpieczeństwa (standard 7.10 pkt 2, wymienione dla tego projektu w `AKTUALIZACJE.md` z 9.12.2026). Dotąd flagi `HttpOnly`, `Secure`, `SameSite=Lax` były podane tylko w opcjach klienta logowania, a przy zapisie ciasteczka (odświeżenie sesji w `proxy.ts`, zapis z akcji serwera) brano opcje przekazane przez bibliotekę, które mogłyby je osłabić. Teraz funkcja `wymusOpcjeCiasteczka` nakłada flagi na każde ciasteczko sesji, a resztę opcji (czas życia, domena) zostawia. Nowe testy: funkcja (nadpisanie słabszych flag, zachowanie `maxAge`, w tym 0 przy wylogowaniu) i `proxy.ts` z ciasteczkiem zapisanym przez bibliotekę bez `HttpOnly` (test pada bez poprawki).
+
+Wpływ na liczby: brak. Logowanie działa tak samo; zmieniają się wyłącznie nagłówki `Set-Cookie`.
+
 ## [3.62.0] — 23.12.2026
 
 Prąd zwarciowy baterii z napięcia pełnego naładowania (D111, decyzja właściciela). „Analiza zwarciowa”, „Dobór bezpiecznika DC” i „Detekcja zwarcia e-fuse” pytają teraz o **napięcie baterii przy pełnym naładowaniu** (liczba ogniw × maksymalne napięcie ładowania ogniwa z karty katalogowej albo napięcie końca ładowania z BMS/falownika), a nie o znamionowe: naładowana bateria ma napięcie wyższe, więc prąd zwarciowy z napięcia znamionowego wychodził zaniżony, w stronę niebezpieczną. Nowa liczba projektu „Napięcie baterii przy pełnym naładowaniu” (`napiecieNaladowaniaV`) łączy te trzy ekrany; pole nie bierze już „napięcia układu” z projektu. Etykiety, pomoc pól (PL/EN/RU) i opisy narzędzi AI zmienione; w „Doborze bezpiecznika DC” przykładowa wartość startowa 58,4 V (16 ogniw LiFePO4 po 3,65 V) zamiast 48 V. Silniki „Analiza zwarciowa”, „Dobór bezpiecznika DC” i „Detekcja zwarcia e-fuse” 1.1.0 (wzór bez zmian).

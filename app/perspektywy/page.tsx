@@ -2,17 +2,13 @@ import Link from "next/link"
 import { Ikona, IKONA } from "@/components/ui/ikona"
 import { TekstUi } from "@/components/ui/tekst-ui"
 import { WPISY_PERSPEKTYW } from "@/lib/perspektywy/wpisy"
+import { LinkPowrotu } from "@/components/ui/link-powrotu"
 
 export default function PerspektywyPage() {
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-6 p-6">
       <div>
-        <Link
-          href="/"
-          className="rounded-md text-small text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          <TekstUi kod="UI-MOD-PULPIT" />
-        </Link>
+        <LinkPowrotu href="/"><TekstUi kod="UI-MOD-PULPIT" /></LinkPowrotu>
         <h1 className="mt-2 text-h1 font-semibold">
           <Ikona nazwa={IKONA.flask} className="mr-1 inline size-6 align-text-bottom" /> <TekstUi kod="UI-PERSP-TYTUL" />
         </h1>

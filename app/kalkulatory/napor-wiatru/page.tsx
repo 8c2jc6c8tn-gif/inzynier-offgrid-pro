@@ -11,7 +11,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate, useFormatLiczby } from "@/lib/i18n/language-context"
+import { useTranslate, useFormatLiczby, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   predkoscWiatruMS: string
@@ -30,6 +30,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function NaporWiatruPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const formatLiczbe = useFormatLiczby()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("napor-wiatru", STAN_POCZATKOWY)
@@ -141,7 +142,7 @@ export default function NaporWiatruPage() {
           poziom={balastZaMaly ? "blad" : "uwaga"}
           etykieta={balastZaMaly ? t("UI-NAPWIA-MALY-BALAST-STELAZ") : t("UI-NAPWIA-SILA-NAPORU-BALAST")}
         >
-          <WynikGlowny>{result.value.silaNaporuN.toFixed(0)} N</WynikGlowny>
+          <WynikGlowny>{fx(result.value.silaNaporuN, 0)} N</WynikGlowny>
           <p className="text-small">
             {t("UI-NAPWIA-BALAST-PROJEKTOWY-PRZECIW")}
             {masaPaneliStelazaKg !== "" ? ` ${t("UI-NAPWIA-PONAD-CIEZAR-PANELU")}` : ""}{t("UI-NAPWIA-NAJMNIEJ")}{" "}

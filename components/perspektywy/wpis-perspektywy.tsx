@@ -1,19 +1,14 @@
-import Link from "next/link"
 import { TekstUi } from "@/components/ui/tekst-ui"
 import { PorownanieAircela } from "@/components/perspektywy/porownanie-aircela"
 import type { WpisPerspektywy } from "@/lib/perspektywy/wpisy"
+import { LinkPowrotu } from "@/components/ui/link-powrotu"
 
 /** One article of the "Project outlook" section: lead, sections with paragraphs or lists, sources. Text comes from `UI-PERSP-*` keys. */
 export function WpisPerspektywyArtykul({ wpis }: { wpis: WpisPerspektywy }) {
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-6 p-6">
       <div>
-        <Link
-          href="/perspektywy"
-          className="rounded-md text-small text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          <TekstUi kod="UI-PERSP-WROC" />
-        </Link>
+        <LinkPowrotu href="/perspektywy"><TekstUi kod="UI-PERSP-WROC" /></LinkPowrotu>
         <h1 className="mt-2 text-h1 font-semibold">
           <TekstUi kod={wpis.tytul} />
         </h1>

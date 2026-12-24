@@ -1,6 +1,6 @@
 # 14 — Proces, wersjonowanie i pamięć projektu
 
-Powiązane: [00 Filozofia](00-filozofia.md) · [15 Współpraca z AI](15-wspolpraca-z-ai.md)
+Powiązane: [00 Filozofia](00-filozofia.md) · [15 Współpraca z AI](15-wspolpraca-z-ai.md) · [21 Diagnostyka awarii](21-diagnostyka-awarii.md) [10.12.2026]
 
 ---
 
