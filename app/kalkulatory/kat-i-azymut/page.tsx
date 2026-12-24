@@ -6,9 +6,10 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Button } from "@/components/ui/button"
 import { Pole } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -138,7 +139,13 @@ export default function KatIAzymutPage() {
     [aktualna, stan.nachylenieDeg, stan.mocInstalacjiKwp, pr],
   )
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-KATIAZY-KAT-POCHYLENIA-AZYMUT")} ekran="kat-i-azymut" href="/kalkulatory/kat-i-azymut">
+        {t("UI-KATIAZY-ILE-SLONCA-ZLAPIA")}
+      </EkranWczytuje>
+    )
+  }
   const r = result.value
   const zProdukcja = r?.produkcjaMiesiecznaKwh ?? null
 

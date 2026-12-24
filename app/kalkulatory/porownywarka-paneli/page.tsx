@@ -27,9 +27,9 @@ import { WyborOknaTypowego } from "@/components/odstep-rzedow-wybor-okna"
 import { Button } from "@/components/ui/button"
 import { Pole, PoleCheckbox, PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { useOdczytDraftu, usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -335,7 +335,13 @@ export default function PorownywarkaPaneliPage() {
   // The "without accessories" assumption would contradict the table once accessories are included.
   const zalozenia = zwrotyDziala ? result.assumptions.map((a) => (typeof a !== "string" && a.kod === "PORP-ZAL-BEZ-BOS" ? { ...a, kod: "PORP-ZAL-Z-BOS" } : a)) : result.assumptions
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-PORP-TYTUL")} ekran="porownywarka-paneli" href="/kalkulatory/porownywarka-paneli">
+        {t("UI-PORP-OPIS")}
+      </EkranWczytuje>
+    )
+  }
 
   const v = result.value
   const tmyMinC = (() => {

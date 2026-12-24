@@ -58,7 +58,18 @@ export default function ProjektyPage() {
 
   const kraje = KRAJE.map((k) => ({ ...k, nazwa: nazwaKraju(k.kod, jezyk) })).sort((a, b) => (a.kod === "PL" ? -1 : b.kod === "PL" ? 1 : a.nazwa.localeCompare(b.nazwa, jezyk)))
 
-  if (!lista) return <main className="mx-auto max-w-3xl p-6" />
+  // The title and descriptions do not depend on the saved list, so they are in the server HTML and appear at once; before
+  // this, `/projekty` was an empty <main> until all JS ran (first text after ~4 s on a slow phone, perf review 24.12.2026).
+  const naglowek = (
+    <div>
+      <LinkPowrotu href="/">{t("UI-MOD-PULPIT")}</LinkPowrotu>
+      <h1 className="mt-2 text-h1 font-semibold">{t("UI-PRJ-TYTUL")}</h1>
+      <p className="mt-1 text-small text-muted-foreground">{t("UI-PRJ-OPIS")}</p>
+      <p className="mt-1 text-small text-muted-foreground">{t("UI-PRJ-KRAJ-OPIS")}</p>
+    </div>
+  )
+
+  if (!lista) return <main className="mx-auto flex max-w-3xl flex-col gap-6 p-6">{naglowek}</main>
   const aktywny = lista.projekty.find((p) => p.id === lista.aktywnyId)!
   const nazwa = (p: Projekt) => nazwaProjektu(p, lista, t)
 
@@ -86,12 +97,7 @@ export default function ProjektyPage() {
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
-      <div>
-        <LinkPowrotu href="/">{t("UI-MOD-PULPIT")}</LinkPowrotu>
-        <h1 className="mt-2 text-h1 font-semibold">{t("UI-PRJ-TYTUL")}</h1>
-        <p className="mt-1 text-small text-muted-foreground">{t("UI-PRJ-OPIS")}</p>
-        <p className="mt-1 text-small text-muted-foreground">{t("UI-PRJ-KRAJ-OPIS")}</p>
-      </div>
+      {naglowek}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-h3 font-semibold">{t("UI-PRJ-LISTA")}</h2>

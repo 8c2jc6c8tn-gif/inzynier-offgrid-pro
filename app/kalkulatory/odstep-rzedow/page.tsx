@@ -8,9 +8,9 @@ import { WyborOknaTypowego } from "@/components/odstep-rzedow-wybor-okna"
 import { Button } from "@/components/ui/button"
 import { Pole, PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
@@ -142,7 +142,13 @@ export default function OdstepRzedowPage() {
     [lokalizacja, stan, dlugoscStoluM, odstepWpisany, dane],
   )
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-ODRZ-TYTUL")} ekran="odstep-rzedow" href="/kalkulatory/odstep-rzedow">
+        {t("UI-ODRZ-OPIS")}
+      </EkranWczytuje>
+    )
+  }
 
   const v = result.value
   const wynikGotowy = isComputed(result.status)
