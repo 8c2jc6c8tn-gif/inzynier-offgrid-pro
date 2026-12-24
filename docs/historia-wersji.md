@@ -2,11 +2,23 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
-## [3.62.6] — 24.12.2026
+## [3.63.2] — 24.12.2026
 
 Cele dotyku na telefonie, część druga (po 3.62.3). Na ekranie dotykowym (`pointer: coarse`) mają teraz 44 px: linki menu pulpitu (były 31 px), nazwa projektu w nagłówku i link „Projekty i porównanie” na pulpicie (były 19 px), przycisk motywu (32 px, w zawijanym nagłówku ściskał się do 31 px), przyciski „↑ ↓ Ukryj/Pokaż” kafli w Ustawieniach (28 px) oraz linki „Ekran 1/Ekran 2” w pustym stanie danych nasłonecznienia (24 px). Na myszy bez zmian. Pomiar: Playwright, emulacja iPhone’a 13, elementy `a`, `button`, `select` niższe lub węższe niż 40 px.
 
 Wpływ na liczby: brak. Zmiany tylko w wyglądzie przy obsłudze dotykiem.
+
+## [3.63.1] — 24.12.2026
+
+Audyt zgodności kodu ze standardem (Y.11, przebieg 5): pełny rejestr i reguły dopisane od 18.10.2026. Pięć nowych niezgodności w obsłudze logowania i AI (B1–B5) opisanych z dowodami w `docs/audyt-zgodnosci-kodu.md`; naprawa czeka na decyzję właściciela. Tylko dokumentacja, kod bez zmian.
+
+Wpływ na liczby: brak.
+
+## [3.63.0] — 24.12.2026
+
+Narzut na kursie zawsze podnosi przeliczoną kwotę (D112, decyzja właściciela). Dotąd narzut z Ustawień podnosił tylko kwoty przeliczane ze złotych; przy przeliczaniu waluty na złote je obniżał, więc zakup w euro wychodził taniej, im wyższy narzut. Teraz każda kwota wpisana w innej walucie niż waluta rozliczeniowa rośnie o narzut, dokładnie raz, także na ekranach liczących w złotych i pokazujących wynik w innej walucie. Kwota wpisana w walucie rozliczeniowej nie zmienia się. Pole narzutu jest widoczne w Ustawieniach także przy walucie zł, a przeliczenie pod polem kwoty podaje, że zawiera narzut. Udostępnione porównanie paneli w tej samej walucie u nadawcy i odbiorcy nie jest już przeliczane po kursach z różnych dni.
+
+Wpływ na liczby: tylko przy narzucie większym niż 0 i kwotach w innej walucie niż rozliczeniowa. Przykład: 100 € przy kursie 4,30 zł i narzucie 5% to 451,50 zł (wcześniej ok. 409,50 zł). Przy narzucie 0 (domyślnym) bez zmian. Odebrane porównanie paneli w tej samej walucie zachowuje kwoty nadawcy.
 
 ## [3.62.5] — 24.12.2026
 

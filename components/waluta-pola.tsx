@@ -56,9 +56,10 @@ export function PrzeliczenieWalutyPola({ waluta }: { waluta: StanWalutyPola }) {
   if (waluta.wRoboczej === null) return null
   const kwota = formatujKwote(waluta.wRoboczej, waluta.robocza, jezyk, 2)
   const data = stan.kursy?.dataEcb ? formatujDate(new Date(stan.kursy.dataEcb), jezyk) : ""
+  const przeliczenie = waluta.reczny || !data ? t("UI-WAL-POLE-PRZELICZENIE-RECZNY", { kwota }) : t("UI-WAL-POLE-PRZELICZENIE", { kwota, data })
   return (
     <span className="text-caption text-muted-foreground">
-      {waluta.reczny || !data ? t("UI-WAL-POLE-PRZELICZENIE-RECZNY", { kwota }) : t("UI-WAL-POLE-PRZELICZENIE", { kwota, data })}
+      {waluta.narzutProc > 0 ? t("UI-WAL-POLE-Z-NARZUTEM", { przeliczenie, narzut: waluta.narzutProc }) : przeliczenie}
     </span>
   )
 }
