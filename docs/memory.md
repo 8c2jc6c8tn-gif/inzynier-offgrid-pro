@@ -2901,6 +2901,7 @@ Polecenie właściciela: logowanie twarzą lub odciskiem palca. Stan wyjściowy 
 
 - Pierwszy przebieg: wszystkie 9 testów padło w `next build` (Turbopack nie pobrał czcionki Google: `next/font/google queries have exactly one entry`). Drugi (po jednym ponownym uruchomieniu): testy 1–2 przeszły, potem zawieszenie ok. 28 min i anulowanie przez limit zadania (30 min), bez nieudanego testu. Audyt podatności i „Lint, typecheck, test, build” zielone w obu przebiegach.
 - Lokalnie ten sam kod: `PW_CHROMIUM_PATH=<chrome> node --test --test-concurrency=1 "e2e/*.test.mjs"` → 9/9, 169 s (w tej sesji Chromium leży w `/opt/pw-browsers/chromium-1194/…`, domyślna ścieżka Playwrighta nie istnieje). PR scalono na wyraźne, powtórzone polecenie właściciela mimo niezielonego E2E w CI; ryzyko: zmiana dotyczy tylko formatowania liczb w ekranach.
+- **[24.12.2026, przyczyna znaleziona, 3.63.2]** `next start` po SIGTERM czeka w `server.close()` na każde otwarte połączenie, a przeglądarka testowa potrafi je trzymać; `zatrzymaj()` w `e2e/pomocnicze.mjs` ubija serwer po 10 s.
 - **Do obserwacji:** jeśli hang E2E powtórzy się na kolejnych PR, szukać go w teście 3 (kill-switch) lub w `czekajNaSw`; samo zadanie nie ma limitu poniżej 30 min, więc zawieszenie zjada cały limit. Wzorzec do rozważenia: limit czasu na pojedynczy test E2E.
 
 ## Wiatr dla paneli powyżej 30° — osobny kalkulator, pierwszy `ESTIMATE` (wersja 3.36.0, D94, 19.10.2026)

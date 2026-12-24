@@ -46,7 +46,17 @@ export async function zatrzymaj(proces) {
   } catch {
     return
   }
+  // On SIGTERM `next start` waits (server.close) for every open connection, and the test browser may keep one alive
+  // for good — the run then hung until the CI job limit. The server has nothing to save, so it is killed after 10 s.
+  const ubij = setTimeout(() => {
+    try {
+      process.kill(-proces.pid, 'SIGKILL')
+    } catch {
+      // already gone
+    }
+  }, 10_000)
   await wyszedl
+  clearTimeout(ubij)
 }
 
 /**
