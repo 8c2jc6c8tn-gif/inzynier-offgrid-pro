@@ -36,6 +36,9 @@ Trzy równorzędne metody logowania od startu: **magic link e-mail** (passwordle
 - **Eksperymentalność u dostawcy.** Gdy dostawca oznacza funkcję jako eksperymentalną, każde podniesienie wersji biblioteki auth wymaga ręcznego przejścia ścieżki (rejestracja, logowanie, usunięcie klucza) na prawdziwym urządzeniu przed wdrożeniem.
 - **Przykład (zweryfikowany w jednym projekcie):** Supabase Auth ma klucze dostępu natywnie (`supabase-js` od 2.105, flaga `auth.experimental.passkey`); w inzynier-offgrid-pro użyto dwuetapowego interfejsu `auth.passkey.*` wołanego tylko z Server Actions. Pozostałe dostawcy (np. Keycloak w farmer360.io) realizują te same zasady własnym mechanizmem; nie sprawdzono tego tutaj.
 
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 31.10.2026, D211), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Link z maila nie loguje sam, loguje przycisk.** Skanery poczty (np. Outlook Safe Links) otwierają linki, żeby je sprawdzić, więc magic link weryfikowany przez GET zużywa się, zanim kliknie użytkownik — skutek: zgłoszenia „link nie działa” od użytkowników firmowych skrzynek. To ta sama klasa błędu co zmiana stanu przez GET (18.5), wywołana przez skaner, nie napastnika. Link prowadzi na stronę z przyciskiem „Zaloguj się”, a weryfikacja tokenu (`verifyOtp` z `token_hash`) dzieje się dopiero w akcji serwera po naciśnięciu. W Supabase wymaga to zmiany szablonu maila na `{{ .SiteURL }}/auth/potwierdz?token_hash={{ .TokenHash }}&type=email`.
+
+
 ## 18.3. Scalanie tożsamości
 
 **Automatyczne** — ten sam zweryfikowany adres e-mail zalogowany przez różnych providerów to jedno konto, scalane automatycznie po adresie.
@@ -86,6 +89,8 @@ Gdy projekt potrzebuje współdzielenia danych między kontami:
 - **Pełny resync po dołączeniu**, nie tylko delta — serwer ma zero rekordów pod nowym właścicielem grupowym.
 - **Etykieta "kto zmienił"** na bannerze konfliktu pokazywana wyłącznie, gdy grupa ma >1 członka.
 
+[09.12.2026] ✅ DODANO — źródło: zero-waste (B-072, `docs/wklad-do-standardu.md` z 23.11.2026). **Zmiana modelu własności (osoba → grupa) obejmuje wszystkie funkcje SQL filtrujące po właścicielu, także z zamkniętych etapów.** Realny przypadek: funkcja feedu kalendarza filtrowała `owner_id = <user_id>`; u założyciela oba id są równe, więc działało, a członek grupy dostawał pusty wynik bez błędu. Przy takiej zmianie obowiązkowy przegląd `grep` po migracjach i kodzie serwera (`owner_id =`, `auth.uid()`, `p_user_id`) i test „dwóch użytkowników, jedna grupa” dla każdej funkcji odczytującej dane. „Działa u założyciela” nie jest dowodem. Uprawnienia odczytu i zapisu sprawdza ten sam przegląd (7.8).
+
 ## 18.8. Usuwanie konta
 
 Prawdziwy `DELETE`, nie tombstone, z `ON DELETE CASCADE` na kolumnie właściciela. Konto będące administratorem grupy z innymi członkami **nie może się usunąć**, dopóki nie przekaże roli administratora dalej.
@@ -105,6 +110,9 @@ Rate limiting liczony w zmiennej procesu **nie działa** na hostingu serverless 
 ## 18.12. Offline-first a wymóg konta
 
 Rdzeń domenowy (5.3) działa w pełni offline **po** jednorazowej aktywacji kontem — to nie złamanie 5.3, tylko rozróżnienie dwóch osobnych wymiarów: "offline-first" dotyczy dostępności funkcji bez sieci między sesjami, nie eliminacji wymogu tożsamości na starcie. Warte jawnego zapisania: dwa niezależne projekty (offgrid, szkieletowy-pro), wywodząc wniosek czysto z 5.3 w izolacji, doszły do "konto = rozszerzenie, nigdy brama" — sprzecznie z 18.1. Wymóg konta ma dwa niezależne uzasadnienia biznesowe/bezpieczeństwa (kontrolowany trial, anty-bot), o których 5.3 milczy — bez tego zdania każdy kolejny projekt popełni ten sam błąd wnioskowania.
+
+[10.12.2026] ✅ DODANO — źródło: inzynier-szkieletowy-pro (U.4, wpis z 31.10.2026, D211), decyzja właściciela repo (przegląd U.4 z 09.12.2026). **Bramka konta (7.10, 18.1) i precache Service Workera (5.3, 5.8) psują się nawzajem po cichu.** W jedną stronę: precache pobiera strony bez sesji (SW zarejestrowany przed logowaniem albo aktualizacja SW po wygaśnięciu sesji), bramka odpowiada przekierowaniem na logowanie i SW zapisuje ekran logowania w miejsce każdej strony albo instalacja pada (5.8: precache jest atomowy) i użytkownik zostaje na starej wersji. W drugą stronę: nawigacje obsłużone z cache nigdy nie dochodzą do bramki, więc wylogowany użytkownik dalej otwiera aplikację. Wzorzec: żądania precache oznaczone nagłówkiem i przepuszczane przez bramkę (wyłącznie strony statyczne bez danych użytkownika; API zostaje zamknięte); egzekucję dla stron z cache robi aplikacja po stronie klienta, gdy jest online (pyta serwer o stan; wylogowany → czyści SW i przenosi na logowanie); wylogowanie wyrejestrowuje SW i czyści jego cache. Lista stron do precache nie obejmuje handlerów tras (np. `/auth/callback`).
+
 
 ## 18.13. Chmura wyłącznie po zakupie premium
 
