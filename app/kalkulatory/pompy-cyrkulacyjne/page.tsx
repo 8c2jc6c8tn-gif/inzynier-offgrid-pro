@@ -12,7 +12,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { GODZINY_PRACY_CIAGLEJ_H, MOC_ELEKTRONICZNEJ_MAX_W, MOC_ELEKTRONICZNEJ_MIN_W, MOC_STALOOBROTOWEJ_MAX_W, MOC_STALOOBROTOWEJ_MIN_W } from "@/lib/core/modules/ogrzewanie/pompy-cyrkulacyjne/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 import { SekcjaPrzeplyw } from "./sekcja-przeplyw"
 
 type FormularzStan = {
@@ -33,6 +33,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function PompyCyrkulacyjnePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const symbol = useSymbolWaluty()
   const [stan, setStan, waluty] = usePersistedDraft<FormularzStan>("pompy-cyrkulacyjne", STAN_POCZATKOWY, { kwoty: ["cenaZlKwh"] })
@@ -142,7 +143,7 @@ export default function PompyCyrkulacyjnePage() {
         <p className="text-small text-muted-foreground">{t("UI-POMCYR-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasWarning ? "uwaga" : "ok"} etykieta={t("UI-POMCYR-OSZCZEDNOSC-DOBOWA")}>
-          <WynikGlowny>{result.value.oszczednoscKwh.toFixed(2)} kWh</WynikGlowny>
+          <WynikGlowny>{fx(result.value.oszczednoscKwh, 2)} kWh</WynikGlowny>
           <p className="mt-2 text-small">
             {t("UI-POMCYR-OBECNA-POMPA-KWH", { energiaObecnaKwh: result.value.energiaObecnaKwh.toFixed(2), energiaNowaKwh: result.value.energiaNowaKwh.toFixed(2), oszczednoscPct: result.value.oszczednoscPct.toFixed(0) })}
           </p>

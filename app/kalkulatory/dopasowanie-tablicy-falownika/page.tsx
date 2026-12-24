@@ -15,7 +15,7 @@ import { BETA_TYPOWA_MAX_PCT_NA_C, BETA_TYPOWA_MIN_PCT_NA_C } from "@/lib/core/m
 import { WyborUrzadzeniaPv } from "@/components/urzadzenia-pv/wybor-urzadzenia"
 import { znajdzUrzadzeniePv } from "@/lib/core/dane/katalog-urzadzen-pv"
 import { parametryWejsciaPv } from "@/lib/core/dane/katalog-urzadzen-pv/wybor"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   vocStcV: string
@@ -49,6 +49,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function DopasowanieTablicyFalownikaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("dopasowanie-tablicy-falownika", STAN_POCZATKOWY, {
     projekt: {
@@ -299,7 +300,7 @@ export default function DopasowanieTablicyFalownikaPage() {
           poziom={hasCritical ? "blad" : hasWarning ? "uwaga" : "ok"}
           etykieta={hasCritical ? t("UI-DOPTABFAL-KONFIGURACJA-NIEDOPASOWANA") : t("UI-DOPTABFAL-KONFIGURACJA-DOPASOWANA")}
         >
-          <WynikGlowny>{result.value.dcAcRatio.toFixed(2)} DC/AC</WynikGlowny>
+          <WynikGlowny>{fx(result.value.dcAcRatio, 2)} DC/AC</WynikGlowny>
           <p className="mt-2 text-small">
             {t("UI-DOPTABFAL-NAPIECIE-ZIMOWE-NAPIECIE", { vStringColdV: result.value.vStringColdV.toFixed(1), vStringStcV: result.value.vStringStcV.toFixed(1), iStringA: result.value.iStringA.toFixed(1), mocPvW: result.value.mocPvW.toFixed(0) })}
           </p>

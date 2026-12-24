@@ -11,7 +11,7 @@ import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
 import { RozbicieKwot, useSymbolWaluty } from "@/components/waluta-pola"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   wspieraV2h: boolean
@@ -32,6 +32,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function VehicleToHomePage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const symbol = useSymbolWaluty()
   const [stan, setStan, waluty] = usePersistedDraft<FormularzStan>("vehicle-to-home", STAN_POCZATKOWY, { kwoty: ["kosztWymianyBateriiZl"] })
@@ -148,7 +149,7 @@ export default function VehicleToHomePage() {
           poziom={poziomOstrzezen(result.status)}
           etykieta={t("UI-VEHTOHOM-REALNIE-DOSTEPNA-POJEMNOSC")}
         >
-          <WynikGlowny>{result.value.pojemnoscRealnaKwh.toFixed(1)} kWh</WynikGlowny>
+          <WynikGlowny>{fx(result.value.pojemnoscRealnaKwh, 1)} kWh</WynikGlowny>
           <p className="mt-2 text-small">
             {t("UI-VEHTOHOM-KOSZT-KWH-BATERII", { kosztZaKwh: result.value.kosztZaKwh.toFixed(2) })}
           </p>

@@ -93,6 +93,8 @@ export function useFormaty() {
       f1: (x: number) => formatLiczbe(x, { maximumFractionDigits: 1 }),
       f2: (x: number) => formatLiczbe(x, { maximumFractionDigits: 2 }),
       f3: (x: number) => formatLiczbe(x, { maximumFractionDigits: 3 }),
+      /** Exactly `cyfry` decimal places (replaces `x.toFixed(cyfry)` in rendered text: separator and grouping follow the UI language). */
+      fx: (x: number, cyfry: number) => formatLiczbe(x, { minimumFractionDigits: cyfry, maximumFractionDigits: cyfry }),
     }),
     [formatLiczbe],
   )

@@ -8,7 +8,7 @@ import { Pole } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   pojemnoscAh: string
@@ -23,6 +23,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function TrybUproszczonyPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("tryb-uproszczony", STAN_POCZATKOWY, {
     projekt: { napiecieV: "napiecieUkladuV", pojemnoscAh: "pojemnoscNominalnaAh" },
@@ -96,7 +97,7 @@ export default function TrybUproszczonyPage() {
           <p className="mt-1">{t("UI-TRYUPR-POLICZYC-SPRAWDZ-DANE")}</p>
         ) : (
           <p className="mt-1 text-h1 font-semibold">
-            {result.value.toFixed(1)} {result.unit}
+            {fx(result.value, 1)} {result.unit}
           </p>
         )}
 

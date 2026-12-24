@@ -12,7 +12,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   typPaliwa: PaliwoStale | ""
@@ -29,6 +29,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function DogrzewaniePaliwemStalymPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("dogrzewanie-paliwem-stalym", STAN_POCZATKOWY)
   const { typPaliwa, odlegloscOdMaterialowPalnychCm, maNawiewPowietrzaDoSpalania, maCzujnikCo } = stan
@@ -114,7 +115,7 @@ export default function DogrzewaniePaliwemStalymPage() {
         <p className="text-small text-muted-foreground">{t("UI-DOGPALSTA-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom={hasCritical ? "blad" : "ok"} etykieta={hasCritical ? t("UI-DOGPALSTA-WYKRYTO-BRAKI-BEZPIECZENSTWA") : t("UI-DOGPALSTA-INSTALACJA-ZGODNA-MINIMALNYM")}>
-          <WynikGlowny>{result.value.marginesOdlegloscCm >= 0 ? "+" : ""}{result.value.marginesOdlegloscCm.toFixed(0)} cm</WynikGlowny>
+          <WynikGlowny>{result.value.marginesOdlegloscCm >= 0 ? "+" : ""}{fx(result.value.marginesOdlegloscCm, 0)} cm</WynikGlowny>
           <p className="mt-2 text-small">{t("UI-DOGPALSTA-MARGINES-WZGLEDEM-MINIMALNEJ")}</p>
           <WynikSzczegoly assumptions={result.assumptions} warnings={result.warnings} formula={result.formula} formulaKey={result.formulaKey} formulaParams={result.formulaParams} />
         </WerdyktPanel>

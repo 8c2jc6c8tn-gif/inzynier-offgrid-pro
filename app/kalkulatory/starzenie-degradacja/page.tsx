@@ -17,7 +17,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   pojemnoscUzytecznaDzisKwh: string
@@ -32,6 +32,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function StarzenieDegradacjaPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("starzenie-degradacja", STAN_POCZATKOWY, {
     projekt: { pojemnoscUzytecznaDzisKwh: "pojemnoscUzytecznaKwh" },
@@ -114,7 +115,7 @@ export default function StarzenieDegradacjaPage() {
         <p className="text-small text-muted-foreground">{t("UI-STADEG-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom="ok" etykieta={t("UI-STADEG-WYMAGANA-POJEMNOSC-POCZATKOW")}>
-          <WynikGlowny>{result.value.pojemnoscPoczatkowaKwh.toFixed(1)} kWh</WynikGlowny>
+          <WynikGlowny>{fx(result.value.pojemnoscPoczatkowaKwh, 1)} kWh</WynikGlowny>
           <p className="mt-1 text-small">
             {t("UI-STADEG-LATACH-ZOSTANIE-POJEMNOSCI", { horyzontLata, p: (result.value.ulamekPozostalyPoHoryzoncie * 100).toFixed(0) })}
           </p>

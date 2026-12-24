@@ -11,7 +11,7 @@ import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { CEL_STRATY_MAX_PCT, REZYSTYWNOSC_MIEDZI_OHM_MM2_NA_M } from "@/lib/core/modules/pv/straty-okablowanie-dc/constants"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   dlugoscKablaM: string
@@ -28,6 +28,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function StratyOkablowanieDcPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan] = usePersistedDraft<FormularzStan>("straty-okablowanie-dc", STAN_POCZATKOWY)
   const { dlugoscKablaM, pradA, napiecieV, przekrojMm2 } = stan
@@ -123,7 +124,7 @@ export default function StratyOkablowanieDcPage() {
           poziom={poziomOstrzezen(result.status)}
           etykieta={t("UI-STROKADC-STRATA-MOCY-KABLU")}
         >
-          <WynikGlowny>{result.value.strataProcentowa.toFixed(1)}%</WynikGlowny>
+          <WynikGlowny>{fx(result.value.strataProcentowa, 1)}%</WynikGlowny>
           <p className="mt-2 text-small">
             {t("UI-STROKADC-SPADEK-NAPIECIA-STRATA", { spadekNapieciaV: result.value.spadekNapieciaV.toFixed(2), strataMocyW: result.value.strataMocyW.toFixed(1) })}
           </p>
@@ -131,7 +132,7 @@ export default function StratyOkablowanieDcPage() {
             <p className="font-medium">{t("UI-STROKADC-POROWNANIE-PRZEKROJOW")}</p>
             {result.value.porownaniePrzekrojow.map((p) => (
               <p key={p.przekrojMm2}>
-                {p.przekrojMm2} mm² → {p.strataProcentowa.toFixed(1)}%
+                {p.przekrojMm2} mm² → {fx(p.strataProcentowa, 1)}%
               </p>
             ))}
           </div>

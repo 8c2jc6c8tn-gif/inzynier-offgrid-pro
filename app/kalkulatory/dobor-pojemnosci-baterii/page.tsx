@@ -19,7 +19,7 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
-import { useTranslate } from "@/lib/i18n/language-context"
+import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 type FormularzStan = {
   zapotrzebowanieDoboweKwh: string
@@ -36,6 +36,7 @@ const STAN_POCZATKOWY: FormularzStan = {
 }
 
 export default function DoborPojemnosciBateriiPage() {
+  const { fx } = useFormaty()
   const t = useTranslate()
   const [stan, setStan, , , projekt] = usePersistedDraft<FormularzStan>("dobor-pojemnosci-baterii", STAN_POCZATKOWY, {
     projekt: {
@@ -145,11 +146,11 @@ export default function DoborPojemnosciBateriiPage() {
         <p className="text-small text-muted-foreground">{t("UI-DOBPOJBAT-WYPELNIJ-WSZYSTKIE-POLA")}</p>
       ) : (
         <WerdyktPanel poziom="ok" etykieta={t("UI-DOBPOJBAT-WYMAGANA-POJEMNOSC-UZYTECZNA")}>
-          <WynikGlowny>{result.value.pojemnoscUzytecznaKwh.toFixed(1)} kWh</WynikGlowny>
+          <WynikGlowny>{fx(result.value.pojemnoscUzytecznaKwh, 1)} kWh</WynikGlowny>
           {buforPasuje && zBuforem !== undefined ? (
             <p className="mt-1 text-small">
               {t("UI-DOBPOJBAT-UWZGLEDNIENIEM-STARZENIA-OGN", { buforHoryzontLata: starzenie?.horyzontLata ?? "—" })}
-              <strong>{Number(zBuforem).toFixed(1)} kWh</strong> {t("UI-DOBPOJBAT-POJEMNOSCI-POCZATKOWEJ-ZAMOW")}
+              <strong>{fx(Number(zBuforem), 1)} kWh</strong> {t("UI-DOBPOJBAT-POJEMNOSCI-POCZATKOWEJ-ZAMOW")}
             </p>
           ) : (
             <p className="mt-1 text-small text-muted-foreground">
