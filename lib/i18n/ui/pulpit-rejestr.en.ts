@@ -258,6 +258,7 @@ export const en: Record<keyof typeof pl, string> = {
   "UI-EKRAN-11-PRZECHOWYWANIE-RECYKLING-OLOW": "Storage / recycling / tools (lead-acid)",
   "UI-KAFEL-12-NAZWA": "Quick calculator / mobile mode",
   "UI-KAFEL-12-OPIS": "Simple converters without the full design process.",
+  "UI-EKRAN-12-TWOJ-SYSTEM": "Your system in 10 minutes (wizard)",
   "UI-EKRAN-12-TRYB-UPROSZCZONY": "Simplified mode — battery selection",
   "UI-EKRAN-12-DOBOR-REGULATORA-PWM-MPPT": "PWM vs MPPT controller selection",
   "UI-EKRAN-12-LADOWANIE-Z-REGULATORA": "Charging a battery from a regulator (current, limits, time)",

@@ -4,6 +4,7 @@
 export type ModulPomocy =
   | "m12"
   | "m12b"
+  | "m12c"
   | "m14"
   | "m08"
   | "m05"
@@ -37,6 +38,7 @@ export type TresciModulu = { pl: object; en: object; ru: object }
 export const LADUJ_MODUL_POMOCY: Record<ModulPomocy, () => Promise<TresciModulu>> = {
   m12: () => import("./m12-kalkulator-mobilny"),
   m12b: () => import("./m12b-kalkulator-mobilny"),
+  m12c: () => import("./m12c-twoj-system"),
   m14: () => import("./m14-siec"),
   m08: () => import("./m08-bezpieczenstwo"),
   m05: () => import("./m05-okablowanie"),
@@ -110,6 +112,7 @@ export const MODUL_POMOCY_PO_EKRANIE: Record<string, ModulPomocy> = {
   "raport-bezpieczenstwa-maly": "m12b",
   "ladowanie-z-regulatora": "m12b",
   "miejsce-na-rozbudowe": "m12b",
+  "twoj-system": "m12c",
   "siec-osd": "m14",
   "siec-rachunek": "m14",
   "siec-wzrost-cen": "m14",
