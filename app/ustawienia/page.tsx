@@ -151,6 +151,7 @@ export default function UstawieniaPage() {
                   type="button"
                   variant="outline"
                   size="icon-sm"
+                  className="pointer-coarse:size-11"
                   onClick={() => przesun(id, -1)}
                   disabled={index === 0}
                   aria-label={t("UI-UST-PRZENIES-WYZEJ")}
@@ -161,13 +162,14 @@ export default function UstawieniaPage() {
                   type="button"
                   variant="outline"
                   size="icon-sm"
+                  className="pointer-coarse:size-11"
                   onClick={() => przesun(id, 1)}
                   disabled={index === stan.order.length - 1}
                   aria-label={t("UI-UST-PRZENIES-NIZEJ")}
                 >
                   ↓
                 </Button>
-                <Button type="button" variant="outline" size="sm" className="ml-1" onClick={() => przelaczWidocznosc(id)}>
+                <Button type="button" variant="outline" size="sm" className="ml-1 pointer-coarse:min-h-11" onClick={() => przelaczWidocznosc(id)}>
                   {ukryty ? t("UI-UST-POKAZ") : t("UI-UST-UKRYJ")}
                 </Button>
               </div>

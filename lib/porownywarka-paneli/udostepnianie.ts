@@ -171,8 +171,9 @@ export function odczytajPaczkeZJson(tresc: string): WynikOdczytuPaczki {
 export const paczkaDoJson = (p: PaczkaPorownania): string => JSON.stringify(p)
 
 /** The amounts of a received comparison in the recipient's display currency (the typed texts of the other currency would be wrong figures). */
-export function stanWWalucie(p: PaczkaPorownania, docelowa: { kurs: number }): FormularzStan {
-  return p.waluta.kurs === docelowa.kurs ? p.stan : KWOTY(p.stan, wspolczynnikPrzeliczenia(p.waluta, docelowa))
+export function stanWWalucie(p: PaczkaPorownania, docelowa: { kod: string; kurs: number }): FormularzStan {
+  // The same currency needs no conversion, even when the two people have rates from different days.
+  return p.waluta.kod === docelowa.kod || p.waluta.kurs === docelowa.kurs ? p.stan : KWOTY(p.stan, wspolczynnikPrzeliczenia(p.waluta, docelowa))
 }
 
 // ---- Link code: "z." + base64url(deflate-raw(json)) when the browser can compress, otherwise "j." + base64url(json) ----

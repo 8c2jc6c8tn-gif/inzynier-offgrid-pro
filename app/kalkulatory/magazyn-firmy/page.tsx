@@ -13,9 +13,9 @@ import { useSymbolWaluty } from "@/components/waluta-pola"
 import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Pole, PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { liczba, liczbaLubNull, poziomWerdyktu } from "@/components/siec/wspolne"
@@ -100,7 +100,13 @@ export default function MagazynFirmyPage() {
       }),
     [stan, pln, echo],
   )
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-BESS-TYTUL")} ekran="magazyn-firmy" href="/kalkulatory/magazyn-firmy">
+        {t("UI-BESS-OPIS")}
+      </EkranWczytuje>
+    )
+  }
   const v = result.value
 
   return (

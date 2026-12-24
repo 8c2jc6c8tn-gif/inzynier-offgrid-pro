@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { parsujTabeleNbp } from "../kursy-zrodlo"
-import { przeliczMiedzyWalutami, rozbiciePoWalutach, sciezkiKonkretne, stanWWalucie, walutyPoZmianie, walutyZeStaregoSzkicu, type KursOd } from "../kwoty-pol"
+import { kwotaDoPln, przeliczMiedzyWalutami, rozbiciePoWalutach, sciezkiKonkretne, stanWWalucie, walutyPoZmianie, walutyZeStaregoSzkicu, type KursOd } from "../kwoty-pol"
 
 // Rates per 1 PLN from NBP table A 227/A/NBP/2026 (23.11.2026): EUR mid 4.4556, USD mid 4.0601.
 const kurs: KursOd = (k) => ({ EUR: 1 / 4.4556, USD: 1 / 4.0601 })[k as string] ?? null
@@ -60,5 +60,35 @@ describe("currency of each field and list row", () => {
     expect(r.panele[1]!.cena).toBe("")
     expect(s.cena).toBe("100")
     expect(rozbiciePoWalutach(s, DEKL, w)).toEqual({ EUR: 100, PLN: 445.56, GBP: 10 })
+  })
+})
+
+describe("markup from Settings (D112): a converted amount is always higher, by the markup counted once", () => {
+  const r: KursOd = (k) => ({ EUR: 1 / 4.3, USD: 1 / 4 })[k as string] ?? null
+  const N = 5
+
+  it("raises the amount in every direction; the same currency is untouched", () => {
+    expect(przeliczMiedzyWalutami(100, "EUR", "PLN", r, N)).toBeCloseTo(451.5, 9)
+    expect(przeliczMiedzyWalutami(430, "PLN", "EUR", r, N)).toBeCloseTo(105, 9)
+    expect(przeliczMiedzyWalutami(100, "EUR", "USD", r, N)).toBeCloseTo(107.5 * 1.05, 9)
+    expect(przeliczMiedzyWalutami(100, "EUR", "EUR", r, N)).toBe(100)
+  })
+
+  it("a calculator in PLN shown in the working currency: typed amounts come back as typed, foreign ones with one markup", () => {
+    // Results in PLN are shown at the rate with the markup (`useZl`).
+    const pokaz = (pln: number | null) => pln! * r("EUR")! * 1.05
+    expect(pokaz(kwotaDoPln(100, "EUR", "EUR", r, N))).toBeCloseTo(100, 9)
+    expect(pokaz(kwotaDoPln(100, "USD", "EUR", r, N))).toBeCloseTo((400 / 4.3) * 1.05, 9)
+    expect(kwotaDoPln(430, "PLN", "EUR", r, N)).toBe(430)
+    expect(kwotaDoPln(100, "EUR", "PLN", r, N)).toBeCloseTo(451.5, 9)
+    expect(kwotaDoPln(100, "GBP", "EUR", r, N)).toBeNull()
+  })
+
+  it("the state for the calculator uses the same rules", () => {
+    const s: Stan = { cena: "100", panele: [{ id: "a", cena: "100" }] }
+    const w = { cena: "EUR", "panele.a.cena": "PLN" } as const
+    expect(stanWWalucie(s, DEKL, w, "PLN", r, N).cena).toBe("451.5")
+    expect(stanWWalucie(s, DEKL, w, "PLN", r, N).panele[0]!.cena).toBe("100")
+    expect(Number(stanWWalucie(s, DEKL, w, "PLN", r, N, "EUR").cena)).toBeCloseTo(430 / 1.05, 2)
   })
 })

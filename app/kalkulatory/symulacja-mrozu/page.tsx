@@ -7,9 +7,10 @@ import { KLUCZE_MIESIECY } from "@/components/siec/zuzycie-miesieczne"
 import { Button } from "@/components/ui/button"
 import { Pole, PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { usePersistedDraft } from "@/lib/adapters/use-persisted-draft"
 import { MAKS_SCENARIUSZY } from "@/lib/core/modules/stress-test/symulacja-mrozu/constants"
@@ -54,7 +55,13 @@ export default function SymulacjaMrozuPage() {
   const ustaw = (z: Partial<StanSymulacjiMrozu>) => setStan((s) => ({ ...s, ...z }))
   const ustawScenariusz = (i: number, z: Partial<ScenariuszFormularza>) => setStan((s) => ({ ...s, scenariusze: s.scenariusze.map((x, j) => (j === i ? { ...x, ...z } : x)) }))
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-M7-SYMMR-TYTUL")} ekran="symulacja-mrozu" href="/kalkulatory/symulacja-mrozu">
+        {t("UI-M7-SYMMR-OPIS")}
+      </EkranWczytuje>
+    )
+  }
 
   const v = result.value
   const scenariusze = v.scenariusze

@@ -140,6 +140,35 @@ describe("proxy — z kluczami Supabase (bramka włączona)", () => {
   })
 })
 
+describe("proxy — /api/* (7.10 pkt 3 i 4)", () => {
+  const api = (method: string, naglowki: Record<string, string> = {}) =>
+    new NextRequest(`${ORIGIN}/api/odczyt-karty`, { method, headers: { host: "offgrid.test", ...naglowki } })
+
+  it("bez sesji: 401 z kodem, nie przekierowanie na stronę logowania", async () => {
+    ustawKlucze(true)
+    const res = await proxy(api("GET"))
+    expect(res.status).toBe(401)
+    expect(res.headers.get("location")).toBeNull()
+    expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'self'")
+    expect(await res.json()).toMatchObject({ ok: false, kod: "API-BRAK-SESJI" })
+  })
+
+  it.each([true, false])("POST z obcej strony albo bez Origin: 403 przed pytaniem o sesję (logowanie: %s)", async (wlaczone) => {
+    ustawKlucze(wlaczone)
+    sesja.user = { id: "u1" }
+    for (const n of [{ origin: "https://zly-adres.pl" }, { origin: "null" }, {}] as Record<string, string>[]) {
+      expect((await proxy(api("POST", n))).status).toBe(403)
+    }
+    expect(sesja.getUser).not.toHaveBeenCalled()
+  })
+
+  it("POST z własnej strony przechodzi, także za serwerem pośredniczącym", async () => {
+    ustawKlucze(false)
+    expect((await proxy(api("POST", { origin: ORIGIN }))).status).toBe(200)
+    expect((await proxy(api("POST", { origin: ORIGIN, host: "10.0.0.1:3000", "x-forwarded-host": "offgrid.test" }))).status).toBe(200)
+  })
+})
+
 describe("proxy — flagi cookie sesji wymuszane w setAll (7.10 pkt 2)", () => {
   beforeEach(() => ustawKlucze(true))
 

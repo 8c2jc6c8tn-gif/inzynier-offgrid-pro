@@ -37,7 +37,7 @@ export function useZl() {
 export function useDenominacja(): DenominacjaKwot {
   const { stan, kurs, wyswietlanaWaluta } = useWaluta()
   const { narzutProc, reczne } = stan.preferencja
-  if (wyswietlanaWaluta === WALUTA_BAZOWA) return { kod: WALUTA_BAZOWA, kurs: 1, dataEcb: null, reczny: false, narzutProc: 0 }
+  if (wyswietlanaWaluta === WALUTA_BAZOWA) return { kod: WALUTA_BAZOWA, kurs: 1, dataEcb: null, reczny: false, narzutProc }
   const reczny = reczne[wyswietlanaWaluta] !== undefined
   return { kod: wyswietlanaWaluta, kurs: kurs ?? 1, dataEcb: reczny ? null : (stan.kursy?.dataEcb ?? null), reczny, narzutProc }
 }

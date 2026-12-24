@@ -153,14 +153,16 @@ describe("paczka z JSON", () => {
 describe("stanWWalucie", () => {
   it("converts typed amounts at the ratio of the rates", () => {
     const p = zbudujPaczke(stanTestowy(), { kod: "EUR", kurs: 0.25 })
-    const w = stanWWalucie(p, { kurs: 0.5 })
+    const w = stanWWalucie(p, { kod: "USD", kurs: 0.5 })
     expect(Number(w.panele[0]!.cena)).toBeCloseTo(800)
     expect(Number(w.cenaUrzadzenia)).toBeCloseTo(4000)
   })
 
   it("leaves the amounts when the currency rate is the same", () => {
     const p = zbudujPaczke(stanTestowy(), PLN)
-    expect(stanWWalucie(p, { kurs: 1 })).toBe(p.stan)
+    expect(stanWWalucie(p, { kod: "PLN", kurs: 1 })).toBe(p.stan)
+    const eur = zbudujPaczke(stanTestowy(), { kod: "EUR", kurs: 0.25 })
+    expect(stanWWalucie(eur, { kod: "EUR", kurs: 0.24 })).toBe(eur.stan)
   })
 })
 

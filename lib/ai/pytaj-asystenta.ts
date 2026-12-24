@@ -16,9 +16,12 @@
  */
 import Anthropic from "@anthropic-ai/sdk"
 import { createAnthropicClient } from "@/lib/adapters/ai/client"
+import { headers } from "next/headers"
 import { isAiConfigured } from "@/lib/adapters/ai/config"
 import { consoleReporter } from "@/lib/core/reporter"
 import { DEFAULT_LANGUAGE, isLanguage, type Language } from "@/lib/i18n/language"
+import { MAKS_ZNAKOW_PYTANIA, utworzLimiterAsystenta } from "./limit-asystenta"
+import { kluczKlienta } from "./odczyt-karty/limit"
 import { opisKontekstu, type KontekstAsystenta } from "./kontekst-projektu"
 import { kalkulatoryPomocniczeTool } from "./tools/kalkulatory-pomocnicze-tool"
 import { zlaczaMc4Tool } from "./tools/zlacza-mc4-tool"
@@ -202,6 +205,7 @@ import { przetworniceDcdcTool } from "./tools/przetwornice-dcdc-tool"
 import { loadSheddingTool } from "./tools/load-shedding-tool"
 import { buforRozbudowyTool } from "./tools/bufor-rozbudowe-tool"
 import { bilansZapotrzebowaniaTool } from "./tools/bilans-zapotrzebowania-tool"
+import { kreatorSystemuTool } from "./tools/kreator-systemu-tool"
 import { architekturaFazowaTool } from "./tools/architektura-fazowa-tool"
 import { kategorieSpecjalneTool } from "./tools/kategorie-specjalne-tool"
 import { agregatPradotworczyTool } from "./tools/agregat-pradotworczy-tool"
@@ -430,6 +434,7 @@ const NARZEDZIA: Array<AiToolDefinition<any, any>> = [
   loadSheddingTool,
   buforRozbudowyTool,
   bilansZapotrzebowaniaTool,
+  kreatorSystemuTool,
   architekturaFazowaTool,
   kategorieSpecjalneTool,
   agregatPradotworczyTool,
@@ -637,15 +642,22 @@ Zasady twarde (docs/standards/09-ai-w-produkcie.md, 9.1-9.2):
 
 const MAX_ITERACJI = 4
 
+const limiter = utworzLimiterAsystenta()
+
 /** `bladKey` is a translation key (`UI-ASYAI-BLAD-*`), resolved to the UI language by the screen. */
-export type WynikAsystenta = { odpowiedz: string; zrodlo?: string } | { bladKey: string }
+export type WynikAsystenta = { odpowiedz: string; zrodlo?: string } | { bladKey: string; params?: Record<string, number> }
 
 export async function pytajAsystenta(pytanie: string, jezyk: string = DEFAULT_LANGUAGE, kontekst?: KontekstAsystenta): Promise<WynikAsystenta> {
   const jezykOdpowiedzi: Language = isLanguage(jezyk) ? jezyk : DEFAULT_LANGUAGE
-  if (!pytanie.trim()) return { bladKey: "UI-ASYAI-BLAD-PUSTE-PYTANIE" }
+  // A server action can be called with anything, not only by the screen (7.4).
+  if (typeof pytanie !== "string" || !pytanie.trim()) return { bladKey: "UI-ASYAI-BLAD-PUSTE-PYTANIE" }
+  if (pytanie.length > MAKS_ZNAKOW_PYTANIA) return { bladKey: "UI-ASYAI-BLAD-ZA-DLUGIE-PYTANIE", params: { maks: MAKS_ZNAKOW_PYTANIA } }
   if (!isAiConfigured()) {
     return { bladKey: "UI-ASYAI-BLAD-NIESKONFIGUROWANY" }
   }
+
+  const limit = limiter.sprobuj(kluczKlienta(await headers()))
+  if (!limit.ok) return { bladKey: "UI-ASYAI-BLAD-LIMIT", params: { minuty: Math.ceil(limit.ponowZaSekund / 60) } }
 
   const client = createAnthropicClient()
   const tools = NARZEDZIA.map(toAnthropicTool)

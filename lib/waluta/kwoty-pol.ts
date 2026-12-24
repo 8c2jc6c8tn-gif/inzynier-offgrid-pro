@@ -12,16 +12,35 @@ import { WALUTA_BAZOWA, type KodWaluty } from "./waluty"
 /** Concrete path → currency of the amount typed there. A path without an entry has no amount yet. */
 export type WalutyPol = Partial<Record<string, KodWaluty>>
 
-/** Rate of a currency in units per 1 PLN (`kursEfektywny`), `null` when unknown. */
+/** Rate of a currency in units per 1 PLN WITHOUT the markup (`kursEfektywny` with 0), `null` when unknown. */
 export type KursOd = (kod: KodWaluty) => number | null
 
-/** Amount in `z` → the same value in `na` (both rates are per 1 PLN, so the conversion goes through PLN). */
-export function przeliczMiedzyWalutami(kwota: number, z: KodWaluty, na: KodWaluty, kurs: KursOd): number | null {
+/** Factor of the markup from Settings (owner decision D112): a converted amount is always higher, whatever the direction. */
+const mnoznikNarzutu = (narzutProc: number) => 1 + (Number.isFinite(narzutProc) ? narzutProc : 0) / 100
+
+/**
+ * Amount in `z` → its value in `na` (both rates are per 1 PLN, so the conversion goes through PLN), raised once by the
+ * markup — the way a card or an exchange office charges a purchase in a foreign currency.
+ */
+export function przeliczMiedzyWalutami(kwota: number, z: KodWaluty, na: KodWaluty, kurs: KursOd, narzutProc = 0): number | null {
   if (z === na) return kwota
   const kz = z === WALUTA_BAZOWA ? 1 : kurs(z)
   const kn = na === WALUTA_BAZOWA ? 1 : kurs(na)
   if (kz === null || kn === null || !(kz > 0) || !(kn > 0)) return null
-  return (kwota / kz) * kn
+  return (kwota / kz) * kn * mnoznikNarzutu(narzutProc)
+}
+
+/**
+ * Amount for a calculator that works in PLN while results are shown in the working currency: they are shown at the rate with
+ * the markup, so the amount is put into PLN at that same rate. The markup is then counted once for an amount in a foreign
+ * currency, and an amount typed in the working currency comes back exactly as typed.
+ */
+export function kwotaDoPln(kwota: number, z: KodWaluty, robocza: KodWaluty, kurs: KursOd, narzutProc: number): number | null {
+  if (z === WALUTA_BAZOWA) return kwota
+  const wRoboczej = przeliczMiedzyWalutami(kwota, z, robocza, kurs, narzutProc)
+  if (wRoboczej === null || robocza === WALUTA_BAZOWA) return wRoboczej
+  const k = kurs(robocza)
+  return k === null || !(k > 0) ? null : wRoboczej / (k * mnoznikNarzutu(narzutProc))
 }
 
 type Rekord = Record<string, unknown>
@@ -99,8 +118,17 @@ export function liczbaKwoty(v: unknown): number | null {
 /**
  * The state with every declared amount converted to `cel` (text fields stay text, rounded to 6 significant digits). An amount
  * whose rate is unknown becomes empty — the calculator then reports missing data instead of computing with a wrong currency.
+ * `cel` is the working currency, or PLN for a calculator in PLN (then see `kwotaDoPln`).
  */
-export function stanWWalucie<T>(stan: T, deklarowane: readonly string[], waluty: WalutyPol, cel: KodWaluty, kurs: KursOd): T {
+export function stanWWalucie<T>(
+  stan: T,
+  deklarowane: readonly string[],
+  waluty: WalutyPol,
+  cel: KodWaluty,
+  kurs: KursOd,
+  narzutProc = 0,
+  robocza: KodWaluty = cel,
+): T {
   const sciezki = sciezkiKonkretne(stan, deklarowane).filter((s) => waluty[s] !== undefined && waluty[s] !== cel)
   if (sciezki.length === 0) return stan
   const kopia = structuredClone(stan) as unknown
@@ -112,7 +140,8 @@ export function stanWWalucie<T>(stan: T, deklarowane: readonly string[], waluty:
     const pole = czesci[czesci.length - 1]!
     const x = liczbaKwoty(rodzic[pole])
     if (x === null) continue
-    const p = przeliczMiedzyWalutami(x, waluty[s]!, cel, kurs)
+    const z = waluty[s]!
+    const p = cel === robocza ? przeliczMiedzyWalutami(x, z, cel, kurs, narzutProc) : kwotaDoPln(x, z, robocza, kurs, narzutProc)
     const zaokr = p === null ? null : Number(p.toPrecision(6))
     rodzic[pole] = typeof rodzic[pole] === "number" ? (zaokr ?? Number.NaN) : zaokr === null ? "" : String(zaokr)
   }

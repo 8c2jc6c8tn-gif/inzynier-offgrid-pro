@@ -6,12 +6,13 @@ import { NawigacjaEkranu } from "@/components/nawigacja-ekranu"
 import { Button } from "@/components/ui/button"
 import { Pole, PoleSelect } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
-import { StanLadowania, StanPusty } from "@/components/ui/stany"
+import { StanPusty } from "@/components/ui/stany"
 import { WerdyktPanel } from "@/components/werdykt"
 import { BalastWarunki, ETYKIETA_WARUNKU } from "@/components/wzorce/balast-warunki"
 import { PrzelicznikTarcia } from "@/components/wzorce/przelicznik-tarcia"
 import { WyborMetodyCf } from "@/components/wzorce/wybor-metody-cf"
 import { NaglowekEkranu } from "@/components/wzorce/naglowek-ekranu"
+import { EkranWczytuje } from "@/components/wzorce/ekran-wczytuje"
 import { WynikGlowny } from "@/components/wzorce/wynik-glowny"
 import { WynikSzczegoly } from "@/components/wzorce/wynik-szczegoly"
 import { ZnacznikPola } from "@/components/projekt/znacznik-pola"
@@ -229,7 +230,13 @@ export default function ZlotySrodekPage() {
     [aktualna, strefa, wysokoscNpm, kategoria, stan, robocze],
   )
 
-  if (!wczytano) return <StanLadowania linie={6} />
+  if (!wczytano) {
+    return (
+      <EkranWczytuje tytul={t("UI-ZLOSRO-ZLOTY-SRODEK-KAT")} ekran="zloty-srodek" href="/kalkulatory/zloty-srodek">
+        {t("UI-ZLOSRO-KAT-KTORY-DAJE")}
+      </EkranWczytuje>
+    )
+  }
   const r = result.value
   const punkt = (k: number | null): PunktKata | null => (r && k !== null ? (r.punkty[k] ?? null) : null)
   const rek = punkt(r?.rekomendacjaDeg ?? null)

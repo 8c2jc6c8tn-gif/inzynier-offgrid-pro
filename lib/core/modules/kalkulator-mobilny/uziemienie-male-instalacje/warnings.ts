@@ -1,7 +1,7 @@
 import type { Warning } from "@/lib/core/calc-result"
 import { obudowaNiepolaczonaZGsw } from "@/lib/core/modules/okablowanie/uziemienie-funkcjonalne-ochronne/warnings"
 import { progPowyzejOchronyOsob } from "@/lib/core/modules/okablowanie/wylaczniki-rcd/warnings"
-import type { OdpowiedzKontrolna } from "./input"
+import type { MiejsceUziemienia, OdpowiedzKontrolna } from "./input"
 
 /**
  * Nieuziemiona obudowa falownika 230 V (Biblia §12.53: "Falownik 230V musi mieć uziemioną obudowę"). Poziom — echo
@@ -66,14 +66,15 @@ export function brakRcd30mA(odpowiedz: OdpowiedzKontrolna): Warning {
  * 29.09.2026: „połączenie N–PE w kamperze musi być wtedy rozłączone, inaczej powstaje podwójne połączenie N–PE”).
  * Poziom 🔴 potwierdzony przez właściciela 29.09.2026 („Wybieram A”, 🔴 dla „nie” i „nie wiem”). Podstawa normowa:
  * PN-HD 60364-5-54, 543.4.3 — po rozdzieleniu N i PE połączenie N z częścią uziemioną jest „niedopuszczalne”
- * (`docs/zrodla/norma-PN-HD-60364-5-54/05-przewody-ochronne-543.md`).
+ * (`docs/zrodla/norma-PN-HD-60364-5-54/05-przewody-ochronne-543.md`). Jacht ma osobny tekst (keja, kadłub, pomost zamiast
+ * słupka, podwozia i karoserii) — kod i poziom te same.
  */
-export function podwojnePolaczenieNPE(odpowiedz: OdpowiedzKontrolna): Warning {
+export function podwojnePolaczenieNPE(odpowiedz: OdpowiedzKontrolna, miejsce: MiejsceUziemienia): Warning {
   return {
     code: "UMI-PODWOJNE-POLACZENIE-N-PE",
     level: "critical",
-    i18nKey: "UMI-PODWOJNE-POLACZENIE-N-PE",
-    technicalMessage: `zasilanieZewnetrzne = tak, polaczenieNPE = tak, npeRozlaczanePrzyZasilaniuZewnetrznym = ${odpowiedz} (D57)`,
+    i18nKey: miejsce === "jacht" ? "UMI-PODWOJNE-POLACZENIE-N-PE-JACHT" : "UMI-PODWOJNE-POLACZENIE-N-PE",
+    technicalMessage: `miejsce = ${miejsce}, zasilanieZewnetrzne = tak, polaczenieNPE = tak, npeRozlaczanePrzyZasilaniuZewnetrznym = ${odpowiedz} (D57)`,
     field: "npeRozlaczanePrzyZasilaniuZewnetrznym",
   }
 }
