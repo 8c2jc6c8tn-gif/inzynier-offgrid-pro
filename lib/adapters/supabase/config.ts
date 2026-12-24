@@ -49,3 +49,15 @@ export function sessionCookieOptions() {
     sameSite: "lax" as const,
   }
 }
+
+/**
+ * 7.10 pkt 2 — flagi cookie sesji wymuszane w `setAll`, nie tylko podane w `cookieOptions`.
+ * Biblioteka przekazuje do `setAll` własne opcje każdego zapisywanego ciasteczka (także przy odświeżeniu
+ * tokenu i czyszczeniu sesji), a jej wersja może je w którejś ścieżce zapisać bez `HttpOnly`. Ta funkcja
+ * nakłada `httpOnly`, `secure`, `sameSite` i `path` na KAŻDE ciasteczko zapisywane przez bibliotekę
+ * auth, zostawiając resztę opcji (`maxAge`, `expires`, `domain`) bez zmian. `Lax`, nie `Strict`, bo
+ * magic link i OAuth wracają nawigacją z innej domeny (18.2).
+ */
+export function wymusOpcjeCiasteczka<T extends object>(opcje?: T) {
+  return { ...opcje, ...sessionCookieOptions(), path: "/" }
+}

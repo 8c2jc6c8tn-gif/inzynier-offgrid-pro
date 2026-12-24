@@ -5,7 +5,7 @@
  */
 import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
-import { sessionCookieOptions, supabaseAnonKey, supabaseUrl } from "./config"
+import { sessionCookieOptions, supabaseAnonKey, supabaseUrl, wymusOpcjeCiasteczka } from "./config"
 
 export async function createSupabaseServerClient() {
   const cookieStore = await cookies()
@@ -23,7 +23,7 @@ export async function createSupabaseServerClient() {
       setAll(cookiesToSet) {
         try {
           for (const { name, value, options } of cookiesToSet) {
-            cookieStore.set(name, value, options)
+            cookieStore.set(name, value, wymusOpcjeCiasteczka(options))
           }
         } catch {
           // Wywołane z Server Component (nie z Server Action/Route Handler) — zapis cookie

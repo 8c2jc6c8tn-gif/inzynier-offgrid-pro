@@ -6,6 +6,7 @@ import {
   supabaseAnonKey,
   supabaseServiceRoleKey,
   supabaseUrl,
+  wymusOpcjeCiasteczka,
 } from "../config"
 
 const ORIGINAL_ENV = { ...process.env }
@@ -77,5 +78,21 @@ describe("sessionCookieOptions", () => {
     vi.stubEnv("NODE_ENV", "development")
     expect(sessionCookieOptions().secure).toBe(false)
     vi.unstubAllEnvs()
+  })
+})
+
+describe("wymusOpcjeCiasteczka (7.10 pkt 2)", () => {
+  it("nadpisuje flagi, które biblioteka podała słabsze, i zostawia resztę opcji", () => {
+    process.env = { ...process.env, NODE_ENV: "production" }
+    const wynik = wymusOpcjeCiasteczka({ httpOnly: false, secure: false, sameSite: "none" as const, path: "/api", maxAge: 400, domain: "x.pl" })
+    expect(wynik).toMatchObject({ httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 400, domain: "x.pl" })
+  })
+
+  it("działa też bez opcji od biblioteki", () => {
+    expect(wymusOpcjeCiasteczka()).toMatchObject({ httpOnly: true, sameSite: "lax", path: "/" })
+  })
+
+  it("zachowuje usunięcie ciasteczka (maxAge 0)", () => {
+    expect(wymusOpcjeCiasteczka({ maxAge: 0 })).toMatchObject({ maxAge: 0, httpOnly: true })
   })
 })
