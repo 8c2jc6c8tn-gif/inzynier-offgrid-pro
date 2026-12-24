@@ -8,12 +8,14 @@
 export const pl = {
   "UI-UMI-SCHEMAT-ARIA":
     "Schemat pętli zwarcia: falownik z połączeniem N–PE, wyłącznik RCD 30 mA, gniazdo z urządzeniem, przewód ochronny PE łączący obudowę urządzenia, podwozie i punkt N–PE w falowniku",
+  "UI-UMI-SCHEMAT-ARIA-J": "Schemat pętli zwarcia: falownik z połączeniem N–PE, wyłącznik RCD 30 mA, gniazdo z urządzeniem, przewód ochronny PE łączący obudowę urządzenia, wspólną szynę PE jachtu i punkt N–PE w falowniku",
   "UI-UMI-SCH-FALOWNIK": "Falownik 230 V",
   "UI-UMI-SCH-ODBIORNIK": "Odbiornik",
   "UI-UMI-SCH-GNIAZDO": "(gniazdo + urządzenie)",
   "UI-UMI-SCH-ZWARCIE": "zwarcie na obudowę",
   "UI-UMI-SCH-PE": "przewód ochronny PE",
   "UI-UMI-SCH-PODWOZIE": "podwozie / masa pojazdu",
+  "UI-UMI-SCH-PODWOZIE-J": "wspólna szyna PE jachtu",
   "UI-UMI-SCH-PRAD": "Prąd zwarcia: obudowa → PE → N–PE → falownik.",
   "UI-UMI-SCH-DUZY": "Duży prąd — bezpiecznik albo RCD wyłącza obwód.",
   "UI-UMI-M-GARAZ": "Garaż",
@@ -69,10 +71,12 @@ export const pl = {
     "Ochrona nie potrzebuje ziemi — potrzebuje zamkniętej pętli zwarcia do źródła. Przy zwarciu na obudowę prąd płynie: obudowa → przewód ochronny (PE) → punkt połączenia N z PE w falowniku → z powrotem do falownika. Płynie wtedy duży prąd, więc bezpiecznik albo wyłącznik różnicowoprądowy (RCD) wyłącza obwód. Warunki są trzy:",
   "UI-UMI-OCHRONA-1":
     "wszystkie obudowy, styki ochronne gniazd i podwozie połączone jednym przewodem PE (połączenie wyrównawcze);",
+  "UI-UMI-OCHRONA-1-J": "wszystkie obudowy, styki ochronne gniazd i wspólna szyna PE jachtu połączone jednym przewodem PE (połączenie wyrównawcze);",
   "UI-UMI-OCHRONA-2":
     "falownik ma połączenie N–PE, ale tylko jeśli producent na to pozwala — wiele falowników z przełącznikiem sieci robi to automatycznie przekaźnikiem, gdy nie ma zasilania z zewnątrz;",
   "UI-UMI-OCHRONA-3": "za tym połączeniem jest RCD 30 mA.",
   "UI-UMI-PRET": "Pręt wbity w ziemię ani przewód czy łańcuch wiszący spod kampera nie zastąpią tej pętli.",
+  "UI-UMI-PRET-J": "Samo połączenie z wodą (kadłub, płyta uziemiająca) nie zastąpi tej pętli.",
   "UI-UMI-Z-P1-S-J": "Przy zasilaniu z kei",
   "UI-UMI-Z-P1-S-K": "Przy zasilaniu ze słupka",
   "UI-UMI-Z-P1-J":

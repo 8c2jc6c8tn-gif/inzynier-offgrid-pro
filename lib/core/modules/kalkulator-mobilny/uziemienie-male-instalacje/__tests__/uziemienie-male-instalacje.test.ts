@@ -3,6 +3,9 @@ import { obudowaNiepolaczonaZGsw } from "@/lib/core/modules/okablowanie/uziemien
 import { progPowyzejOchronyOsob } from "@/lib/core/modules/okablowanie/wylaczniki-rcd/warnings"
 import { calculateUziemienieMaleInstalacje } from "../calculator"
 import type { UziemienieMaleInstalacjeInput } from "../input"
+import { dictionaryEn as en } from "@/lib/i18n/dictionary-en"
+import { dictionaryPl as pl } from "@/lib/i18n/dictionary-pl"
+import { dictionaryRu as ru } from "@/lib/i18n/dictionary-ru"
 
 const ac: UziemienieMaleInstalacjeInput = {
   rodzaj: "ac230",
@@ -166,6 +169,24 @@ describe("calculateUziemienieMaleInstalacje (M12/E38, echo M5/E11)", () => {
       expect(kody(r)).toEqual(["UMI-PODWOJNE-POLACZENIE-N-PE", "UMI-KAMPER-WISZACY-PRZEWOD"])
       expect(r.warnings[0].level).toBe("critical")
       expect(r.warnings[0].field).toBe("npeRozlaczanePrzyZasilaniuZewnetrznym")
+    })
+
+    it.each(["nie", "nie-wiem"] as const)("jacht z kei, N–PE nierozłączane „%s” → ten sam 🔴, tekst o kei i kadłubie zamiast słupka i podwozia", (odp) => {
+      const r = calculateUziemienieMaleInstalacje({
+        ...ac,
+        miejsce: "jacht",
+        zasilanieZewnetrzne: "tak",
+        npeRozlaczanePrzyZasilaniuZewnetrznym: odp,
+      })
+      expect(r.warnings[0]).toMatchObject({
+        code: "UMI-PODWOJNE-POLACZENIE-N-PE",
+        level: "critical",
+        i18nKey: "UMI-PODWOJNE-POLACZENIE-N-PE-JACHT",
+      })
+      expect(pl["UMI-PODWOJNE-POLACZENIE-N-PE-JACHT"]).not.toMatch(/słupk|kamper|podwozi|karoseri/)
+      expect(en["UMI-PODWOJNE-POLACZENIE-N-PE-JACHT"]).not.toMatch(/hook-up|camper|chassis|bodywork/)
+      expect(ru["UMI-PODWOJNE-POLACZENIE-N-PE-JACHT"]).not.toMatch(/колонк|автодом|шасси|кузов/)
+      expect(pl["UMI-PODWOJNE-POLACZENIE-N-PE"]).not.toMatch(/jach|kei|keja/)
     })
 
     it("słupek, N–PE rozłączane przekaźnikiem → bez stopu", () => {

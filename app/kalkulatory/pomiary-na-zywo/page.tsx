@@ -17,7 +17,7 @@ import { WIELKOSCI, WIELKOSCI_LISTA, type ProbkaTelemetrii, type Wielkosc } from
 import { pustyRejestr, type Rejestr } from "@/lib/core/telemetria/rejestr"
 import { generujDemo, type ScenariuszSymulatora } from "@/lib/core/telemetria/symulator"
 import type { StatusPolaczenia, TelemetrySource } from "@/lib/core/telemetria/zrodlo"
-import { useFormaty, useTranslate } from "@/lib/i18n/language-context"
+import { useFormatCzasu, useFormaty, useTranslate } from "@/lib/i18n/language-context"
 import { cn } from "@/lib/utils"
 
 interface WierszProgu {
@@ -54,6 +54,7 @@ const KLASA_PRIORYTETU: Record<PriorytetAlarmu, string> = {
 export default function PomiaryNaZywoPage() {
   const t = useTranslate()
   const { fx } = useFormaty()
+  const { czas } = useFormatCzasu()
   const formatuj = useCallback((x: number) => (Math.abs(x) >= 100 ? fx(x, 0) : fx(x, 1)), [fx])
   // autosave: user choices (source, window, stale limit, thresholds); samples live in the sample store.
   const [zapisany, setSzkic] = usePersistedDraft<Szkic>("pomiary-na-zywo", SZKIC_POCZATKOWY)
@@ -254,7 +255,7 @@ export default function PomiaryNaZywoPage() {
                   <li key={`${p.kanal}|${p.wielkosc}`} className={cn("rounded-md border-2 p-3 text-small", pr ? KLASA_PRIORYTETU[pr] : "border-werdykt-ok-border bg-werdykt-ok-bg")}>
                     <p className="text-caption text-muted-foreground">{p.kanal} · {t(`UI-M13-TEL-W-${p.wielkosc.toUpperCase()}`)}</p>
                     <p className="text-base font-semibold">{formatuj(p.wartosc as number)} {WIELKOSCI[p.wielkosc].jednostka}</p>
-                    <p className="text-caption text-muted-foreground">{new Date(p.czas).toLocaleTimeString()}</p>
+                    <p className="text-caption text-muted-foreground">{czas(p.czas)}</p>
                   </li>
                 )
               })}
@@ -347,7 +348,7 @@ export default function PomiaryNaZywoPage() {
                   {t(`UI-M13-LIVE-PR-${a.priorytet.toUpperCase()}`)}: {a.kanal} · {t(`UI-M13-TEL-W-${a.wielkosc.toUpperCase()}`)} {formatuj(a.wartosc)} {WIELKOSCI[a.wielkosc].jednostka}
                 </p>
                 <p className="text-caption text-muted-foreground">
-                  {t(a.kierunek === "ponizej" ? "UI-M13-LIVE-ALARM-PONIZEJ" : "UI-M13-LIVE-ALARM-POWYZEJ", { prog: formatuj(a.prog), jednostka: WIELKOSCI[a.wielkosc].jednostka })} · {new Date(a.czas).toLocaleTimeString()}
+                  {t(a.kierunek === "ponizej" ? "UI-M13-LIVE-ALARM-PONIZEJ" : "UI-M13-LIVE-ALARM-POWYZEJ", { prog: formatuj(a.prog), jednostka: WIELKOSCI[a.wielkosc].jednostka })} · {czas(a.czas)}
                 </p>
               </li>
             ))}

@@ -1369,6 +1369,13 @@ Dlaczego warto zgłosić do new-app-standards: szkielet i zero-waste mają ten s
 
 Status: 🔎 nowe
 
+
+## [24.12.2026] 17.13 pkt 3: wywołanie `toLocale…String()` bez argumentu też łamie regułę; test powinien to zabraniać, nie tylko literał locale
+
+**Problem:** reguła 17.13 zabrania stałego locale (`toLocaleString("pl-PL")`), a test-strażnik tego projektu pilnował wyłącznie literałów. Wywołanie bez argumentu (`new Date(ms).toLocaleString()`, `toLocaleTimeString()`) przechodziło, choć używa locale przeglądarki: w interfejsie angielskim na polskiej przeglądarce data była po polsku i odwrotnie. Znalazły to dopiero ręczne przejście listy zadań z kodem (4 miejsca: kursy walut, historia zdarzeń, pomiary na żywo).
+**Rozwiązanie:** w teście na drzewie składni dodać gałąź `if (!n.arguments[0])` dla `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` (wyjątek tylko moduł formatujący); formattery `formatujDateICzas` i `formatujCzas` obok `formatujDate` oraz hak zwracający je związane z językiem UI.
+Dlaczego warto zgłosić do new-app-standards: każda aplikacja rodziny z wielojęzycznym UI ma ten sam test i ten sam wyłom; poprawka to dwie linie w teście przykładowym (`docs/przyklady/i18n/`) i jedno zdanie w 17.13 pkt 3 („także bez argumentu”).
+
 ## [24.12.2026] W.7: wyzwalacz „plik powyżej ok. 150 KB” nie odpala sam — `memory.md` urósł do 431 KB w 11 tygodni, mimo że reguła i procedura istniały
 
 **Problem:** W.7 podaje wyzwalacz (plik aktywny powyżej orientacyjnie 150 KB albo pełny audyt Y.9), ale nic go nie sprawdza. W tym projekcie pierwszy przebieg (02.10.2026) zapowiedział następny „ok. 09.10.2026”, a kolejny odbył się dopiero 24.12.2026, przy 431 KB (3 razy powyżej progu); przez ten czas każda sesja czytała Skrót sprzed trzech miesięcy i nowe pułapki (np. `stopy-guard-wyjatki.json` a kody z prefiksem modułu, powtarzana kilkakrotnie) wracały jako „nowe odkrycia”. Dodatkowo: zapowiedziana data następnego przebiegu w dzienniku archiwizacji to plan bez właściciela, nie wyzwalacz.

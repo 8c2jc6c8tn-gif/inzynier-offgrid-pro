@@ -262,6 +262,7 @@ export const pl = {
   "UI-EKRAN-11-PRZECHOWYWANIE-RECYKLING-OLOW": "Przechowywanie / recykling / narzędzia (kwasowo-ołowiowa)",
   "UI-KAFEL-12-NAZWA": "Szybki kalkulator / tryb mobilny",
   "UI-KAFEL-12-OPIS": "Proste przeliczniki bez pełnego procesu projektowego.",
+  "UI-EKRAN-12-TWOJ-SYSTEM": "Twój system w 10 minut (kreator)",
   "UI-EKRAN-12-TRYB-UPROSZCZONY": "Tryb uproszczony — dobór akumulatora",
   "UI-EKRAN-12-DOBOR-REGULATORA-PWM-MPPT": "Dobór regulatora PWM vs MPPT",
   "UI-EKRAN-12-LADOWANIE-Z-REGULATORA": "Ładowanie akumulatora z regulatora (prąd, ograniczenia, czas)",
