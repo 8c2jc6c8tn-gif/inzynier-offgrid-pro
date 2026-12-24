@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.63.1] — 24.12.2026
+
+Audyt zgodności kodu ze standardem (Y.11, przebieg 5): pełny rejestr i reguły dopisane od 18.10.2026. Pięć nowych niezgodności w obsłudze logowania i AI (B1–B5) opisanych z dowodami w `docs/audyt-zgodnosci-kodu.md`; naprawa czeka na decyzję właściciela. Tylko dokumentacja, kod bez zmian.
+
+Wpływ na liczby: brak.
+
 ## [3.63.0] — 24.12.2026
 
 Narzut na kursie zawsze podnosi przeliczoną kwotę (D112, decyzja właściciela). Dotąd narzut z Ustawień podnosił tylko kwoty przeliczane ze złotych; przy przeliczaniu waluty na złote je obniżał, więc zakup w euro wychodził taniej, im wyższy narzut. Teraz każda kwota wpisana w innej walucie niż waluta rozliczeniowa rośnie o narzut, dokładnie raz, także na ekranach liczących w złotych i pokazujących wynik w innej walucie. Kwota wpisana w walucie rozliczeniowej nie zmienia się. Pole narzutu jest widoczne w Ustawieniach także przy walucie zł, a przeliczenie pod polem kwoty podaje, że zawiera narzut. Udostępnione porównanie paneli w tej samej walucie u nadawcy i odbiorcy nie jest już przeliczane po kursach z różnych dni.

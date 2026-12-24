@@ -103,3 +103,50 @@ Stan kodu: `main` @ `39c4733a` (3.50.0) + PR #351 (3.52.0). Pozycje 1–11 ponow
 
 **Podsumowanie:** 9 ✅, 1 ⚠️ (poz. 7 — znane), 1 ➕ (poz. 10 — odłożone). Brak nowych naruszeń. Reguły spoza rejestru Y.11, sprawdzone przy okazji: jeden lockfile (`pnpm-lock.yaml`, brak `package-lock.json`/`yarn.lock`), nagłówki bezpieczeństwa 7.3 w `next.config.mjs` i CSP z nonce w `proxy.ts`, CI 11.2 + 11.5 (lint, typecheck, strażniki, testy, build, E2E, audyt zależności), `audit:gate` zielony.
 
+---
+
+## Przebieg 5 — 24.12.2026 (zadanie z listy, na polecenie właściciela „zrób kolejne zadanie”; pełny rejestr 1–11 i reguły dopisane od 18.10.2026)
+
+Stan kodu: `main` @ `fe6d96b3` (3.63.0). Rejestr świadomych wyjątków — pusty. Kodu nie zmieniono (Y.11). Pozycje B1–B5 odtworzone tymczasowym testem na atrapach Supabase i modelu AI (test usunięty po przebiegu); nie sprawdzano na prawdziwym projekcie Supabase ani w przeglądarce.
+
+**Rejestr Y.11**
+
+| # | Reguła | Wynik | Dowód (odtwarzalny) |
+|---|---|---|---|
+| 1a | 17.1a — mechanizm i18n | ✅ | `pnpm check:i18n-guard`: 288 modułów bez regresji, 1863 wartości kluczy w PL/EN/RU |
+| 1b | 17.1a — brak twardych stringów w UI | ✅ | `check:i18n-ui-guard`: lista zapadkowa 0 plików / 0 tekstów |
+| 1c | 17.7b/17.7c — selektor języka | ✅ (faza przedpremierowa) | Bez zmian; przed premierą nadal potrzebny przegląd EN/RU przez człowieka |
+| 2 | 5.7 — autosave | ✅ | 305 ekranów: 278 bezpośrednio, 13 przez komponent wspólny, 14 bez pól i bez stanu (te same co w przebiegu 4). Dopisek z 10.12.2026 (zapis przy wyjściu) spełniony: `lib/adapters/use-persisted-draft.ts` zapisuje oczekujący stan przy odmontowaniu, `pagehide` i `visibilitychange → hidden` |
+| 3 | 9.0a — rejestracja narzędzi AI | ✅ | `check:ai-tools-guard`: 288 narzędzi, 285/285 kalkulatorów |
+| 4 | Część Y — kategorie plików | ✅ (tylko lokalnie) | Ostatnia zmiana `docs/standards/` to synchronizacja #375; ze źródłem nie porównywano |
+| 5 | K7 — czystość jądra | ✅ | Grep jak w przebiegu 4: 2 trafienia, oba w komentarzach |
+| 6 | 9.0 — AI żywe w UI | ✅ | `components/asystent-ai.tsx` woła `pytajAsystenta`, osadzony w `app/layout.tsx` |
+| 7 | 18.1 — logowanie od pierwszego uruchomienia | ⚠️ (znane, zablokowane) | Bez zmian: bramka nieaktywna do czasu projektu Supabase |
+| 8 | 17.12 / 17.13 — kwoty, liczby, daty | ⚠️ (poprawka gotowa w PR #378) | 4 wywołania bez locale: `historia-zdarzen:110`, `pomiary-na-zywo:257` i `:350`, `components/waluta-wybor.tsx:84`. PR #378 usuwa je i rozszerza strażnika |
+| 9 | 3.3 — status `ESTIMATE` | ✅ | `lib/core/calc-result.ts:11` |
+| 10 | Rozdz. 19 — dane środowiskowe | ➕ (odłożone decyzją właściciela 18.10) | Bez zmian |
+| 11 | 18.2 — klucz dostępu | ✅ | Ścieżka po stronie serwera na miejscu; błąd adresu powrotu opisany w B1 |
+
+**Reguły spoza rejestru, dopisane od 18.10.2026**
+
+| # | Reguła | Wynik | Dowód (odtwarzalny) |
+|---|---|---|---|
+| B1 | 7.10 pkt 5 — adres powrotu po logowaniu | ⚠️ nowe | `safeNextPath` (`lib/adapters/supabase/safe-redirect.ts`) odrzuca tylko pełny URL i `//`. Przepuszcza `/\evil.example` i `/<tab>/evil.example`, a `new URL()` rozwiązuje oba na host `evil.example`. Dotyczy logowania kluczem dostępu (`zakonczLogowanieKluczem` → `redirect(...)`); magic link i Google/Apple dokładają własny origin, więc zostają w aplikacji. Brak też limitu długości i odrzucenia `/auth/login` (pętla) |
+| B2 | 7.4, 9.6 — limity asystenta AI | ⚠️ nowe | `pytajAsystenta` nie ma limitu długości pytania ani liczby wywołań: 900 000 znaków i 300 wywołań z rzędu doszło do atrapy modelu (jedyna granica to domyślne 1 MB Server Action). Wejście niebędące tekstem kończy się wyjątkiem. Lista zadań (wpis z 09.10.2026) twierdziła, że asystent ma limit w pamięci procesu — ma go tylko odczyt kart |
+| B3 | 7.10 pkt 3 — `/api/*` bez sesji | ⚠️ nowe | `proxy.ts`: `GET /api/pvgis/tmy` i `POST /api/odczyt-karty` bez sesji dostają `307` do `/auth/login` zamiast `401` z kodem; `fetch` w aplikacji dostałby stronę HTML zamiast JSON |
+| B4 | 7.10 pkt 4, 18.5 — CSRF dla mutacji `/api/*` | ⚠️ nowe | `POST /api/odczyt-karty` z `Origin: https://evil.example` przechodzi przez `proxy.ts`; ani proxy, ani trasa nie sprawdzają pochodzenia. Jedyny taki endpoint; akcje serwerowe chroni Next.js |
+| B5 | 7.4 — błąd jako kod, nie surowy tekst; rozmiar żądania | ⚠️ nowe, drobne | `delete-account.ts` zwraca `error.message` usługi, a `components/konto-sekcja.tsx` je pokazuje. `app/api/odczyt-karty/route.ts` sprawdza rozmiar tylko z nagłówka `content-length`; bez nagłówka plik jest wczytany w całości, a dopiero potem mierzony |
+| B6 | 7.8 — funkcje bazy | ✅ | Jedyna funkcja (`handle_new_user`) to wyzwalacz ze stałym `search_path` (0003); RLS włączone na obu tabelach |
+| B7 | 7.9 — kody i tokeny | nie dotyczy | Brak kodów zaproszeń i tokenów w adresie; `Math.random` 0 użyć |
+| B8 | 7.10 pkt 1, 2, 6 | ✅ | `getUser()`, `wymusOpcjeCiasteczka` w `proxy.ts` i `server.ts`; wyłączenie bramki opisane jawnie |
+| B9 | 6.7 — kolekcje | nie dotyczy | Żaden endpoint nie zwraca kolekcji z bazy |
+| B10 | 5.8 — trasy z identyfikatorem offline | ✅ | Jedyna trasa dynamiczna `/moduly/[id]` ma zamkniętą listę z rejestru kafli; `lib/pwa/precache-build.ts` bierze ją z tego samego źródła |
+| B11 | 5.11 — wersja IndexedDB | ✅ | `indexeddb-storage-adapter.ts`: `onversionchange`, `onblocked`, `VersionError` |
+| B12 | 11.9 — strażnicy | ➕ drobne | Działają w CI i sprawdzają kompletność własnego zakresu. Zostały dwa puste pliki list zapadkowych (`i18n-ui-guard-baseline.json`, `stopy-guard-baseline.json`), które reguła każe usunąć po opróżnieniu |
+| B13 | Rozdz. 21 — diagnostyka awarii | ➕ (niewdrożone) | Osobny wpis listy; czeka na decyzję o serwerze raportów |
+
+**Podsumowanie:** rejestr (13 wierszy, poz. 1 w trzech częściach): 10 ✅, 2 ⚠️ (poz. 7 — znane, poz. 8 — poprawka w PR #378), 1 ➕ (poz. 10). Reguły nowe: 5 ⚠️ (B1–B5), 2 ➕, 4 ✅, 2 „nie dotyczy”.
+
+**Znaczenie dziś:** B1, B3 i B4 zaczną działać na szkodę dopiero po podłączeniu Supabase; B2 — od chwili ustawienia klucza `ANTHROPIC_API_KEY` na publicznym adresie. Stan zmiennych na wdrożeniu nie był sprawdzany.
+
+**Do decyzji właściciela:** (1) naprawa B1–B5 jednym PR: **A (rekomendacja)** teraz, **B** dopiero przy podłączaniu Supabase; (2) limity asystenta (B2): propozycja wyjściowa jak przy odczycie kart (200 wywołań na dobę w całej aplikacji) i liczba pytań na godzinę z adresu do ustalenia.
