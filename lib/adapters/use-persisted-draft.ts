@@ -69,7 +69,7 @@ function czyWalutyPol(v: unknown): v is WalutyPol {
 }
 
 /**
- * Working currency (Settings) and the effective rate of any currency (NBP table A, own rate, markup) — `null` when unknown.
+ * Working currency (Settings) the rate of any currency (NBP table A or own rate, without the markup) — `null` when unknown — and the markup.
  * Without a known rate for the chosen currency the working currency falls back to PLN (never a wrong number).
  */
 function useKursyWalut() {
@@ -77,8 +77,8 @@ function useKursyWalut() {
   return useMemo(() => {
     const { kod, narzutProc, reczne } = stan.preferencja
     const pobrane = stan.kursy?.kursy ?? {}
-    const kurs: KursOd = (k) => kursEfektywny(k, pobrane, reczne, narzutProc)
-    return { stan, kurs, robocza: (kurs(kod) === null ? WALUTA_BAZOWA : kod) as KodWaluty }
+    const kurs: KursOd = (k) => kursEfektywny(k, pobrane, reczne, 0)
+    return { stan, kurs, narzutProc, robocza: (kurs(kod) === null ? WALUTA_BAZOWA : kod) as KodWaluty }
   }, [stan])
 }
 
@@ -91,6 +91,8 @@ export type StanWalutyPola = {
   brakKursu: boolean
   /** The conversion uses a rate typed by the user in Settings (not NBP). */
   reczny: boolean
+  /** Markup from Settings included in `wRoboczej` [%]. */
+  narzutProc: number
   /** The currency is fixed by the project's country (official amount) — no choice is offered. */
   stala: boolean
   ustaw: (kod: KodWaluty) => void
@@ -363,7 +365,7 @@ export function usePersistedDraft<T>(
     return {
       robocza: kursy.robocza,
       dataKursow: kursy.stan.kursy?.dataEcb || null,
-      stanRoboczy: wszystkie.length > 0 ? stanWWalucie(para.stan, wszystkie, wal, cel, kursy.kurs) : para.stan,
+      stanRoboczy: wszystkie.length > 0 ? stanWWalucie(para.stan, wszystkie, wal, cel, kursy.kurs, kursy.narzutProc, kursy.robocza) : para.stan,
       rozbicie: rozbiciePoWalutach(para.stan, wszystkie, wal),
       pole: (sciezka) => {
         const stala = stale.has(sciezka)
@@ -372,9 +374,10 @@ export function usePersistedDraft<T>(
         return {
           kod,
           robocza: kursy.robocza,
-          wRoboczej: x === null || kod === kursy.robocza ? null : przeliczMiedzyWalutami(x, kod, kursy.robocza, kursy.kurs),
-          brakKursu: x !== null && kod !== kursy.robocza && przeliczMiedzyWalutami(x, kod, kursy.robocza, kursy.kurs) === null,
+          wRoboczej: x === null || kod === kursy.robocza ? null : przeliczMiedzyWalutami(x, kod, kursy.robocza, kursy.kurs, kursy.narzutProc),
+          brakKursu: x !== null && kod !== kursy.robocza && przeliczMiedzyWalutami(x, kod, kursy.robocza, kursy.kurs, kursy.narzutProc) === null,
           reczny: kursy.stan.preferencja.reczne[kod] !== undefined || kursy.stan.preferencja.reczne[kursy.robocza] !== undefined,
+          narzutProc: kursy.narzutProc,
           stala,
           ustaw: (nowy) => {
             if (!stala) setPara((prev) => ({ ...prev, wal: { ...prev.wal, [sciezka]: nowy } }))
@@ -480,7 +483,7 @@ export function useOdczytDraftu<T>(kluczEkranu: string, opcje?: OpcjeOdczytu): {
     if (!wczytano || zProjektem === null || kwoty.length + kraju.length === 0) return wczytano ? zProjektem : null
     const wal: WalutyPol = { ...(stan.wal ?? walutyZeStaregoSzkicu(zProjektem, kwoty, stan.stara)) }
     for (const s of sciezkiKonkretne(zProjektem, kraju)) if (liczbaKwoty(wartoscSciezki(zProjektem, s)) !== null) wal[s] = walutaKrajuOdczytu
-    return stanWWalucie(zProjektem, [...kwoty, ...kraju], wal, docelowaPln ? WALUTA_BAZOWA : kursy.robocza, kursy.kurs)
+    return stanWWalucie(zProjektem, [...kwoty, ...kraju], wal, docelowaPln ? WALUTA_BAZOWA : kursy.robocza, kursy.kurs, kursy.narzutProc, kursy.robocza)
   }, [wczytano, zProjektem, stan.wal, stan.stara, kwotyKlucz, kwotyKrajuOdczytKlucz, walutaKrajuOdczytu, docelowaPln, kursy])
   return { dane, wczytano }
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { przeliczMiedzyWalutami } from "@/lib/waluta/kwoty-pol"
+import { kwotaDoPln } from "@/lib/waluta/kwoty-pol"
 import { kursEfektywny } from "@/lib/waluta/przelicz"
 import { useWaluta } from "@/lib/waluta/use-waluta"
 import { useKrajProjektu } from "@/lib/projekt/use-projekt"
@@ -119,11 +119,16 @@ export function PorownanieScenariuszy({ segment }: { segment: Segment }) {
   const pln = waluty.stanRoboczy
   // The bill gives PLN; the fields are in the project country's currency — the hint is shown in the field's currency.
   const { waluta: walutaKrajuProjektu } = useKrajProjektu()
-  const { stan: stanWaluty } = useWaluta()
-  const wKraju = (pln: number) =>
-    przeliczMiedzyWalutami(pln, "PLN", walutaKrajuProjektu, (k) =>
-      kursEfektywny(k, stanWaluty.kursy?.kursy ?? {}, stanWaluty.preferencja.reczne, stanWaluty.preferencja.narzutProc),
-    )
+  const { stan: stanWaluty, wyswietlanaWaluta } = useWaluta()
+  const jednostkaKrajuWPln = kwotaDoPln(
+    1,
+    walutaKrajuProjektu,
+    wyswietlanaWaluta,
+    (k) => kursEfektywny(k, stanWaluty.kursy?.kursy ?? {}, stanWaluty.preferencja.reczne, 0),
+    stanWaluty.preferencja.narzutProc,
+  )
+  // The exact inverse of how the typed amount is read, so typing the hint gives the bill's amount back.
+  const wKraju = (pln: number) => (jednostkaKrajuWPln === null ? null : pln / jednostkaKrajuWPln)
   const ustaw = (z: Partial<Stan>) => setStan((p) => ({ ...p, ...z }))
   const ustawScen = (id: IdScenariusza, z: Partial<StanScenariusza>) =>
     setStan((p) => ({ ...p, scen: { ...p.scen, [id]: { ...p.scen[id], ...z } } }))

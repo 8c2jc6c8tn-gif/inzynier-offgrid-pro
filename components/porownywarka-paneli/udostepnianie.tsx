@@ -11,6 +11,7 @@ import { Pole } from "@/components/ui/pole"
 import { PomocPola } from "@/components/ui/pomoc"
 import { useTranslate } from "@/lib/i18n/language-context"
 import { useDenominacja } from "@/lib/waluta/use-waluta"
+import { WALUTA_BAZOWA } from "@/lib/waluta/waluty"
 import { pobierzPlikTekstowy } from "@/lib/porownywarka-paneli/eksport-wynikow"
 import type { FormularzStan } from "@/lib/porownywarka-paneli/stan"
 import {
@@ -44,6 +45,9 @@ export function UdostepnianiePorownania(p: {
 }) {
   const t = useTranslate()
   const denom = useDenominacja()
+  // The rate without the markup goes into the package; the recipient's own markup then raises the amount once (D112).
+  const narzut = 1 + denom.narzutProc / 100
+  const kursBezNarzutu = denom.kod === WALUTA_BAZOWA ? 1 : denom.kurs / narzut
   const [wysylka, setWysylka] = useState<StanWysylki>({ rodzaj: "brak" })
   const [wklejony, setWklejony] = useState("")
   const [odebrane, setOdebrane] = useState<PaczkaPorownania | null>(null)
@@ -84,7 +88,7 @@ export function UdostepnianiePorownania(p: {
     }
   }, [kodLinku, obsluzony])
 
-  const paczka = () => zbudujPaczke(p.stan, { kod: denom.kod, kurs: denom.kurs })
+  const paczka = () => zbudujPaczke(p.stan, { kod: denom.kod, kurs: kursBezNarzutu })
 
   async function kopiujLink() {
     const kod = await zakodujDoLinku(paczka())
@@ -118,7 +122,7 @@ export function UdostepnianiePorownania(p: {
 
   const dodaj = () => {
     if (!odebrane) return
-    setDodano(p.onDodaj(stanWWalucie(odebrane, denom)))
+    setDodano(p.onDodaj(stanWWalucie(odebrane, { kod: denom.kod, kurs: kursBezNarzutu * narzut })))
     setOdebrane(null)
     setWklejony("")
   }
