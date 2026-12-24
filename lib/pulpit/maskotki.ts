@@ -37,6 +37,15 @@ export const MASKOTKA_PO_ID_KAFLA: Record<number, string> = {
 }
 
 /**
+ * Lekkie wersje do kafla pulpitu: górny kwadrat obrazu (to, co `object-cover object-top` i tak pokazuje w kaflu
+ * ≤ 128 px), 384 px, ok. 25–50 KB zamiast ok. 90–180 KB. Powstają ze skryptu `scripts/generuj-obrazy-kafli.py`;
+ * pełny obraz zostaje dla banera strony modułu. Pomiar 24.12.2026: pulpit pobierał ok. 2 MB samych kafli.
+ */
+export const MASKOTKA_KAFEL_PO_ID_KAFLA: Record<number, string> = Object.fromEntries(
+  Object.entries(MASKOTKA_PO_ID_KAFLA).map(([id, src]) => [id, src.replace(/\.webp$/, "-kafel.webp")]),
+)
+
+/**
  * Zestaw ikon 3D „zamiast Boba” (D87): te same 16 kafli, ten sam klucz, osobny katalog. Pliki to WebP 384 px
  * z przezroczystym tłem (źródło: PNG właściciela 1254 px, zob. docs/maskotka-bob-prompty.md, sekcja D).
  * Wybór między Bobem a ikonami jest w Ustawieniach (`lib/wyglad/storage.ts`, pole `ikonyKafli`).

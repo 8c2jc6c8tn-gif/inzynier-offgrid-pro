@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { getServerSnapshot, getSnapshot, subscribe, ustawIkonyKafli } from "@/lib/wyglad/storage"
 
 const OPCJE: { id: IkonyKafli; nazwa: string; opis: string; podglad: string }[] = [
-  { id: "bob", nazwa: "UI-WYGLAD-IKONY-BOB", opis: "UI-WYGLAD-IKONY-BOB-OPIS", podglad: "/maskotki-bob/modul-03.webp" },
+  { id: "bob", nazwa: "UI-WYGLAD-IKONY-BOB", opis: "UI-WYGLAD-IKONY-BOB-OPIS", podglad: "/maskotki-bob/modul-03-kafel.webp" },
   { id: "3d", nazwa: "UI-WYGLAD-IKONY-3D", opis: "UI-WYGLAD-IKONY-3D-OPIS", podglad: "/ikony-3d/ikona-03.webp" },
 ]
 

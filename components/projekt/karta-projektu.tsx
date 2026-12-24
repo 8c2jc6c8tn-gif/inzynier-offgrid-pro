@@ -18,7 +18,10 @@ export function KartaProjektu() {
   const lista = useListaProjektow()
   const projekt = useAktywnyProjekt()
   const wartosci = useWartosciProjektu(projekt?.id ?? null)
-  if (!lista || !projekt) return null
+  // Until the list is read (server HTML, first client render) the card keeps its exact size with empty lines, so the tiles
+  // below do not jump down by ~280 px when it appears (CLS 0.24 on a slow phone, perf review 24.12.2026).
+  if (!lista) return <KartaProjektuRezerwa />
+  if (!projekt) return null
   return (
     <section aria-label={t("UI-PRJ-KARTA-TYTUL")} data-karta className="mb-6 flex flex-col gap-3 rounded-lg border p-4">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -41,5 +44,27 @@ export function KartaProjektu() {
         })}
       </dl>
     </section>
+  )
+}
+
+/** Same structure and text styles as the card, filled with non-breaking spaces: only the height matters. */
+const PUSTA_LINIA = "\u00a0"
+
+function KartaProjektuRezerwa() {
+  return (
+    <div aria-hidden="true" className="mb-6 flex flex-col gap-3 rounded-lg border p-4">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="mr-auto text-h3 font-semibold">{PUSTA_LINIA}</span>
+        <span className="text-small">{PUSTA_LINIA}</span>
+      </div>
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+        {KLUCZOWE.map((id) => (
+          <div key={id} className="flex flex-col">
+            <dt className="text-caption">{PUSTA_LINIA}</dt>
+            <dd className="font-medium">{PUSTA_LINIA}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }
