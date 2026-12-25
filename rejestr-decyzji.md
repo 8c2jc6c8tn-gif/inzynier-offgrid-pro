@@ -1,6 +1,6 @@
 # Rejestr decyzji — Inżynier Offgrid Pro
 
-**Wersja:** 1.90 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 24.12.2026 | **Status:** Stabilny (rosnący)
+**Wersja:** 1.91 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 25.12.2026 | **Status:** Stabilny (rosnący)
 **Powiązane dokumenty:** `00_Biblia.md`, `docs/memory.md`, `USTALENIA.md` (historyczny, Część II)
 
 TL;DR: D1, D2, D3… — decyzje **strategiczne/fundamentalne** (blokujące wiele innych rzeczy naraz, Krok 4 GOD BOOK), ponumerowane, nigdy nie kasowane, tylko unieważniane jawnie (F.5). **Nie duplikuje `docs/memory.md`**: tam żyje pełna, szczegółowa historia każdej sesji (setki drobnych decyzji implementacyjnych per ekran) — tu tylko decyzje, które zmieniły kierunek/regułę obowiązującą cały projekt. Gdy wpis niżej odsyła do `docs/memory.md`, tam jest pełne uzasadnienie i przykłady.
@@ -471,6 +471,8 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 
 **D114 (24.12.2026) — Diagnostyka awarii (standard 21) od razu w pełnym zakresie, baza raportów na własnym serwerze VPS.** Koszt cofnięcia: średni (magazyn za interfejsem; przeprowadzka to przeniesienie danych i ustawień). Decyzja właściciela: „Wybieram B” (całość z automatyczną wysyłką zamiast samej części w aplikacji) i „Mamy już działający serwer vps”. Dotyczy tylko raportów błędów; konta i logowanie na własnym serwerze nie są rozstrzygnięte. Otwarte: dane o serwerze, miejsce działania aplikacji, kopie zapasowe, odbiorca alertów, właściciel procesu. Szczegóły i kolejność prac: `docs/przekazanie-diagnostyka-awarii.md`.
 
+**D115 (25.12.2026) — Numer wersji i „Co nowego” jak w Nexusie: plik `VERSION`, `CHANGELOG.md` prostym językiem, polecenie `tools/wersja.py`, widoczne w Ustawieniach.** Koszt cofnięcia: tani (pliki i jeden ekran). Polecenie właściciela („każda jego aplikacja prowadzi wersje tak samo”; numer i historia zmian, poprawek i funkcji dostępne w ustawieniach). Zastępuje zasady podbijania z D82 i plik `docs/historia-wersji.md` (przeniesiony bez zmian do `docs/STARA-LISTA-ZMIAN.md`); numeracja ciągła od 3.64.4. Skutek: ponieważ środkowa liczba jest już większa niż 9, program przy każdej nowej funkcji podnosi pierwszą liczbę (3.64.4 → 4.0.0, potem 5.0.0…); to wprost wynika z reguły właściciela „co dziesiąta funkcja”, więc pierwsza liczba będzie rosła szybko. Test `pnpm test` zaczyna się od `python3 tools/wersja.py sprawdz`, więc serwer testowy Nexusa musi mieć `python3`.
+
 ## Założenia robocze (F.7 GOD BOOK)
 
 **Z1 (04.09.2026) — przyjęto:** ID modułów (H.2 GOD BOOK, M#) odpowiadają wprost numeracji "Moduł N" już używanej w całym projekcie (1–13), nie nowej, niezależnej numeracji. **Powód:** ta numeracja jest już stabilna, używana w kodzie, dokumentacji i UI od 29.08.2026 — wprowadzenie równoległej numeracji M# byłoby duplikatem, nie nowym bytem. **Na czym się opiera:** cała struktura `docs/rejestr-pokrycia.md`, `lib/pulpit/registry.ts`, `docs/pulpit-i-nawigacja.md`.
@@ -576,3 +578,4 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 | 24.12.2026 | Dodano D112 (narzut na kursie zawsze podnosi kwotę) — odpowiedź właściciela. Wersja 1.87→1.88. |
 | 24.12.2026 | Dodano D113 (naprawy po audycie Y.11, limity asystenta AI). Wersja 1.88→1.89. |
 | 24.12.2026 | Dodano D114 (diagnostyka awarii w pełnym zakresie, baza na własnym VPS). Wersja 1.89→1.90. |
+| 25.12.2026 | Dodano D115 (numer wersji i „Co nowego” jak w Nexusie: VERSION, CHANGELOG.md, tools/wersja.py; zastępuje zasady podbijania z D82). Wersja 1.90→1.91. |

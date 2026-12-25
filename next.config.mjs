@@ -37,7 +37,8 @@ function oznaczenieKompilacji() {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   env: {
-    NEXT_PUBLIC_APP_VERSION: JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version,
+    // The one source of the number is the VERSION file (owner's rule, D115); tools/wersja.py keeps package.json equal to it.
+    NEXT_PUBLIC_APP_VERSION: readFileSync(new URL("./VERSION", import.meta.url), "utf8").trim(),
     NEXT_PUBLIC_BUILD_ID: oznaczenieKompilacji(),
   },
   typescript: {

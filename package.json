@@ -1,6 +1,6 @@
 {
   "name": "my-project",
-  "version": "3.64.4",
+  "version": "4.0.0",
   "private": true,
   "packageManager": "pnpm@10.33.0",
   "scripts": {
@@ -10,7 +10,7 @@
     "prebuild": "node scripts/kopiuj-maplibre-worker.mjs",
     "build": "next build",
     "start": "next start",
-    "test": "vitest run",
+    "test": "python3 tools/wersja.py sprawdz && vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

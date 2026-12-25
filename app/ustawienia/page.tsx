@@ -29,6 +29,7 @@ import {
 } from "@/lib/pulpit/storage"
 import { cn } from "@/lib/utils"
 import { LinkPowrotu } from "@/components/ui/link-powrotu"
+import { WERSJA_APLIKACJI } from "@/lib/wersja"
 
 export default function UstawieniaPage() {
   const stan = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
@@ -225,6 +226,17 @@ export default function UstawieniaPage() {
       <WalutaWybor />
 
       <KontoSekcja />
+
+      <div className="flex flex-col gap-2 border-t pt-6">
+        <h2 className="text-h2 font-semibold">{t("UI-UST-O-APLIKACJI")}</h2>
+        <p className="text-small">{t("UI-UST-WERSJA-APLIKACJI", { wersja: WERSJA_APLIKACJI })}</p>
+        <Link
+          href="/co-nowego"
+          className="inline-flex items-center text-small underline pointer-coarse:min-h-11"
+        >
+          {t("UI-UST-CO-NOWEGO")}
+        </Link>
+      </div>
     </main>
   )
 }

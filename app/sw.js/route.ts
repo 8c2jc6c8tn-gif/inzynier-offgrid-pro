@@ -24,7 +24,8 @@ self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(func
 function zrodloSw(): string {
   if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_SW_WYLACZ === '1') return SW_USUN
   const wpisy = wczytajWpisyPrecache()
-  const wersja = createHash('sha256').update(JSON.stringify(wpisy)).digest('hex').slice(0, 12)
+  // The app version is part of the cache name (owner's rule, D115): a new version always replaces the old cache.
+  const wersja = createHash('sha256').update(`${process.env.NEXT_PUBLIC_APP_VERSION ?? ''}\n${JSON.stringify(wpisy)}`).digest('hex').slice(0, 12)
   return `self.__SW_KONFIG=${JSON.stringify({ wersja, wpisy })};\n${wczytajRdzenSw()}`
 }
 
