@@ -1384,3 +1384,8 @@ Dlaczego warto zgłosić do new-app-standards: każda aplikacja rodziny z wieloj
 Dlaczego warto zgłosić do new-app-standards: ten sam mechanizm (append-only + próg bez wyzwalacza) dotyczy każdego projektu rodziny; krok „zmierz rozmiar na starcie” kosztuje kilka linii.
 
 Status: 🔎 nowe
+
+[25.12.2026] KATEGORIA: testy / wdrożenie — PUŁAPKA — Limit czasu testu dobieraj do serwera, nie do komputera programisty
+Szczegóły: Nexus uruchamia testy projektu przed wdrożeniem z limitem 2 procesorów. W Szkieletowym i Offgrid po jednym teście przeglądającym dużą siatkę lub wszystkie pliki źródłowe przekroczyło tam domyślne 5 s Vitest, choć lokalnie przechodziło. Pomogło `testTimeout: 60_000` w konfiguracji, bez zmiany asercji.
+Dlaczego warto zgłosić do new-app-standards: ten sam domyślny limit ma każda aplikacja rodziny z Vitest, a błąd wychodzi dopiero przy wdrożeniu.
+Status: 🔎 nowe

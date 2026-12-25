@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.64.4] — 25.12.2026
+
+Limit czasu jednego testu: 60 s zamiast domyślnych 5 s (`testTimeout` w `vitest.config.mts`). Nexus uruchamia `pnpm test` z limitem 2 procesorów i tam test `liczby-w-widoku` przekraczał 5 s, więc nowa wersja nie weszłaby na serwer. Treść testów bez zmian. Przy limicie 2 procesorów przeszły wszystkie (4426, ok. 11 min; limit Nexusa to 20 min).
+
+Wpływ na liczby: brak.
+
 ## [3.64.3] — 24.12.2026
 
 `nexus.json`: przed każdą nową wersją Nexus (od 1.60.0) uruchamia `pnpm test` na osobnej kopii bez internetu, haseł i bazy; bez wyniku pozytywnego wersja nie wchodzi. Po podmianie adres `/` musi odpowiedzieć 200, inaczej serwer wraca do poprzedniej wersji. Testy muszą więc działać bez internetu i ustawień. Plik celowo nie opisuje budowania ani startu: te dane dla tego projektu trzyma Nexus. Sprawdzone lokalnie w piaskownicy systemd Nexusa (limit 2 GB, bez internetu), nie na serwerze.
