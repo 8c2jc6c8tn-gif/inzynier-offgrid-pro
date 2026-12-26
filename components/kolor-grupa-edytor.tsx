@@ -40,13 +40,16 @@ export function KolorGrupaEdytor() {
               key={grupa.id}
               className="flex flex-wrap items-center gap-3 rounded-md border p-3 text-sm"
             >
-              <input
-                type="checkbox"
-                checked={zaznaczone.includes(grupa.id)}
-                onChange={() => przelaczZaznaczenie(grupa.id)}
-                aria-label={t("UI-KOLGRUEDY-ZAZNACZ-ZMIANY-GRUPOWEJ", { etykieta: t(grupa.etykietaKey) })}
-                className="h-4 w-4"
-              />
+              {/* On a touch screen the whole 44 px square around the 16 px box takes the tap. */}
+              <label className="pointer-coarse:flex pointer-coarse:size-11 pointer-coarse:items-center pointer-coarse:justify-center">
+                <input
+                  type="checkbox"
+                  checked={zaznaczone.includes(grupa.id)}
+                  onChange={() => przelaczZaznaczenie(grupa.id)}
+                  aria-label={t("UI-KOLGRUEDY-ZAZNACZ-ZMIANY-GRUPOWEJ", { etykieta: t(grupa.etykietaKey) })}
+                  className="h-4 w-4"
+                />
+              </label>
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{t(grupa.etykietaKey)}</p>
                 <p className="text-xs text-muted-foreground">{t(grupa.opisKey)}</p>
@@ -56,7 +59,7 @@ export function KolorGrupaEdytor() {
                 value={aktualny ?? "#888888"}
                 onChange={(e) => ustawKolor(grupa.id, e.target.value)}
                 aria-label={t("UI-KOLGRUEDY-KOLOR", { etykieta: t(grupa.etykietaKey) })}
-                className="h-8 w-10 cursor-pointer rounded border"
+                className="h-8 w-10 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer rounded border"
               />
               <input
                 type="text"
@@ -67,7 +70,7 @@ export function KolorGrupaEdytor() {
                   if (/^#[0-9a-fA-F]{6}$/.test(v)) ustawKolor(grupa.id, v)
                 }}
                 aria-label={t("UI-KOLGRUEDY-KOD-HEX", { etykieta: t(grupa.etykietaKey) })}
-                className="min-h-8 w-24 rounded-md border border-input bg-background px-2 font-mono text-xs"
+                className="min-h-8 pointer-coarse:min-h-11 w-24 rounded-md border border-input bg-background px-2 font-mono text-xs"
               />
               {aktualny && (
                 <button
@@ -90,7 +93,7 @@ export function KolorGrupaEdytor() {
           value={kolorGrupowy}
           onChange={(e) => setKolorGrupowy(e.target.value)}
           aria-label={t("UI-KOLGRUEDY-KOLOR-ZASTOSOWANIA-GRUPOWO")}
-          className="h-8 w-10 cursor-pointer rounded border"
+          className="h-8 w-10 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer rounded border"
         />
         <input
           type="text"
@@ -100,14 +103,14 @@ export function KolorGrupaEdytor() {
             const v = e.target.value
             setKolorGrupowy(v)
           }}
-          className="min-h-8 w-24 rounded-md border border-input bg-background px-2 font-mono text-xs"
+          className="min-h-8 pointer-coarse:min-h-11 w-24 rounded-md border border-input bg-background px-2 font-mono text-xs"
         />
         <button
           type="button"
           disabled={zaznaczone.length === 0}
           onClick={() => ustawKoloryGrupowo(zaznaczone, kolorGrupowy)}
           className={cn(
-            "min-h-8 rounded-md border px-3 text-xs font-medium",
+            "min-h-8 pointer-coarse:min-h-11 rounded-md border px-3 text-xs font-medium",
             zaznaczone.length === 0 ? "opacity-40" : "hover:bg-muted",
           )}
         >
@@ -118,7 +121,7 @@ export function KolorGrupaEdytor() {
       <button
         type="button"
         onClick={przywrocDomyslneKolory}
-        className="min-h-9 self-start rounded-md border px-3 text-xs font-medium hover:bg-muted"
+        className="min-h-9 pointer-coarse:min-h-11 self-start rounded-md border px-3 text-xs font-medium hover:bg-muted"
       >
         {t("UI-KOLGRUEDY-PRZYWROC-DOMYSLNE-KOLORY")}
       </button>

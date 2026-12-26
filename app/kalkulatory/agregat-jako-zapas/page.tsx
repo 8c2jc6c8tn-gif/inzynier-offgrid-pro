@@ -87,7 +87,7 @@ export default function AgregatJakoZapasPage() {
 
       {!bilans ? (
         <StanPusty tytul={t("UI-AGZ-NAJPIERW")}>
-          <Link className="underline" href="/kalkulatory/zima-bez-sieci">
+          <Link className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/zima-bez-sieci">
             {t("UI-AGZ-L-ZIMA")}
           </Link>
         </StanPusty>

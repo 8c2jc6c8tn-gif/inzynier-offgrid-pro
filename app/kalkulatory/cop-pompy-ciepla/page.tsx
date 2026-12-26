@@ -113,7 +113,7 @@ export default function CopPompyCieplaPage() {
       <section className="flex flex-col gap-2 rounded-lg border p-4">
         <h2 className="font-semibold">{t("UI-M6D-SCOP-TYTUL")}</h2>
         <p className="text-small text-muted-foreground">{t("UI-M6D-SCOP-OPIS")}</p>
-        <Link href="/kalkulatory/model-sezonowy-pompy-ciepla" className="text-small underline">
+        <Link href="/kalkulatory/model-sezonowy-pompy-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6D-SCOP-LINK")}
         </Link>
       </section>

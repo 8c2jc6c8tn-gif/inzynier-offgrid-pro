@@ -59,7 +59,7 @@ export function CzcionkaEdytor() {
               type="button"
               onClick={() => ustawWage(waga)}
               className={cn(
-                "min-h-9 rounded-md border px-3 text-sm capitalize",
+                "min-h-9 pointer-coarse:min-h-11 rounded-md border px-3 text-sm capitalize",
                 stan.waga === waga ? "border-primary bg-muted" : "hover:bg-muted",
               )}
             >

@@ -140,13 +140,13 @@ export default function DystrybucjaCieplaPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline">
+        <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-DYS-LINK-COP")}
         </Link>
-        <Link href="/kalkulatory/zapotrzebowanie-co-cwu" className="text-small underline">
+        <Link href="/kalkulatory/zapotrzebowanie-co-cwu" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-DYS-LINK-ZAPOTRZEBOWANIE")}
         </Link>
-        <Link href="/kalkulatory/pojemnosc-cieplna" className="text-small underline">
+        <Link href="/kalkulatory/pojemnosc-cieplna" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-DYS-LINK-BEZWLADNOSC")}
         </Link>
       </div>

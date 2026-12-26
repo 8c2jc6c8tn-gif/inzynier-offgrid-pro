@@ -126,7 +126,7 @@ export default function UrzadzeniaZabronioneFalownikPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/przetwornice" className="text-small underline">
+      <Link href="/kalkulatory/przetwornice" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M12-UZF-LINK-E8")}
       </Link>
     </main>

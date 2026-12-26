@@ -40,7 +40,7 @@ export function PrzelicznikTarcia({ onUzyj }: Props) {
   const proba = masa.trim() === "" ? null : wspolczynnikTarciaZProby(Number(masa.replace(",", ".")), silyN, PRZYSPIESZENIE_ZIEMSKIE_M_S2)
   return (
     <details className="rounded-md border p-3 text-small">
-      <summary className="cursor-pointer font-medium">{t("UI-TARCIE-PRZELICZNIK-TYTUL")}</summary>
+      <summary className="cursor-pointer font-medium pointer-coarse:py-3.5">{t("UI-TARCIE-PRZELICZNIK-TYTUL")}</summary>
       <div className="mt-3 flex flex-col gap-3">
         <p className="text-muted-foreground">{t("UI-TARCIE-UWAGA")}</p>
         <div className="flex flex-col gap-2 rounded-md bg-muted/40 p-2">

@@ -200,16 +200,16 @@ export default function AlternatywneZrodlaCieplaPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/kociol-elektryczny" className="text-small underline">
+        <Link href="/kalkulatory/kociol-elektryczny" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ALT-LINK-KOCIOL")}
         </Link>
-        <Link href="/kalkulatory/bufor-ciepla" className="text-small underline">
+        <Link href="/kalkulatory/bufor-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ALT-LINK-BUFOR")}
         </Link>
-        <Link href="/kalkulatory/awaryjne-zrodlo-ciepla" className="text-small underline">
+        <Link href="/kalkulatory/awaryjne-zrodlo-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ALT-LINK-AWARYJNE")}
         </Link>
-        <Link href="/kalkulatory/dystrybucja-ciepla" className="text-small underline">
+        <Link href="/kalkulatory/dystrybucja-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ALT-LINK-DYSTRYBUCJA")}
         </Link>
       </div>

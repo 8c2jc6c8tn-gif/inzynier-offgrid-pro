@@ -144,10 +144,10 @@ export default function SterowanieStrefowePage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/obciazenie-cieplne" className="text-small underline">
+        <Link href="/kalkulatory/obciazenie-cieplne" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-STR-LINK-E1")}
         </Link>
-        <Link href="/kalkulatory/pojemnosc-cieplna" className="text-small underline">
+        <Link href="/kalkulatory/pojemnosc-cieplna" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-STR-LINK-E8")}
         </Link>
       </div>

@@ -200,7 +200,7 @@ export default function DeepWinterBudgetPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/deficyty-miesieczne" className="text-small underline">
+      <Link href="/kalkulatory/deficyty-miesieczne" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M7-DWB-LINK-E2")}
       </Link>
     </main>

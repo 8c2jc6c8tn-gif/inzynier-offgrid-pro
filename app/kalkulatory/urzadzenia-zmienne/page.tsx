@@ -21,7 +21,7 @@ import { KLUCZ_URZADZENIA_ZMIENNEGO, WPISY_URZADZENIA_ZMIENNE, etykieta, tlumacz
 import { useTranslate, useFormaty } from "@/lib/i18n/language-context"
 
 const INLINE_INPUT_KLASY =
-  "w-20 min-h-10 rounded-md border border-input bg-background px-2 text-small outline-none transition-colors " +
+  "w-20 min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2 text-small outline-none transition-colors " +
   "hover:not-disabled:border-foreground/30 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 " +
   "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-input"
 
@@ -101,12 +101,12 @@ export default function UrzadzeniaZmiennePage() {
               <div className="flex items-center gap-3">
                 <input
                   type="checkbox"
-                  className="h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+                  className="pointer-coarse:size-6 h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
                   checked={u.wybrane}
                   onChange={() => aktualizuj(u.id, { wybrane: !u.wybrane })}
                   id={`urz-${u.id}`}
                 />
-                <label htmlFor={`urz-${u.id}`} className="flex-1 text-small font-medium">
+                <label htmlFor={`urz-${u.id}`} className="flex-1 text-small font-medium pointer-coarse:py-3.5">
                   {nazwa}
                 </label>
               </div>
@@ -135,7 +135,7 @@ export default function UrzadzeniaZmiennePage() {
                 <PomocPola ekran="urzadzenia-zmienne" pole="czas" />
                 <span>{t("UI-URZZMI-MIN-DOBE")}</span>
                 <select
-                  className="min-h-10 rounded-md border border-input bg-background px-2 text-small disabled:opacity-50"
+                  className="min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2 text-small disabled:opacity-50"
                   value={u.klasa}
                   disabled={!u.wybrane}
                   onChange={(e) => aktualizuj(u.id, { klasa: e.target.value as KlasaEnergetyczna })}
@@ -157,10 +157,10 @@ export default function UrzadzeniaZmiennePage() {
       </ul>
 
       <div className="rounded-md border p-3">
-        <label className="flex items-center gap-3">
+        <label className="flex items-center gap-3 pointer-coarse:min-h-11">
           <input
             type="checkbox"
-            className="h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+            className="pointer-coarse:size-6 h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
             checked={plytaIndukcyjnaWybrana}
             onChange={(e) => setPlytaIndukcyjnaWybrana(e.target.checked)}
           />

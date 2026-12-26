@@ -152,10 +152,10 @@ export default function SzablonyZestawowPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/weekend" className="text-small underline">
+        <Link href="/kalkulatory/weekend" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M12-SZ-LINK-WEEKEND")}
         </Link>
-        <Link href="/kalkulatory/dobor-regulatora-pwm-mppt" className="text-small underline">
+        <Link href="/kalkulatory/dobor-regulatora-pwm-mppt" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M12-SZ-LINK-REGULATOR")}
         </Link>
       </div>

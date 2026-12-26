@@ -132,7 +132,7 @@ export default function BilansZapotrzebowaniaPage() {
                   label={t(KLUCZ_ZRODLA[zrodlo])}
                   hint={w ? t("UI-BIL-KWH-DOBA", { v: f2(w.kwhDobaTypowa) }) : t("UI-BIL-BRAK-DANYCH")}
                 />
-                <Link href={EKRAN_ZRODLA[zrodlo]} className="w-fit text-caption text-muted-foreground underline hover:text-foreground">
+                <Link href={EKRAN_ZRODLA[zrodlo]} className="w-fit text-caption text-muted-foreground underline hover:text-foreground pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                   {t("UI-BIL-OTWORZ")}
                 </Link>
               </li>

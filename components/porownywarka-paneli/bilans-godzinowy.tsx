@@ -225,7 +225,7 @@ export function BilansGodzinowyPaneli(p: {
                     </p>
                   )}
                   <details>
-                    <summary className="cursor-pointer text-caption">{t("UI-PORP-BIL-MIESIACE")}</summary>
+                    <summary className="cursor-pointer text-caption pointer-coarse:py-3.5">{t("UI-PORP-BIL-MIESIACE")}</summary>
                     <div className="mt-2 overflow-x-auto">
                       <table className="w-full text-caption">
                         <tbody>

@@ -356,7 +356,7 @@ export default function NapiecieSystemowePage() {
 
       {/* Etap A — kontekst */}
       <details className={SEKCJA_KLASY} open>
-        <summary className={`cursor-pointer ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-KONTEKST-ZASTOSOWANIA")}</summary>
+        <summary className={`cursor-pointer pointer-coarse:py-3.5 ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-KONTEKST-ZASTOSOWANIA")}</summary>
         <div className="mt-4 flex flex-col gap-4">
           <PoleSelect
             label={t("UI-NAPSYS-GDZIE-BEDZIE-UZYWANY")}
@@ -411,7 +411,7 @@ export default function NapiecieSystemowePage() {
 
       {/* Etap B — kreator odbiorników */}
       <details className={SEKCJA_KLASY}>
-        <summary className={`cursor-pointer ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-KREATOR-ODBIORNIKOW")}</summary>
+        <summary className={`cursor-pointer pointer-coarse:py-3.5 ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-KREATOR-ODBIORNIKOW")}</summary>
         <div className="mt-4 flex flex-col gap-5">
           {kategorie.map(([kategoria, pozycje]) => (
             <div key={kategoria} className="flex flex-col gap-2">
@@ -422,7 +422,7 @@ export default function NapiecieSystemowePage() {
                   const nazwaOdbiornika = t(`UI-STALEBAT-ODB-${o.id.toUpperCase()}`)
                   return (
                     <li key={o.id} className="flex flex-col gap-2 rounded-md border p-2">
-                      <label htmlFor={`odb-${o.id}`} className="flex items-start gap-2 text-small cursor-pointer">
+                      <label htmlFor={`odb-${o.id}`} className="flex items-start gap-2 text-small cursor-pointer pointer-coarse:min-h-11">
                         <input
                           type="checkbox"
                           id={`odb-${o.id}`}
@@ -440,7 +440,7 @@ export default function NapiecieSystemowePage() {
                           type="number"
                           inputMode="decimal"
                           aria-label={t("UI-NAPSYS-MOC", { label: nazwaOdbiornika })}
-                          className="w-16 min-h-9 shrink-0 rounded-md border border-input bg-background px-2 text-small"
+                          className="w-16 min-h-9 pointer-coarse:min-h-11 shrink-0 rounded-md border border-input bg-background px-2 text-small"
                           value={stan.mocW}
                           onChange={(e) => aktualizujOdbiornik(o.id, "mocW", e.target.value)}
                         />
@@ -449,13 +449,13 @@ export default function NapiecieSystemowePage() {
                           type="number"
                           inputMode="decimal"
                           aria-label={t("UI-NAPSYS-CZAS-PRACY-JEDNORAZOWO", { label: nazwaOdbiornika })}
-                          className="w-14 min-h-9 shrink-0 rounded-md border border-input bg-background px-2 text-small"
+                          className="w-14 min-h-9 pointer-coarse:min-h-11 shrink-0 rounded-md border border-input bg-background px-2 text-small"
                           value={stan.czasWartosc}
                           onChange={(e) => aktualizujOdbiornik(o.id, "czasWartosc", e.target.value)}
                         />
                         <select
                           aria-label={t("UI-NAPSYS-JEDNOSTKA-CZASU", { label: nazwaOdbiornika })}
-                          className="shrink-0 min-h-9 rounded-md border border-input bg-background px-1 text-caption"
+                          className="shrink-0 min-h-9 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-1 text-caption"
                           value={stan.czasJednostka}
                           onChange={(e) => zmienJednostkeCzasu(o.id, e.target.value as JednostkaCzasu)}
                         >
@@ -505,7 +505,7 @@ export default function NapiecieSystemowePage() {
 
       {/* Etap C — echo dobor-przekroju-kabla */}
       <details className={SEKCJA_KLASY}>
-        <summary className={`cursor-pointer ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-POROWNANIE-PRZEKROJU")}</summary>
+        <summary className={`cursor-pointer pointer-coarse:py-3.5 ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-POROWNANIE-PRZEKROJU")}</summary>
         <div className="mt-4 flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3">
             <Pole
@@ -622,7 +622,7 @@ export default function NapiecieSystemowePage() {
 
       {/* Etap E — kosztorysy */}
       <details className={SEKCJA_KLASY}>
-        <summary className={`cursor-pointer ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-KOSZTORYSY-SAMA")}</summary>
+        <summary className={`cursor-pointer pointer-coarse:py-3.5 ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-KOSZTORYSY-SAMA")}</summary>
         <div className="mt-4 flex flex-col gap-4">
           <Pole
             label={t("UI-NAPSYS-DOCELOWA-POJEMNOSC-ENERGETYC")}
@@ -645,7 +645,7 @@ export default function NapiecieSystemowePage() {
           />
 
           <details>
-            <summary className="cursor-pointer text-caption text-muted-foreground">{t("UI-NAPSYS-WLASNE-CENY-DOMYSLNE")}</summary>
+            <summary className="cursor-pointer text-caption text-muted-foreground pointer-coarse:py-3.5">{t("UI-NAPSYS-WLASNE-CENY-DOMYSLNE")}</summary>
             <div className="mt-3 grid grid-cols-2 gap-3">
               {(
                 [
@@ -751,7 +751,7 @@ export default function NapiecieSystemowePage() {
 
       {/* Etap H — pułapka konwersji */}
       <details className={SEKCJA_KLASY}>
-        <summary className={`cursor-pointer ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-PULAPKA-KONWERSJI")}</summary>
+        <summary className={`cursor-pointer pointer-coarse:py-3.5 ${SEKCJA_TYTUL_KLASY}`}>{t("UI-NAPSYS-ETAP-PULAPKA-KONWERSJI")}</summary>
         <div className="mt-4 flex flex-col gap-3 text-small">
           <p>
             {t("UI-NAPSYS-PROSTU-POLACZYC-DWOCH")}

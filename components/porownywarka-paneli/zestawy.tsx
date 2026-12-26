@@ -83,7 +83,7 @@ export function ZestawyPorownan({
       {/* The package has one currency for the whole form, so it gets the amounts converted to the working currency. */}
       <UdostepnianiePorownania stan={walutyFormularza.stanRoboczy} kodZLinku={kodZLinku} onKodObsluzony={onKodObsluzony} onDodaj={dodajOtrzymany} gotowe={wczytano} />
     <details className="rounded-lg border p-4">
-      <summary className="cursor-pointer text-small font-medium">{t("UI-PORP-ZEST-TYTUL", { n: zapisane.zestawy.length })}</summary>
+      <summary className="cursor-pointer text-small font-medium pointer-coarse:py-3.5">{t("UI-PORP-ZEST-TYTUL", { n: zapisane.zestawy.length })}</summary>
       <div className="mt-3 flex flex-col gap-3">
         <div className="flex flex-wrap items-end gap-2">
           <div className="min-w-48 flex-1">

@@ -27,7 +27,7 @@ const PROTOKOLY: { id: ProtokolPolaczenia; label: string }[] = [
   { id: "lora", label: "UI-ARCKOM-LORA" },
 ]
 
-const pole = "min-h-10 rounded-md border border-input bg-background px-2"
+const pole = "min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2"
 const liczba = (v: string) => (v === "" ? null : Number(v))
 
 export default function ArchitekturaKomunikacjiPage() {
@@ -159,7 +159,7 @@ export default function ArchitekturaKomunikacjiPage() {
       )}
 
       {/* Source (M9/E4): "Link: prowadzi do katalogu protokołów komunikacji" — Katalog 3. */}
-      <Link href="/kalkulatory/katalog-protokolow" className="text-small underline">
+      <Link href="/kalkulatory/katalog-protokolow" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-ARCKOM-LINK-KATALOG-PROTOKOLOW")}
       </Link>
     </main>

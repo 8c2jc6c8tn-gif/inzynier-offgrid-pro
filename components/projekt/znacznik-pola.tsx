@@ -20,7 +20,7 @@ export function ZnacznikPola({ projekt }: { projekt: StanPolaProjektu | undefine
     return (
       <span className="flex flex-wrap items-center gap-x-2 text-caption text-muted-foreground">
         {t("UI-PRJ-WLASNA", { v: f(Number(status.wProjekcie), { maximumFractionDigits: 6 }), j: projekt.jednostka })}
-        <button type="button" onClick={projekt.przywroc} className="min-h-8 rounded px-1 font-medium text-foreground underline-offset-2 hover:underline">
+        <button type="button" onClick={projekt.przywroc} className="min-h-8 pointer-coarse:min-h-11 rounded px-1 font-medium text-foreground underline-offset-2 hover:underline">
           ↺ {t("UI-PRJ-PRZYWROC")}
         </button>
       </span>

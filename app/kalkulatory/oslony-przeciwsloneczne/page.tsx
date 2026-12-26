@@ -99,7 +99,7 @@ export default function OslonyPrzeciwslonecznePage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/lokalizacja-i-klimat" className="text-small underline">
+      <Link href="/kalkulatory/lokalizacja-i-klimat" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M6-OSL-LINK-E1")}
       </Link>
     </main>

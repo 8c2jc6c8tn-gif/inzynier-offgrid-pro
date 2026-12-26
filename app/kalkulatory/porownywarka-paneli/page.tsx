@@ -164,7 +164,7 @@ function WykresMiesiecy({ panele }: { panele: WynikPanelu[] }) {
         <span className="text-caption text-muted-foreground">{t("UI-PORP-WYKRES-PODPIS")}</span>
       </figcaption>
       <details>
-        <summary className="cursor-pointer text-small underline">{t("UI-PORP-TABELA")}</summary>
+        <summary className="cursor-pointer text-small underline pointer-coarse:py-3.5">{t("UI-PORP-TABELA")}</summary>
         <div className="mt-2 overflow-x-auto">
           <table className="w-full text-small">
             <thead>
@@ -813,7 +813,7 @@ export default function PorownywarkaPaneliPage() {
               <ul className="-mt-1 flex flex-col gap-1 text-small">
                 {(KATALOG_PANELI_PV.find((k) => k.id === p.katalogId)?.kartaObrazy ?? []).map((obraz, n, wszystkie) => (
                   <li key={obraz}>
-                    <a href={obraz} target="_blank" rel="noopener noreferrer" className="underline">
+                    <a href={obraz} target="_blank" rel="noopener noreferrer" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                       {wszystkie.length > 1 ? t("UI-PORP-KARTA-STRONA", { n: n + 1 }) : t("UI-PORP-KARTA-ZOBACZ")}
                     </a>
                   </li>
@@ -825,7 +825,7 @@ export default function PorownywarkaPaneliPage() {
                     <>
                       {k.kartaObrazy.length === 0 && k.zrodloUrl && (
                         <li>
-                          <a href={k.zrodloUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                          <a href={k.zrodloUrl} target="_blank" rel="noopener noreferrer" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                             {t("UI-PORP-KARTA-PRODUCENTA")}
                           </a>
                         </li>
@@ -975,7 +975,7 @@ export default function PorownywarkaPaneliPage() {
             {p.katalogId === "" && <OdczytKarty idPanelu={p.id} nazwaPanelu={p.nazwa} onZastosuj={(poprawka) => ustawPanel(p.id, poprawka)} />}
             {p.katalogId === "" && (
               <details className="rounded-md border p-3">
-                <summary className="cursor-pointer text-small font-medium">{t("UI-PORP-ELE-RECZNE-TYTUL")}</summary>
+                <summary className="cursor-pointer text-small font-medium pointer-coarse:py-3.5">{t("UI-PORP-ELE-RECZNE-TYTUL")}</summary>
                 <p className="mt-2 text-caption text-muted-foreground">{t("UI-PORP-ELE-RECZNE-OPIS")}</p>
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   {(
@@ -1006,7 +1006,7 @@ export default function PorownywarkaPaneliPage() {
             )}
             {p.katalogId === "" && (
               <details className="rounded-md border p-3">
-                <summary className="cursor-pointer text-small font-medium">{t("UI-PORP-OBC-RECZNE-TYTUL")}</summary>
+                <summary className="cursor-pointer text-small font-medium pointer-coarse:py-3.5">{t("UI-PORP-OBC-RECZNE-TYTUL")}</summary>
                 <p className="mt-2 text-caption text-muted-foreground">{t("UI-PORP-OBC-RECZNE-OPIS")}</p>
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   <Pole
@@ -1543,22 +1543,22 @@ export default function PorownywarkaPaneliPage() {
                     <p>{t("UI-PORP-NADW-NIE-STRATA")}</p>
                     <ul className="flex list-disc flex-col gap-1 pl-5">
                       <li>
-                        <Link href="/kalkulatory/grzalka-cwu" className="underline">
+                        <Link href="/kalkulatory/grzalka-cwu" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                           {t("UI-PORP-NADW-L-CWU")}
                         </Link>
                       </li>
                       <li>
-                        <Link href="/kalkulatory/bojler-cwu" className="underline">
+                        <Link href="/kalkulatory/bojler-cwu" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                           {t("UI-PORP-NADW-L-BOJLER")}
                         </Link>
                       </li>
                       <li>
-                        <Link href="/kalkulatory/grzalki-dachowe" className="underline">
+                        <Link href="/kalkulatory/grzalki-dachowe" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                           {t("UI-PORP-NADW-L-DACH")}
                         </Link>
                       </li>
                       <li>
-                        <Link href="/kalkulatory/basen" className="underline">
+                        <Link href="/kalkulatory/basen" className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                           {t("UI-PORP-NADW-L-BASEN")}
                         </Link>
                       </li>
@@ -1575,7 +1575,7 @@ export default function PorownywarkaPaneliPage() {
                             ] as const
                           ).map(([href, klucz]) => (
                             <li key={href}>
-                              <Link href={href} className="underline">
+                              <Link href={href} className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                                 {t(klucz)}
                               </Link>
                             </li>
@@ -1792,10 +1792,10 @@ export default function PorownywarkaPaneliPage() {
         )}
       </section>
 
-      <Link href="/kalkulatory/technologie-paneli" className="text-small underline">
+      <Link href="/kalkulatory/technologie-paneli" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-PORP-LINK-PANELE")}
       </Link>
-      <Link href="/kalkulatory/orientacja-powierzchni" className="text-small underline">
+      <Link href="/kalkulatory/orientacja-powierzchni" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-PORP-LINK-ORIENTACJA")}
       </Link>
     </main>

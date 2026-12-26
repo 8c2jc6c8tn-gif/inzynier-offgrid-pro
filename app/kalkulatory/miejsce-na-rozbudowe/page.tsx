@@ -94,11 +94,11 @@ export default function MiejsceNaRozbudowePage() {
           <input
             id="miejsce-na-rozbudowe-pietrowanie"
             type="checkbox"
-            className="h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+            className="pointer-coarse:size-6 h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
             checked={stan.moznaPietrowac}
             onChange={(e) => setStan((prev) => ({ ...prev, moznaPietrowac: e.target.checked }))}
           />
-          <label htmlFor="miejsce-na-rozbudowe-pietrowanie" className="flex-1 text-small font-medium">
+          <label htmlFor="miejsce-na-rozbudowe-pietrowanie" className="flex-1 text-small font-medium pointer-coarse:py-3.5">
             {t("UI-MIEJROZ-PIETROWANIE")}
           </label>
           <PomocPola ekran="miejsce-na-rozbudowe" pole="moznaPietrowac" />

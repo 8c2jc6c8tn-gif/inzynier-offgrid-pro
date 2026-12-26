@@ -452,10 +452,10 @@ export default function SkanerDzialkiPage() {
       )}
 
       <nav className="flex flex-wrap gap-2" aria-label={t("UI-SKADZI-NASTEPNE-EKRANY")}>
-        <Link href="/kalkulatory/analiza-zacienienia" className="rounded-md border px-3 py-2 text-small hover:bg-muted">
+        <Link href="/kalkulatory/analiza-zacienienia" className="rounded-md border px-3 py-2 text-small hover:bg-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-SKADZI-EKRAN-ANALIZA-ZACIENIENIA")}
         </Link>
-        <Link href="/kalkulatory/orientacja-powierzchni" className="rounded-md border px-3 py-2 text-small hover:bg-muted">
+        <Link href="/kalkulatory/orientacja-powierzchni" className="rounded-md border px-3 py-2 text-small hover:bg-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-SKADZI-EKRAN-ORIENTACJA-POWIERZCHNI")}
         </Link>
       </nav>

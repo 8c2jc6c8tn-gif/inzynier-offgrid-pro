@@ -242,7 +242,7 @@ export default function OgrodzeniePvPage() {
                 })}
               </p>
               <details className="text-small">
-                <summary className="cursor-pointer">{t("UI-OGRPV-TABELA-TYTUL")}</summary>
+                <summary className="cursor-pointer pointer-coarse:py-3.5">{t("UI-OGRPV-TABELA-TYTUL")}</summary>
                 <ul className="mt-1 list-disc pl-5">
                   {Object.entries(v.zaglebienieWgSrednicy).map(([d, mm]) => (
                     <li key={d}>{t("UI-OGRPV-TABELA-WIERSZ", { srednica: d, zaglebienie: f0(mm) })}</li>

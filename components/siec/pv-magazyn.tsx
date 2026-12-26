@@ -134,7 +134,7 @@ function PvDomu() {
     <>
       {!zuzycie && (
         <StanPusty tytul={t("UI-PV-NAJPIERW-ZUZYCIE")}>
-          <Link className="underline" href="/kalkulatory/zuzycie-miesieczne">
+          <Link className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/zuzycie-miesieczne">
             {t("UI-PV-LINK-ZUZYCIE")}
           </Link>
         </StanPusty>

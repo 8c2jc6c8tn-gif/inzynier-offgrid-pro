@@ -123,10 +123,10 @@ export default function ModelSezonowyPompyCieplaPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline">
+      <Link href="/kalkulatory/cop-pompy-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M6D-MSP-LINK-E5")}
       </Link>
-      <Link href="/kalkulatory/cykle-odszraniania" className="text-small underline">
+      <Link href="/kalkulatory/cykle-odszraniania" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M6D-MSP-LINK-E6")}
       </Link>
     </main>

@@ -28,7 +28,7 @@ const TYPY: { id: TypKomponentu; label: string }[] = [
   { id: "inne", label: "UI-ANASPO-INNE" },
 ]
 
-const pole = "min-h-10 rounded-md border border-input bg-background px-2"
+const pole = "min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2"
 
 export default function AnalizaSpofPage() {
   const t = useTranslate()

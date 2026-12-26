@@ -132,10 +132,10 @@ export default function KolektorGruntowyPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/ryzyko-zamarzniecia-dolnego-zrodla" className="text-small underline">
+        <Link href="/kalkulatory/ryzyko-zamarzniecia-dolnego-zrodla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-KOL-LINK-ZAMARZ")}
         </Link>
-        <Link href="/kalkulatory/zapotrzebowanie-co-cwu" className="text-small underline">
+        <Link href="/kalkulatory/zapotrzebowanie-co-cwu" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-KOL-LINK-MOC")}
         </Link>
       </div>
