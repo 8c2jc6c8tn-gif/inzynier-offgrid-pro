@@ -267,7 +267,7 @@ export function WerdyktProstyKarta({ wynik, waluta, naPelny }: { wynik: CalcResu
         </Button>
       </div>
       <details className="mt-3">
-        <summary className="cursor-pointer text-small underline">{t("UI-PORP-PROSTY-W-JAK")}</summary>
+        <summary className="cursor-pointer text-small underline pointer-coarse:py-3.5">{t("UI-PORP-PROSTY-W-JAK")}</summary>
         <div className="mt-2">
           <WynikSzczegoly assumptions={wynik.assumptions} />
         </div>

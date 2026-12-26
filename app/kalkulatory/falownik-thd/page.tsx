@@ -132,7 +132,7 @@ export default function FalownikThdPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/sprawnosc-inwertera-niskie-obciazenie" className="text-small underline">
+      <Link href="/kalkulatory/sprawnosc-inwertera-niskie-obciazenie" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M7-FTHD-LINK")}
       </Link>
     </main>

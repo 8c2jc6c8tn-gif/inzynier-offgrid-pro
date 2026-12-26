@@ -54,7 +54,7 @@ export function WlasnyKatalogPaneli(p: { katalog: WlasnyKatalog; onKatalog: (k: 
   const wynik = stan.rodzaj === "wynik" ? stan.wynik : null
   return (
     <details className="rounded-lg border p-3">
-      <summary className="cursor-pointer text-small font-medium">{t("UI-PORP-CSV-TYTUL")}</summary>
+      <summary className="cursor-pointer text-small font-medium pointer-coarse:py-3.5">{t("UI-PORP-CSV-TYTUL")}</summary>
       <div className="mt-3 flex flex-col gap-3 text-small">
         <p className="text-caption text-muted-foreground">{t("UI-PORP-CSV-OPIS")}</p>
         <div>

@@ -158,11 +158,11 @@ function KartaMostka({
         <input
           type="checkbox"
           id={`mostek-${i}-nadproze`}
-          className="h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+          className="pointer-coarse:size-6 h-5 w-5 shrink-0 cursor-pointer accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
           checked={m.nadprozeBezIzolacji}
           onChange={(e) => ustaw({ nadprozeBezIzolacji: e.target.checked })}
         />
-        <label htmlFor={`mostek-${i}-nadproze`} className="text-small">
+        <label htmlFor={`mostek-${i}-nadproze`} className="text-small pointer-coarse:py-3.5">
           {t("UI-MOSTER-NADPROZE-NAD-OKNEM")}
         </label>
         <PomocPola ekran="mostki-termiczne" pole="nadproze" />

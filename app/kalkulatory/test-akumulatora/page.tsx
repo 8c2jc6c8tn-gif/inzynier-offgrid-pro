@@ -108,10 +108,10 @@ export default function TestAkumulatoraPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/soh-per-ogniwo" className="text-small underline">
+        <Link href="/kalkulatory/soh-per-ogniwo" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M12-TA-LINK-SOH")}
         </Link>
-        <Link href="/kalkulatory/ratowanie-akumulatora-maly" className="text-small underline">
+        <Link href="/kalkulatory/ratowanie-akumulatora-maly" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M12-TA-LINK-RATOWANIE")}
         </Link>
       </div>

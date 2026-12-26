@@ -87,7 +87,7 @@ export default function KategorieSpecjalnePage() {
               key={nazwaPl}
               type="button"
               onClick={() => dodajPozycje(nazwa)}
-              className="mr-2 mt-1 inline-block rounded-full border px-3 py-1 hover:bg-muted"
+              className="mr-2 mt-1 inline-block rounded-full border px-3 py-1 hover:bg-muted pointer-coarse:min-h-11"
             >
               + {nazwa}
             </button>
@@ -106,7 +106,7 @@ export default function KategorieSpecjalnePage() {
               aria-label={t("UI-KATSPE-NAZWA-URZADZENIA")}
               value={p.nazwa}
               onChange={(e) => aktualizuj(p.id, { nazwa: e.target.value })}
-              className="min-h-10 flex-1 min-w-24 rounded-md border border-input bg-background px-2"
+              className="min-h-10 pointer-coarse:min-h-11 flex-1 min-w-24 rounded-md border border-input bg-background px-2"
             />
             <PomocPola ekran="kategorie-specjalne" pole="nazwa" />
             <input
@@ -115,7 +115,7 @@ export default function KategorieSpecjalnePage() {
               placeholder="W"
               value={p.mocW || ""}
               onChange={(e) => aktualizuj(p.id, { mocW: Number(e.target.value) })}
-              className="min-h-10 w-20 rounded-md border border-input bg-background px-2"
+              className="min-h-10 pointer-coarse:min-h-11 w-20 rounded-md border border-input bg-background px-2"
               aria-label={t("UI-KATSPE-MOC", { p: p.nazwa || t("UI-KATSPE-URZADZENIE") })}
             />
             <PomocPola ekran="kategorie-specjalne" pole="moc" />
@@ -125,7 +125,7 @@ export default function KategorieSpecjalnePage() {
               placeholder="min"
               value={p.czasMin || ""}
               onChange={(e) => aktualizuj(p.id, { czasMin: Number(e.target.value) })}
-              className="min-h-10 w-20 rounded-md border border-input bg-background px-2"
+              className="min-h-10 pointer-coarse:min-h-11 w-20 rounded-md border border-input bg-background px-2"
               aria-label={t("UI-KATSPE-CZAS-PRACY", { p: p.nazwa || t("UI-KATSPE-URZADZENIE") })}
             />
             <PomocPola ekran="kategorie-specjalne" pole="czas" />

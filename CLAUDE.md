@@ -84,4 +84,4 @@ Każda zmiana scalana do gałęzi głównej podnosi numer i dopisuje „Co noweg
 Poprawki błędów, opisy i drobiazgi: `poprawka`. Nowa funkcja: `funkcja` (co dziesiąta sama podnosi pierwszą liczbę). Cały nowy moduł, nowy wygląd
 albo przeniesienie danych: `duza`. Pisz dla osoby nietechnicznej.
 Nie zmieniaj VERSION ani CHANGELOG.md ręcznie. Przed scaleniem: `git fetch origin`, potem `python3 tools/wersja.py sprawdz --wobec origin/main`.
-Numer widać w Ustawieniach („O aplikacji”), a „Co nowego” otwiera się stamtąd (`/co-nowego`). Poprzednia lista zmian (do 3.64.4, zasady D82) leży bez zmian w `docs/STARA-LISTA-ZMIAN.md`; szczegóły: `docs/wersjonowanie.md`.
+Numer widać w Ustawieniach („O aplikacji”), a „Co nowego” otwiera się stamtąd (`/co-nowego`). Poprzednia lista zmian (do 3.64.7, zasady D82) leży bez zmian w `docs/STARA-LISTA-ZMIAN.md`; szczegóły: `docs/wersjonowanie.md`.

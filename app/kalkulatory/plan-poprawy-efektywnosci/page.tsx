@@ -153,7 +153,7 @@ export default function PlanPoprawyEfektywnosciPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/wplyw-czynnika" className="text-small underline">
+      <Link href="/kalkulatory/wplyw-czynnika" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M6D-PLAN-LINK-2D")}
       </Link>
     </main>

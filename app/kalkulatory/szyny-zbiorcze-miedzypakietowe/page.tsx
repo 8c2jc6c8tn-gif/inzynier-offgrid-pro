@@ -166,7 +166,7 @@ export default function SzynyZbiorczeMiedzypakietowePage() {
             />
           </div>
         ))}
-        <button type="button" onClick={dodajGalaz} className="text-small text-muted-foreground underline">
+        <button type="button" onClick={dodajGalaz} className="text-small text-muted-foreground underline pointer-coarse:min-h-11">
           {t("UI-SZYZBIMIE-DODAJ-GALAZ")}
         </button>
       </div>

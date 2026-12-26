@@ -32,6 +32,15 @@ const USTAWIENIA_WPIS: KafelEntry = {
 
 const KAFLE_SIECI = [15, 16]
 
+/** Header link: 44 px on a touch screen; on a phone (< sm) icon only, evenly spread over the row (label for screen readers via `Etykieta`). */
+const LINK_NAWIGACJI =
+  "rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center max-sm:justify-center"
+
+/** Label next to a header icon: on a phone only the icon is drawn, the text stays for screen readers. */
+function Etykieta({ children }: { children: string }) {
+  return <span className="max-sm:sr-only">{children}</span>
+}
+
 export default function PulpitPage() {
   const t = useTranslate()
   const stan = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
@@ -85,47 +94,50 @@ export default function PulpitPage() {
     // data-pulpit: the only screen where an appearance style's background may move (D67, Płynny gradient).
     <div data-pulpit className="min-h-screen bg-background text-foreground">
       <KafleIkonySymbole />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 text-small">
+      {/* On a phone (< sm) the header is two lines: the name, then the icon row (labels stay for screen readers); the project name is in the project card right below. */}
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 text-small max-sm:gap-1 max-sm:py-2">
         <span className="flex flex-col">
           <span className="font-mono text-caption uppercase tracking-widest text-muted-foreground">
             {t("UI-PUL-INZYNIER-OFFGRID-PRO")}
           </span>
-          <ProjektWNawigacji rezerwujMiejsce className="w-fit rounded-md text-small font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" />
+          <span className="max-sm:hidden">
+            <ProjektWNawigacji rezerwujMiejsce className="w-fit rounded-md text-small font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" />
+          </span>
         </span>
-        <nav className="flex flex-wrap items-center gap-1">
+        <nav className="flex flex-wrap items-center gap-1 max-sm:w-full max-sm:flex-nowrap max-sm:justify-between">
           <Link
             href="/moduly/1"
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+            className={LINK_NAWIGACJI}
           >
-            <IkonaKafla kafelId={1} className="mr-1 inline size-4 align-text-bottom" />
-            {t("UI-PUL-LOKALIZACJA-TEREN")}
+            <IkonaKafla kafelId={1} className="mr-1 inline size-4 align-text-bottom max-sm:mr-0" />
+            <Etykieta>{t("UI-PUL-LOKALIZACJA-TEREN")}</Etykieta>
           </Link>
           <Link
             href="/moduly/13"
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+            className={LINK_NAWIGACJI}
           >
-            <IkonaKafla kafelId={13} className="mr-1 inline size-4 align-text-bottom" />
-            {t("UI-PUL-TRYB-LIVE")}
+            <IkonaKafla kafelId={13} className="mr-1 inline size-4 align-text-bottom max-sm:mr-0" />
+            <Etykieta>{t("UI-PUL-TRYB-LIVE")}</Etykieta>
           </Link>
           <Link
             href="/perspektywy"
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+            className={LINK_NAWIGACJI}
           >
-            <Ikona nazwa={IKONA.flask} className="mr-1 inline size-4 align-text-bottom" />
-            {t("UI-PERSP-LINK")}
+            <Ikona nazwa={IKONA.flask} className="mr-1 inline size-4 align-text-bottom max-sm:mr-0" />
+            <Etykieta>{t("UI-PERSP-LINK")}</Etykieta>
           </Link>
           <Link
             href={USTAWIENIA_KAFEL.href}
-            className="rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+            className={LINK_NAWIGACJI}
           >
-            <IkonaKafla kafelId={USTAWIENIA_KAFEL.id} className="mr-1 inline size-4 align-text-bottom" />
-            {t("UI-PUL-USTAWIENIA")}
+            <IkonaKafla kafelId={USTAWIENIA_KAFEL.id} className="mr-1 inline size-4 align-text-bottom max-sm:mr-0" />
+            <Etykieta>{t("UI-PUL-USTAWIENIA")}</Etykieta>
           </Link>
           <PrzypomnieniePrzegladowNaPulpicie poTerminie={poTerminie} />
           {poTerminie > 0 ? (
             <Link
               href="/kalkulatory/terminarz-przegladow"
-              className="relative rounded-md px-1 py-1.5 text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="relative rounded-md px-1 py-1.5 text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:justify-center"
               title={t("UI-PUL-PRZEGLADY-PO-TERMINIE", { n: poTerminie })}
               aria-label={t("UI-PUL-PRZEGLADY-PO-TERMINIE", { n: poTerminie })}
             >
@@ -148,12 +160,12 @@ export default function PulpitPage() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8">
-        <div className="mb-6 flex flex-col gap-1">
+      <main className="mx-auto max-w-4xl px-4 py-8 max-sm:py-4">
+        <div className="mb-6 flex flex-col gap-1 max-sm:mb-4">
           <h1 className="text-display font-semibold">{t("UI-PUL-PULPIT")}</h1>
           <p className="text-small text-muted-foreground">
             {t("UI-PUL-MODULOW-WIDOCZNYCH", { length: widoczneKafle.length, length2: KAFLE.length })}{" "}
-            <Link href={USTAWIENIA_KAFEL.href} className="underline decoration-muted-foreground/50 hover:decoration-foreground">
+            <Link href={USTAWIENIA_KAFEL.href} className="underline decoration-muted-foreground/50 hover:decoration-foreground pointer-coarse:inline-block pointer-coarse:-my-3.5 pointer-coarse:py-3.5">
               {t("UI-PUL-SKONFIGURUJ-PULPIT")}
             </Link>
           </p>

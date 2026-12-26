@@ -495,7 +495,7 @@ export default function TwojSystemPage() {
                   <ul className="flex flex-col gap-1 text-small">
                     {DALEJ.map((d) => (
                       <li key={d.href}>
-                        <Link href={d.href} className="underline">
+                        <Link href={d.href} className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
                           {t(d.klucz)} →
                         </Link>
                       </li>

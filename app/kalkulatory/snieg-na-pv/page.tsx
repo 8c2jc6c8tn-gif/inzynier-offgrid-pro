@@ -116,10 +116,10 @@ export default function SniegNaPvPage() {
       <SekcjaCoZTymZrobic ekran="snieg-na-pv" stan={stan} setStan={setStan} wynik={result} />
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/czystosc-i-snieg" className="text-small underline">
+        <Link href="/kalkulatory/czystosc-i-snieg" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M7-OSAD-LINK-SNIEG")}
         </Link>
-        <Link href="/kalkulatory/blackout" className="text-small underline">
+        <Link href="/kalkulatory/blackout" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M7-OSAD-LINK-BLACKOUT")}
         </Link>
       </div>

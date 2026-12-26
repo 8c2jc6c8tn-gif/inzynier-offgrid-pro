@@ -93,7 +93,7 @@ export function ObiektSekcja() {
               </option>
             ))}
           </PoleSelect>
-          <Link href="/kalkulatory/zuzycie-per-urzadzenie" className="text-small underline">
+          <Link href="/kalkulatory/zuzycie-per-urzadzenie" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
             {t("UI-OBIEKT-LINK-ODBIORNIKI")}
           </Link>
         </>

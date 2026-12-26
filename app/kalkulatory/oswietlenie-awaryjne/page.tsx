@@ -24,7 +24,7 @@ const STANY: { id: StanLampy; label: string }[] = [
   { id: "niesprawna", label: "UI-OSWAWA-NIESPRAWNA" },
 ]
 
-const pole = "min-h-10 rounded-md border border-input bg-background px-2"
+const pole = "min-h-10 pointer-coarse:min-h-11 rounded-md border border-input bg-background px-2"
 
 export default function OswietlenieAwaryjnePage() {
   const t = useTranslate()

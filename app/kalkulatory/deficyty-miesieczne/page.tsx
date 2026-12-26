@@ -715,7 +715,7 @@ export default function DeficytyMiesiecznePage() {
           </>
         )}
         <p className="text-caption text-muted-foreground">{t("UI-M7-DEFM-LADOWANIE-NOTATKA")}</p>
-        <Link href="/kalkulatory/ladowanie-z-agregatu" className="text-small underline">
+        <Link href="/kalkulatory/ladowanie-z-agregatu" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M7-DEFM-LINK-LADOWANIE")}
         </Link>
       </fieldset>
@@ -904,7 +904,7 @@ export default function DeficytyMiesiecznePage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/agregat-pradotworczy" className="text-small underline">
+      <Link href="/kalkulatory/agregat-pradotworczy" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M7-DEFM-LINK-M2")}
       </Link>
     </main>

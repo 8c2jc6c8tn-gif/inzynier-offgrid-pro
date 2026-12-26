@@ -215,7 +215,7 @@ function Sekcja({ czesc, gotowa, children }: { czesc: CzescRaportu; gotowa: bool
         {gotowa ? <ZnakStanu poziom="ok" /> : "○ "}{t(e.tytul)}
       </h2>
       {gotowa ? children : <p className="text-muted-foreground">{t("UI-M7-RAPORT-BRAK")}</p>}
-      <Link href={e.href} className="mt-1 w-fit underline print:hidden">
+      <Link href={e.href} className="mt-1 w-fit underline print:hidden pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t(gotowa ? "UI-M7-RAPORT-OTWORZ" : "UI-M7-RAPORT-UZUPELNIJ")}
       </Link>
     </section>

@@ -129,13 +129,13 @@ export default function AudytZimowyPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/agregat-w-mrozie" className="text-small underline">
+      <Link href="/kalkulatory/agregat-w-mrozie" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AZ-LINK-AGREGAT-MROZ")}
       </Link>
-      <Link href="/kalkulatory/agregat-pradotworczy" className="text-small underline">
+      <Link href="/kalkulatory/agregat-pradotworczy" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AZ-LINK-PALIWO")}
       </Link>
-      <Link href="/kalkulatory/grzalki-bms-mroz" className="text-small underline">
+      <Link href="/kalkulatory/grzalki-bms-mroz" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AZ-LINK-GRZALKI")}
       </Link>
     </main>

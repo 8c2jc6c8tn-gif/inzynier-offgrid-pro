@@ -192,10 +192,10 @@ export default function WentylacjaPorownaniePage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/wentylacja-odzysk-ciepla" className="text-small underline">
+        <Link href="/kalkulatory/wentylacja-odzysk-ciepla" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-WPOR-LINK-E3")}
         </Link>
-        <Link href="/kalkulatory/infiltracja-powietrza" className="text-small underline">
+        <Link href="/kalkulatory/infiltracja-powietrza" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-WPOR-LINK-E12")}
         </Link>
       </div>

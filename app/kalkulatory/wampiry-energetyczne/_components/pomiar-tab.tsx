@@ -48,7 +48,7 @@ export function PomiarTab({
               aria-label={t("UI-WAMENE-COMPOMTAB-NAZWA-URZADZENIA")}
               value={p.nazwa}
               onChange={(e) => aktualizuj(p.id, { nazwa: e.target.value })}
-              className="min-h-10 flex-1 min-w-24 rounded-md border border-input bg-background px-2"
+              className="min-h-10 pointer-coarse:min-h-11 flex-1 min-w-24 rounded-md border border-input bg-background px-2"
             />
             <PomocPola ekran="wampiry-energetyczne" pole="nazwa" />
             <input
@@ -57,7 +57,7 @@ export function PomiarTab({
               placeholder="W"
               value={p.mocJalowaW || ""}
               onChange={(e) => aktualizuj(p.id, { mocJalowaW: Number(e.target.value) })}
-              className="min-h-10 w-20 rounded-md border border-input bg-background px-2"
+              className="min-h-10 pointer-coarse:min-h-11 w-20 rounded-md border border-input bg-background px-2"
               aria-label={t("UI-WAMENE-COMPOMTAB-ZMIERZONA-MOC-JALOWA", { p: p.nazwa || "pozycja" })}
             />
             <PomocPola ekran="wampiry-energetyczne" pole="mocJalowa" />

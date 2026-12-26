@@ -190,7 +190,7 @@ export default function PrzesuwanieZadanPage() {
             <button
               type="button"
               onClick={() => usunZadanie(z.id)}
-              className="self-end text-caption text-muted-foreground underline"
+              className="self-end text-caption text-muted-foreground underline pointer-coarse:min-h-11"
             >
               {t("UI-M10-PRZ-USUN")}
             </button>
@@ -218,7 +218,7 @@ export default function PrzesuwanieZadanPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/prognozy" className="text-small underline">
+      <Link href="/kalkulatory/prognozy" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-PRZ-LINK-PROGNOZY")}
       </Link>
     </main>

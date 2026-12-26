@@ -30,7 +30,7 @@ export function JezykWybor() {
           aria-checked={jezyk === kod}
           onClick={() => wybierz(kod)}
           className={cn(
-            "min-h-9 rounded-md border px-3 text-sm",
+            "min-h-9 pointer-coarse:min-h-11 rounded-md border px-3 text-sm",
             jezyk === kod ? "border-primary bg-muted" : "hover:bg-muted",
           )}
         >

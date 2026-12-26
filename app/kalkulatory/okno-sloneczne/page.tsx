@@ -116,7 +116,7 @@ export default function OknoSlonecznePage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/pre-heat" className="text-small underline">
+      <Link href="/kalkulatory/pre-heat" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M7-OKNO-LINK-E18")}
       </Link>
     </main>

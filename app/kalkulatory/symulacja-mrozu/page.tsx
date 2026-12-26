@@ -218,7 +218,7 @@ export default function SymulacjaMrozuPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/deficyty-miesieczne" className="text-small underline">
+      <Link href="/kalkulatory/deficyty-miesieczne" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M7-SYMMR-LINK-E2")}
       </Link>
     </main>
@@ -245,7 +245,7 @@ function KartaScenariusza({ s, liczbaDni, ogrzewanieWPopycie }: { s: WynikScenar
       )}
       <p>{t("UI-M7-SYMMR-POKRYCIE", { proc: f0(s.pokrycieEnergetycznePct), max: f1(s.najwiekszyDeficytDobyKwh) })}</p>
       <details>
-        <summary className="cursor-pointer">{t("UI-M7-SYMMR-DNI")}</summary>
+        <summary className="cursor-pointer pointer-coarse:py-3.5">{t("UI-M7-SYMMR-DNI")}</summary>
         <table className="mt-2 w-full text-caption">
           <thead>
             <tr className="text-left">

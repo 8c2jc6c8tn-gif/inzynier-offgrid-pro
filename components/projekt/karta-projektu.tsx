@@ -23,16 +23,16 @@ export function KartaProjektu() {
   if (!lista) return <KartaProjektuRezerwa />
   if (!projekt) return null
   return (
-    <section aria-label={t("UI-PRJ-KARTA-TYTUL")} data-karta className="mb-6 flex flex-col gap-3 rounded-lg border p-4">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <section aria-label={t("UI-PRJ-KARTA-TYTUL")} data-karta className="mb-6 flex flex-col gap-3 rounded-lg border p-4 max-sm:mb-4 max-sm:gap-2 max-sm:p-3">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 max-sm:gap-y-0">
         <h2 className="mr-auto text-h3 font-semibold">
           {t("UI-PRJ-KARTA-TYTUL")}: {nazwaProjektu(projekt, lista, t)}
         </h2>
-        <Link href="/projekty" className="inline-flex items-center text-small underline decoration-muted-foreground/50 hover:decoration-foreground pointer-coarse:min-h-11">
+        <Link href="/projekty" className="text-small underline decoration-muted-foreground/50 hover:decoration-foreground pointer-coarse:-my-3.5 pointer-coarse:py-3.5">
           {t("UI-PRJ-KARTA-LINK")}
         </Link>
       </div>
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 max-sm:gap-y-1.5 sm:grid-cols-3">
         {KLUCZOWE.map((id) => {
           const v = wartosci?.[id]?.v
           return (
@@ -52,12 +52,12 @@ const PUSTA_LINIA = "\u00a0"
 
 function KartaProjektuRezerwa() {
   return (
-    <div aria-hidden="true" className="mb-6 flex flex-col gap-3 rounded-lg border p-4">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <div aria-hidden="true" className="mb-6 flex flex-col gap-3 rounded-lg border p-4 max-sm:mb-4 max-sm:gap-2 max-sm:p-3">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 max-sm:gap-y-0">
         <span className="mr-auto text-h3 font-semibold">{PUSTA_LINIA}</span>
-        <span className="inline-flex items-center text-small pointer-coarse:min-h-11">{PUSTA_LINIA}</span>
+        <span className="text-small pointer-coarse:-my-3.5 pointer-coarse:py-3.5">{PUSTA_LINIA}</span>
       </div>
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 max-sm:gap-y-1.5 sm:grid-cols-3">
         {KLUCZOWE.map((id) => (
           <div key={id} className="flex flex-col">
             <dt className="text-caption">{PUSTA_LINIA}</dt>

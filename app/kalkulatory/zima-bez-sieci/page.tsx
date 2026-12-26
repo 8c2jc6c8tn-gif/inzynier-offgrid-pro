@@ -45,7 +45,7 @@ export default function ZimaBezSieciPage() {
 
       {!result ? (
         <StanPusty tytul={t("UI-ZIMA-NAJPIERW")}>
-          <Link className="underline" href="/kalkulatory/zuzycie-miesieczne">
+          <Link className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/zuzycie-miesieczne">
             {t("UI-SIEC-LINK-ZUZYCIE")}
           </Link>{" "}
           ·{" "}
@@ -77,7 +77,7 @@ export default function ZimaBezSieciPage() {
         </p>
         <ul className="flex list-disc flex-col gap-1 pl-5">
           <li>
-            <Link className="underline" href="/kalkulatory/symulacja-miesiaca-zachmurzenia">
+            <Link className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/symulacja-miesiaca-zachmurzenia">
               {t("UI-ZIMA-L-ZACHMURZENIE")}
             </Link>
             {t("UI-ZIMA-I")}
@@ -86,7 +86,7 @@ export default function ZimaBezSieciPage() {
             </Link>
           </li>
           <li>
-            <Link className="underline" href="/kalkulatory/dni-autonomii">
+            <Link className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/dni-autonomii">
               {t("UI-ZIMA-L-DNI-AUTONOMII")}
             </Link>
             {t("UI-ZIMA-MODUL-2-I")}
@@ -96,7 +96,7 @@ export default function ZimaBezSieciPage() {
             {t("UI-ZIMA-MODUL-4")}
           </li>
           <li>
-            <Link className="underline" href="/kalkulatory/cop-pompy-ciepla">
+            <Link className="underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center" href="/kalkulatory/cop-pompy-ciepla">
               {t("UI-ZIMA-L-POMPA")}
             </Link>
             {t("UI-ZIMA-MODUL-6")}

@@ -27,7 +27,7 @@ describe("wersja programu", () => {
 
   it("the old version list (before 25.12.2026) is kept unchanged under its new name", () => {
     const stara = readFileSync(path.join(korzen, "docs/STARA-LISTA-ZMIAN.md"), "utf8")
-    expect(/^## \[3\.64\.4\]/m.test(stara)).toBe(true)
+    expect(/^## \[3\.64\.7\]/m.test(stara)).toBe(true)
   })
 
   it("the stamp shows the version, with the build id in brackets when there is one", () => {

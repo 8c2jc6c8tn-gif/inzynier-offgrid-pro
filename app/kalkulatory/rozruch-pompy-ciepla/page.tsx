@@ -123,10 +123,10 @@ export default function RozruchPompyCieplaPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <Link href="/kalkulatory/dobor-mocy-falownika" className="text-small underline">
+        <Link href="/kalkulatory/dobor-mocy-falownika" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ROZ-LINK-FALOWNIK")}
         </Link>
-        <Link href="/kalkulatory/agregat-pradotworczy" className="text-small underline">
+        <Link href="/kalkulatory/agregat-pradotworczy" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
           {t("UI-M6-ROZ-LINK-AGREGAT")}
         </Link>
       </div>

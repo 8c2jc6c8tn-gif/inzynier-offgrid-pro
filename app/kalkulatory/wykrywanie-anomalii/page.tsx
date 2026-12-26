@@ -156,19 +156,19 @@ export default function WykrywanieAnomaliiPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/prognozy" className="text-small underline">
+      <Link href="/kalkulatory/prognozy" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AN-LINK-PROGNOZY")}
       </Link>
-      <Link href="/kalkulatory/czystosc-i-snieg" className="text-small underline">
+      <Link href="/kalkulatory/czystosc-i-snieg" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AN-LINK-CZYSTOSC")}
       </Link>
-      <Link href="/kalkulatory/analiza-zacienienia" className="text-small underline">
+      <Link href="/kalkulatory/analiza-zacienienia" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AN-LINK-ZACIENIENIE")}
       </Link>
-      <Link href="/kalkulatory/awaria-stringa-zima" className="text-small underline">
+      <Link href="/kalkulatory/awaria-stringa-zima" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AN-LINK-STRING")}
       </Link>
-      <Link href="/kalkulatory/soh-per-ogniwo" className="text-small underline">
+      <Link href="/kalkulatory/soh-per-ogniwo" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-M10-AN-LINK-SOH")}
       </Link>
     </main>

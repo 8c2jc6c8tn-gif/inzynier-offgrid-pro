@@ -214,7 +214,7 @@ export default function NagrzewnicaPowietrzaPage() {
         </WerdyktPanel>
       )}
 
-      <Link href="/kalkulatory/koszty-ogrzewania" className="text-small underline">
+      <Link href="/kalkulatory/koszty-ogrzewania" className="text-small underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
         {t("UI-NP-LINK-KOSZTY")}
       </Link>
     </main>
