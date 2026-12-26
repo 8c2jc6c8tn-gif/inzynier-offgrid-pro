@@ -260,9 +260,15 @@ Nowy ekran `/kalkulatory/twoj-system`, silnik `lib/core/modules/kreator/twoj-sys
 ## Numer wersji i „Co nowego” jak w Nexusie (D115, 25.12.2026)
 
 - **Co:** polecenie właściciela, żeby każda jego aplikacja prowadziła wersje tak samo. Numer w pliku `VERSION`, lista zmian prostym językiem w `CHANGELOG.md` (punkt = „Co doszło. Wpływ: … Kiedy: …”), oba tylko poleceniem `python3 tools/wersja.py poprawka|funkcja|duza "…|…|…"`; `python3 tools/wersja.py sprawdz` jest pierwszą częścią `pnpm test` (Nexus uruchamia ten test, więc serwer musi mieć `python3`). Program sam przepisuje numer do `package.json` i zapisuje `lib/wersja-dane.json` (dane ekranu „Co nowego”, nie edytować ręcznie).
-- **Numeracja ciągła:** start `3.64.7` (ostatni numer z `docs/STARA-LISTA-ZMIAN.md`, dawniej `docs/historia-wersji.md`, przeniesionej bez zmian). Pułapka: środkowa liczba jest już większa niż 9, więc każda nowa `funkcja` podnosi pierwszą liczbę (3.64.7 → 4.0.0 → 5.0.0…). To skutek reguły właściciela, nie błąd programu; `poprawka` zostaje w trzeciej cyfrze.
+- **Numeracja ciągła:** start `3.64.7` (ostatni numer z `docs/STARA-LISTA-ZMIAN.md`, dawniej `docs/historia-wersji.md`, przeniesionej bez zmian). Skok 3.64.7 → 4.0.0 był jednorazowy (środkowa liczba była już większa niż 9). **Korekta 26.12.2026 (D116):** wcześniejszy zapis „potem 5.0.0…” był błędny; po 4.0.0 `funkcja` daje 4.1.0, 4.2.0 … 4.9.x, a pierwsza liczba rośnie dopiero po 4.9.x albo przy `duza` (kod `bump` liczył tak od początku, test pilnuje). `poprawka` zostaje w trzeciej cyfrze.
 - **Gdzie widać:** Ustawienia → „O aplikacji” (numer z `VERSION` przez `next.config.mjs`) → link „Co nowego” (`/co-nowego`, lista wydań z danych programu, opisy tylko po polsku, reszta ekranu PL/EN/RU). Numer wersji wchodzi też do skrótu cache Service Workera (`app/sw.js/route.ts`).
 - **Dawne zasady D82** (trzy cyfry według wpływu na liczby, linia „Wpływ na liczby”) zastąpione; opis zostaje w `docs/wersjonowanie.md` z adnotacją. Test `lib/__tests__/wersja.test.ts` sprawdza teraz zgodność `VERSION`, `package.json` i danych ekranu.
+
+## „Co nowego” w trzech językach i korekta opisu numeracji (D116, 26.12.2026, 4.1.0)
+
+- **Co:** dwie odpowiedzi właściciela na kartach. Lista zmian jest po polsku (`CHANGELOG.md`), angielsku (`CHANGELOG.en.md`) i rosyjsku (`CHANGELOG.ru.md`), a `python3 tools/wersja.py` przyjmuje trzy opisy naraz (`--en`, `--ru`, tyle samo punktów) i odmawia, gdy brakuje któregoś. `lib/wersja-dane.json` niesie punkty rozbite na „co / wpływ / kiedy” w trzech językach; ekran `/co-nowego` wybiera język aplikacji i nie rozcina tekstu. Klucz `UI-CN-TYLKO-PL` usunięty.
+- **Pułapka:** opis numeracji w D115 i w tym pliku („potem 5.0.0…”) był błędny, kod `bump` od początku liczył dobrze (4.0.0 → 4.1.0). Poprawiono opis, nie kod; test `numbering rule` w `lib/__tests__/wersja.test.ts` pilnuje reguły przez wywołanie `bump` z Pythona.
+- **Pułapka przy migracji formatu danych:** po zmianie formatu `lib/wersja-dane.json` polecenie `tools/wersja.py` odmawia (sprawdza zgodność przed zapisem); jednorazowo trzeba było przeliczyć plik wywołaniem `write()` na niezmienionej wersji.
 
 ## Y.11 przebieg 5 — domknięcie B12 (3.64.5, 26.12.2026)
 
@@ -286,7 +292,11 @@ Pomiar: Playwright z `devices['iPhone 13']` (`pointer: coarse`), dla każdej tra
 - **Pułapka narzędzia wersji:** w `python3 tools/wersja.py` trzecia część („kiedy”) musi zaczynać się małą literą od: „od razu”, „włączasz”, „gdy użyjesz”, „po ”, „przy ”, „na razie bez zmian”, „bez wpływu na” — wielka litera („Bez wpływu na”) jest odrzucana.
 - **Następny przebieg:** wpisy ✅ z grudnia i wpisy 2026-12-20…26 przekroczą próg 7 dni po 02.01.2027; sensowny wyzwalacz to plik aktywny powyżej ok. 250 KB. Dalej w kolejce: `docs/wklad-do-standardu.md` (Y.8), potem `docs/rejestr-pokrycia.md` (osobna decyzja).
 
-## Porównanie `docs/standards/` ze źródłem (26.12.2026, wersja 4.0.2, docs)
+## Notatka o Eurokodzie 7 wniesiona do main (26.12.2026, wersja 4.0.2)
+
+Pułapka z archiwizacji listy zamknięta decyzją właściciela: `docs/zrodla/norma-PN-EN-1997-1-eurokod-7/00-INDEKS.md` (commit 85ff024c z gałęzi `claude/ec7-zrodlo`) wniesiona do `main` bez zmiany treści, z dopiskiem z 26.12.2026 o stanie kodu po 3.40.0 i decyzji D100. Wpis „Przesuw stelaża wg Eurokodu 7” na liście oraz komentarz w `lib/core/modules/pv/eurokod-7/przesuw.ts` wskazują teraz istniejący plik. **Lekcja:** wpis na liście „✅ … notatka w `docs/zrodla/…`” nie dowodzi, że plik jest w `main` — gałąź z notatką mogła nie zostać scalona; przy archiwizacji sprawdzaj istnienie ścieżek na `origin/main`. Gałąź `claude/ec7-zrodlo` zostaje do usunięcia przez właściciela (sesja nie może kasować gałęzi zdalnych).
+
+## Porównanie `docs/standards/` ze źródłem (26.12.2026, wersja 4.1.1, docs)
 
 - **Wynik:** `diff -rq` źródła (`new-app-standards`, main `b39cf33` z 10.12.2026) i `docs/standards/` = brak różnic; GOD BOOK v2_63 i `PROMPT_STARTOWY.md` identyczne (`cmp`); w `AKTUALIZACJE.md` nie ma wierszy nowszych niż 10.12.2026, więc nic do nadpisania.
 - **Sprostowanie liczby:** wpis „Synchronizacja ze standardem — Y.6/Y.9 (24.12.2026)” pisze „wszystkie 22 pliki `docs/standards/`”; poprawnie jest **23 pliki** (`00-INDEKS.md` + 22 rozdziały 00–21). Wpis zostaje bez zmian (nie przepisuję historii).

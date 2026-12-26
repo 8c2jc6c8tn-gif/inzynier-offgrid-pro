@@ -11,6 +11,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Numer wersji (zasada właściciela)
 Każda zmiana scalana do gałęzi głównej podnosi numer i dopisuje „Co nowego”, jednym poleceniem przed testami i pull requestem:
 `python3 tools/wersja.py poprawka|funkcja|duza "Co doszło | jaki ma wpływ | kiedy działa"`
-Poprawki błędów, opisy i drobiazgi: `poprawka`. Nowa funkcja: `funkcja` (co dziesiąta sama podnosi pierwszą liczbę). Cały nowy moduł, nowy wygląd
-albo przeniesienie danych: `duza`. Pisz dla osoby nietechnicznej.
-Nie zmieniaj VERSION ani CHANGELOG.md ręcznie. Przed scaleniem: `git fetch origin`, potem `python3 tools/wersja.py sprawdz --wobec origin/main`.
+Poprawki błędów, opisy i drobiazgi: `poprawka`. Nowa funkcja: `funkcja` (4.0.0 → 4.1.0 → … → 4.9.x; pierwsza liczba rośnie dopiero po 4.9.x, np. 5.0.0). Cały nowy moduł, nowy wygląd
+albo przeniesienie danych: `duza` (od razu podnosi pierwszą liczbę). Pisz dla osoby nietechnicznej.
+**Każda zmiana ma trzy opisy: polski, potem `--en` i `--ru`, tyle samo punktów w każdym** (D116), np.
+`python3 tools/wersja.py funkcja "Co doszło | wpływ | od razu po …" --en "What changed | impact | right after …" --ru "Что изменилось | влияние | сразу после …"`.
+Nie zmieniaj VERSION, CHANGELOG.md, CHANGELOG.en.md ani CHANGELOG.ru.md ręcznie. Przed scaleniem: `git fetch origin`, potem `python3 tools/wersja.py sprawdz --wobec origin/main`.
