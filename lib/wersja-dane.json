@@ -1,6 +1,13 @@
 {
- "version": "4.0.1",
+ "version": "4.0.2",
  "releases": [
+  {
+   "version": "4.0.2",
+   "date": "2026-12-26",
+   "points": [
+    "Do dokumentacji dołączono brakującą notatkę o normie PN-EN 1997-1 (Eurokod 7), na której opiera się liczenie przesuwu stelaża. Wpływ: Działanie aplikacji i wyniki obliczeń bez zmian; wpis na liście zadań i komentarz w kodzie wskazują teraz istniejący plik. Kiedy: bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu."
+   ]
+  },
   {
    "version": "4.0.1",
    "date": "2026-12-26",
