@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "reportId": "3f6c2a9e-8b1d-4c7a-9e2f-5a1b7c3d9e40",
+  "synthetic": true,
+  "app": {
+    "id": "przyklad-kalkulator",
+    "version": "1.4.2",
+    "buildId": "a1b2c3d",
+    "environment": "test"
+  },
+  "occurredAt": "2026-12-10T14:03:27.512Z",
+  "sessionId": "9d2e4f61-0a3b-4c5d-8e7f-1a2b3c4d5e6f",
+  "consent": { "mode": "automatic", "noticeVersion": 1 },
+  "device": {
+    "runtime": "web",
+    "category": "phone",
+    "os": { "family": "android", "major": 15 },
+    "browser": { "family": "chrome", "major": 131 },
+    "viewport": "w-sm",
+    "displayMode": "standalone"
+  },
+  "context": { "screenId": "kalkulator.strop", "actionId": "oblicz.strop", "online": false },
+  "error": {
+    "category": "action-error",
+    "code": "kernel.nieoczekiwany-stan",
+    "stack": [
+      { "fn": "obliczStrop", "file": "_next/static/chunks/app-3f2a9c.js", "line": 1, "column": 48213 },
+      { "fn": "anonymous", "file": "_next/static/chunks/kernel-77d1e0.js", "line": 1, "column": 9120 }
+    ]
+  },
+  "history": {
+    "events": [
+      { "seq": 0, "tMs": -412000, "type": "app.versions", "appVersion": "1.4.2", "swVersion": "sw-a1b2c3d" },
+      { "seq": 1, "tMs": -410500, "type": "screen.open", "screenId": "start" },
+      { "seq": 2, "tMs": -398200, "type": "request.result", "endpointId": "api.normy.lista", "httpStatus": 200, "durationMs": 184 },
+      { "seq": 3, "tMs": -301000, "type": "screen.open", "screenId": "kalkulator.strop" },
+      { "seq": 4, "tMs": -120400, "type": "network.change", "online": false },
+      { "seq": 5, "tMs": -2100, "type": "action.start", "actionId": "oblicz.strop" },
+      { "seq": 6, "tMs": 0, "type": "action.error", "actionId": "oblicz.strop", "errorCode": "kernel.nieoczekiwany-stan" }
+    ]
+  },
+  "occurrences": 2,
+  "truncated": false
+}

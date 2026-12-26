@@ -6,6 +6,9 @@ Zasada numeru `A.B.C` (Semantic Versioning, semver.org): **C** to poprawki błę
 Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby zeruje niższe (`1.4.12` → `1.5.0`).
 Każdy punkt ma postać „Co doszło. Wpływ: … Kiedy: …” i dodaje się go przez `tools/wersja.py`.
 
+## 4.0.2 — 2026-12-26
+- Aplikacja zaczyna zapisywać na urządzeniu krótką historię technicznych zdarzeń i po prawdziwym błędzie tworzy raport techniczny, bez żadnych danych osobowych. Wpływ: raport leży tylko na urządzeniu, nic nie jest jeszcze wysyłane, a ekran ani liczby w wynikach się nie zmieniają. Kiedy: od razu po aktualizacji aplikacji, gdy wystąpi błąd.
+
 ## 4.0.1 — 2026-12-26
 - Plan diagnostyki awarii: dokument opisujący, co aplikacja będzie wysyłać po błędzie (bez danych osobowych), jak raporty trafią na serwer, kto dostanie alert i jak to działa bez internetu. Wpływ: to tylko plan, aplikacja działa jak dotąd i niczego jeszcze nie wysyła, liczby w wynikach bez zmian. Kiedy: na razie bez zmian w działaniu aplikacji, plan dotyczy kolejnych wersji.
 

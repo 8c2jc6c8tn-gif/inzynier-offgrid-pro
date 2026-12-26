@@ -1,6 +1,13 @@
 {
- "version": "4.0.1",
+ "version": "4.0.2",
  "releases": [
+  {
+   "version": "4.0.2",
+   "date": "2026-12-26",
+   "points": [
+    "Aplikacja zaczyna zapisywać na urządzeniu krótką historię technicznych zdarzeń i po prawdziwym błędzie tworzy raport techniczny, bez żadnych danych osobowych. Wpływ: raport leży tylko na urządzeniu, nic nie jest jeszcze wysyłane, a ekran ani liczby w wynikach się nie zmieniają. Kiedy: od razu po aktualizacji aplikacji, gdy wystąpi błąd."
+   ]
+  },
   {
    "version": "4.0.1",
    "date": "2026-12-26",

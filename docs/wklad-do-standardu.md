@@ -1389,3 +1389,12 @@ Status: 🔎 nowe
 Szczegóły: Nexus uruchamia testy projektu przed wdrożeniem z limitem 2 procesorów. W Szkieletowym i Offgrid po jednym teście przeglądającym dużą siatkę lub wszystkie pliki źródłowe przekroczyło tam domyślne 5 s Vitest, choć lokalnie przechodziło. Pomogło `testTimeout: 60_000` w konfiguracji, bez zmiany asercji.
 Dlaczego warto zgłosić do new-app-standards: ten sam domyślny limit ma każda aplikacja rodziny z Vitest, a błąd wychodzi dopiero przy wdrożeniu.
 Status: 🔎 nowe
+
+## [26.12.2026] 21.4 / pakiet diagnostyki: kontrola prywatności odrzuca `device.category = "desktop"` i każdy identyfikator ekranu będący słowem z listy ścieżek (np. „pulpit”); testy pakietu tego nie widzą
+
+**Problem:** wzorzec „ścieżka systemowa użytkownika” w `sprawdz-raport.mjs` dopasowuje CAŁY napis, gdy ten jest jednym ze słów listy (`users|home|documents|dokumenty|desktop|pulpit|downloads|pobrane|pictures|obrazy|appdata`), bo segment może stać na początku i na końcu napisu. Skutki: (1) wartość `device.category = "desktop"`, dozwolona przez schemat, jest odrzucana, więc **żaden komputer stacjonarny nie mógłby wysłać raportu**; przykład i testy pakietu używają tylko `phone`, więc nikt tego nie zauważył; (2) identyfikator ekranu „pulpit” (po polsku główny ekran) jest odrzucany tak samo. Wyszło dopiero przy pierwszym uruchomieniu kodu klienta na prawdziwym środowisku przeglądarki (jsdom, kategoria `desktop`).
+**Rozwiązanie (pomysł):** (a) w `WYJATKI_HEURYSTYK` dopisać `'ścieżka systemowa użytkownika': new Set(['$.device.category'])` (tak jak dla `reportId`/`occurredAt`); (b) dodać do `sprawdz-raport.test.mjs` przypadek z `category: "desktop"` i z każdą wartością `enum` schematu (test przechodzi przez wszystkie wartości wyliczeń); (c) w instrukcji implementacji (`implementacja.md` A.1) dopisać, że katalog identyfikatorów należy przepuścić przez kontrolę prywatności w teście, żeby kolizja nazwy ze słowem listy wyszła w CI, a nie w produkcji.
+**Obejście w tym projekcie:** port TypeScript `lib/diagnostyka/sprawdz.ts` ma wyjątek (a) z komentarzem; test „znana rozbieżność” pokazuje różnicę względem pliku wzorcowego; identyfikator głównego ekranu to `strona-glowna`; test katalogu sprawdza każdy identyfikator kontrolą prywatności.
+Dlaczego warto zgłosić do new-app-standards: każdy projekt rodziny kopiuje ten walidator 1:1; błąd odcina z diagnostyki całą kategorię urządzeń bez żadnego sygnału.
+
+Status: 🔎 nowe

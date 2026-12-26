@@ -43,26 +43,22 @@ Wysyłamy dokładnie to, co ma kontrakt 21.4 (`raport-bledu.v1`), czyli:
 
 `POST /api/diagnostics/v1/reports`, pod własną domeną aplikacji (przeglądarka nigdy nie łączy się z VPS-em bezpośrednio, CSP `connect-src 'self'` bez zmian).
 
-**[założenie, wnioskowane z repo]** Aplikacja działa na Vercel (w kodzie jest `@vercel/analytics` i `VERCEL_GIT_COMMIT_SHA`), a nie na VPS. Dlatego droga raportu to dwa przeskoki:
+**[potwierdzone przez właściciela, 26.12.2026]** Aplikacja działa na tym samym VPS co baza raportów, a alerty idą na zwykły e-mail właściciela. Dlatego trasa w aplikacji sama waliduje raport (cztery kontrole 21.4) i zapisuje go do bazy przez interfejs `MagazynRaportow`, bez osobnego programu pośredniczącego. Baza słucha tylko lokalnie i nie jest widoczna z internetu.
 
-1. **Trasa w aplikacji (Vercel)** przyjmuje żądanie z przeglądarki, robi kontrole z listy niżej i przekazuje raport dalej.
-2. **Odbiornik na VPS** (mały proces Node za HTTPS, osobna subdomena, `docs/diagnostyka-awarii-specyfikacja.md` pkt 5) przyjmuje tylko żądania od trasy aplikacji, z tajnym kluczem trzymanym wyłącznie w ustawieniach serwera Vercel (nie w kliencie, 6.3), **robi kontrole ponownie** (21.7 pkt 1) i zapisuje do bazy.
+*Uwaga o śladach Vercel w kodzie:* w repo są `@vercel/analytics` i `VERCEL_GIT_COMMIT_SHA` (z wcześniejszego etapu). Gdyby aplikacja kiedykolwiek stanęła na hostingu bezserwerowym, trasa zapisuje wtedy przez mały odbiornik na VPS za HTTPS z tajnym kluczem trzymanym tylko po stronie serwera aplikacji (nie w kliencie, 6.3). Magazyn jest za interfejsem, więc to wymiana jednego pliku. Tego wariantu nie budujemy.
 
-Baza na VPS nie jest widoczna z internetu (nasłuch tylko lokalny); z zewnątrz działa wyłącznie odbiornik. Gdyby jednak aplikacja stała na tym samym VPS, trasa zapisuje wprost do bazy przez ten sam interfejs `MagazynRaportow` i odbiornik nie jest potrzebny. Potwierdzenie `201` trasa zwraca przeglądarce dopiero po `201` od odbiornika (21.6 pkt 3).
-
-Kolejność w trasie aplikacji (wszystko przed zapisem, nic z treści raportu nie trafia do logów):
+Kolejność w trasie (wszystko przed zapisem, nic z treści raportu nie trafia do logów):
 
 1. Wyjątek w `proxy.ts` **przed** sprawdzeniem sesji (raporty muszą dojść także od niezalogowanych), z testem w `bramka-logowania.test.ts`; kontrola pochodzenia (403 dla obcej strony i braku `Origin`) zostaje.
 2. Limit rozmiaru ciała 131 072 B + zapas na nagłówki, liczony z odebranych danych (`lib/adapters/cialo-zadania.ts`), inaczej `413`. `Content-Type: application/json`, inaczej `415`.
 3. Cztery kontrole 21.4 tą samą logiką co klient (`sprawdz-raport.mjs` skopiowany 1:1 ze źródła standardu, z katalogiem aplikacji). Niepowodzenie: `422` z kodem kontroli, bez echa treści. Nieznana `schemaVersion` lub środowisko niezgodne z endpointem: `422`.
 4. Limity nadużyć (7.9), `429` z `Retry-After`: klucz z adresu IP **tylko w pamięci procesu i tylko jako skrót**, nigdy zapisywany; osobno limit na `app.id`.
-5. Przekazanie do odbiornika na VPS (HTTPS, nagłówek z tajnym kluczem, limit czasu 8 s, bez przekazywania IP ani nagłówków użytkownika). Brak odpowiedzi lub `5xx` od odbiornika: trasa odpowiada przeglądarce `503` + `Retry-After`, a klient ponawia z tym samym `reportId` (pkt 3).
-6. **Odbiornik na VPS:** zapis do tabeli `raporty` (JSONB, klucz unikalny `(app_id, report_id)`) i wpis `zlecenia_analizy` (outbox) w **jednej transakcji**; `201` dopiero po zatwierdzeniu. Powtórka tego samego `reportId`: `200` z tym samym potwierdzeniem, bez nadpisania.
-7. Log (trasa i odbiornik): metoda, status, czas, rozmiar, `app.id`. Bez ciała, IP, cookies, nagłówków (21.7 pkt 7, 8). **Do sprawdzenia przez właściciela w ustawieniach Vercel:** brak zewnętrznego przekazywania logów (log drains) dla tej trasy; Vercel jako sieć dostarczania technicznie widzi adres IP podczas transmisji, co mówi polityka prywatności (pkt 2.4).
+5. Zapis przez `MagazynRaportow` (limit czasu 8 s). Brak połączenia z bazą: `503` + `Retry-After`, a klient ponawia z tym samym `reportId` (pkt 3). Zapis do tabeli `raporty` (JSONB, klucz unikalny `(app_id, report_id)`) i wpis `zlecenia_analizy` (outbox) w **jednej transakcji**; `201` dopiero po zatwierdzeniu. Powtórka tego samego `reportId`: `200` z tym samym potwierdzeniem, bez nadpisania.
+6. Log: metoda, status, czas, rozmiar, `app.id`. Bez ciała, IP, cookies, nagłówków (21.7 pkt 7, 8); to samo sprawdzamy w konfiguracji serwera WWW (reverse proxy) na VPS. Adres IP jest technicznie przetwarzany podczas transmisji, co mówi polityka prywatności (pkt 2.4).
 
 ## 5. Magazyn na VPS
 
-**[założenie]** Zwykły PostgreSQL (bez pełnego Supabase: lżejszy, a pełny Supabase potrzebny dopiero przy kontach; zmiana tej propozycji: gdy na VPS Supabase już działa). Odbiornik to jeden plik Node (`node:http` + `pg`, bez frameworka), uruchamiany przez `systemd` jako zwykły użytkownik bez uprawnień administratora, za istniejącym serwerem WWW z HTTPS (reverse proxy) albo za własnym certyfikatem; **nie zatrzymuje ani nie zmienia niczego, co już działa na VPS**.
+**[założenie]** Zwykły PostgreSQL (bez pełnego Supabase: lżejszy, a pełny Supabase potrzebny dopiero przy kontach; zmiana tej propozycji: gdy na VPS Supabase już działa). Aplikacja łączy się z bazą po `localhost` przez `pg` (pula maks. 3 połączeń); **nic z tego nie zatrzymuje ani nie zmienia niczego, co już działa na VPS**.
 
 - Osobna baza i użytkownik z minimalnymi uprawnieniami (tylko tabele diagnostyki, bez prawa tworzenia obiektów), nasłuch tylko lokalny, szyfrowany dysk lub szyfrowanie na poziomie systemu gdy dostępne, TLS na każdym połączeniu spoza `localhost`.
 - Środowiska rozdzielone: osobne bazy (`diag_prod`, `diag_test`). Raporty `synthetic: true` tylko w teście.
@@ -71,7 +67,7 @@ Kolejność w trasie aplikacji (wszystko przed zapisem, nic z treści raportu ni
 
 ## 6. Alerty: kto i jak
 
-**[założenie]** Odbiorcą jest właściciel, **e-mailem** (czyta z telefonu). Adres nie trafia do repo ani na czat: tylko do ustawień serwera (zmienna środowiskowa). Do ustalenia z właścicielem: adres e-mail oraz skąd wychodzi poczta (zwykła skrzynka SMTP właściciela albo usługa wysyłkowa); od tego zależy tylko jeden plik.
+**[potwierdzone przez właściciela]** Odbiorcą jest właściciel, **na swój zwykły e-mail**. Adres nie trafia do repo ani na czat: tylko do ustawień serwera (zmienna środowiskowa). Do ustalenia w kroku 5: skąd wychodzi poczta (skrzynka SMTP właściciela albo usługa wysyłkowa); od tego zależy tylko jeden plik.
 
 Skrypt `scripts/diagnostyka-alerty.mjs` uruchamiany przez timer na VPS co 5 minut (jeden krótki proces, nie stała usługa):
 
@@ -94,7 +90,7 @@ Parametry VPS (procesory, pamięć, dysk) nie są jeszcze znane (`docs/przekazan
 | Ciało żądania | 131 072 B (+ zapas na nagłówki); większe: `413` bez czytania całości |
 | Jednoczesne przetwarzanie raportów | maks. 4; kolejne dostają `503` + `Retry-After` |
 | Połączenia z bazą | pula maks. 3, `statement_timeout` 5 s |
-| Przyjmowanie | w trasie aplikacji: maks. 10 raportów/godz. na klucz klienta (pamięć jednej instancji, więc ograniczenie z natury przybliżone); w odbiorniku: maks. 600/godz. łącznie na `app.id` i 20 jednocześnie otwartych połączeń (do zmiany z danych) |
+| Przyjmowanie | maks. 10 raportów/godz. na klucz klienta i maks. 600/godz. łącznie na `app.id` (w pamięci procesu, zerują się po restarcie; do zmiany z danych) |
 | Rozmiar tabel raportów | twardy sufit 500 MB; po przekroczeniu endpoint odpowiada `503` + `Retry-After` i wysyła alert, **nie kasuje** starszych raportów przed upływem 30 dni |
 | Skrypt alertów | jeden proces co 5 min, partia ≤ 200 zleceń, maks. 60 s działania, jedna instancja naraz (blokada) |
 | Poczta | maks. 1 alert na grupę na dobę, maks. 10 alertów na dobę + 1 podsumowanie |
@@ -118,12 +114,12 @@ Wymóg „nie zatrzymać niczego, co już działa na VPS”: wszystko powyżej t
 | 1 | Kopia pakietu `docs/przyklady/diagnostyka/` ze źródła (1:1), katalog identyfikatorów, test kontraktu i strażnik w CI | nie |
 | 2 | Klient: magazyn lokalny z limitami, rejestrator zdarzeń, przechwytywanie błędów, budowa raportu z kontrolami | nie |
 | 3 | Klient: ustawienia (zgoda, tekst PL/EN/RU), podgląd i usuwanie raportów, ręczna wysyłka, ekran odzyskania pracy; wysyłka ukryta flagą | nie |
-| 4 | Trasa w aplikacji z ponowną walidacją, wyjątek w `proxy.ts`, klient kolejki ponowień i idempotencji; interfejs `MagazynRaportow`, odbiornik jako kod z testami na lokalnym PostgreSQL | nie |
-| 5 | VPS: baza, użytkownik, retencja, kopie, audyt, odbiornik jako usługa, skrypt alertów; instrukcja do uruchomienia przez właściciela; ustawienie tajnego klucza w Vercel; włączenie flagi wysyłki | **tak** (pkt 6, 7: e-mail, parametry serwera, adres odbiornika, kopie zapasowe, właściciel procesu) |
+| 4 | Trasa w aplikacji z ponowną walidacją, wyjątek w `proxy.ts`, klient kolejki ponowień i idempotencji; interfejs `MagazynRaportow` z implementacją PostgreSQL, testy na lokalnym PostgreSQL | nie |
+| 5 | VPS: baza, użytkownik, retencja, kopie, audyt, skrypt alertów (timer); instrukcja do uruchomienia przez właściciela; włączenie flagi wysyłki | **tak** (parametry serwera, kopie zapasowe, właściciel procesu, skrzynka nadawcza poczty) |
 | 6 | Grupowanie, podsumowanie, próba syntetyczna, dowody 14 kontroli | **tak** |
 
 ## 10. Czego ta specyfikacja nie rozstrzyga
 
 - Konta i logowanie na własnym serwerze (D114 dotyczy tylko raportów błędów).
 - Progów alertu „nagły wzrost” (brak danych, nie zgadujemy).
-- Potwierdzenia, że aplikacja stoi na Vercel (pkt 4 wnioskuje to z kodu repo, bez dostępu do konta); wariant „aplikacja na tym samym VPS” jest opisany, ale niebudowany.
+- Wariantu hostingu bezserwerowego (pkt 4: opisany, ale niebudowany).
