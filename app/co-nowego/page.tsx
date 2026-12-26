@@ -8,12 +8,6 @@ import { WYDANIA_APLIKACJI } from "@/lib/co-nowego"
 /** "2026-12-25" → local noon, so the date shown never shifts a day with the user's time zone. */
 const dataWydania = (iso: string) => new Date(`${iso}T12:00:00`)
 
-/** "Co. Wpływ: x. Kiedy: y." → three parts (plain text); anything that does not fit the shape is shown whole. */
-function rozbijPunkt(punkt: string): { co: string; wplyw: string; kiedy: string } | null {
-  const m = /^(.+?)\. Wpływ: (.+?)\. Kiedy: (.+?)\.?$/.exec(punkt)
-  return m ? { co: `${m[1]}.`, wplyw: `${m[2]}.`, kiedy: `${m[3]}.` } : null
-}
-
 export default function CoNowegoPage() {
   const t = useTranslate()
   const jezyk = useLanguage()
@@ -24,7 +18,6 @@ export default function CoNowegoPage() {
         <LinkPowrotu href="/ustawienia">{t("UI-CN-USTAWIENIA")}</LinkPowrotu>
         <h1 className="mt-2 text-h1 font-semibold">{t("UI-CN-TYTUL")}</h1>
         <p className="mt-1 text-small text-muted-foreground">{t("UI-CN-OPIS")}</p>
-        {jezyk !== "pl" ? <p className="mt-1 text-small text-muted-foreground">{t("UI-CN-TYLKO-PL")}</p> : null}
       </div>
 
       <ol className="flex flex-col gap-6">
@@ -36,16 +29,15 @@ export default function CoNowegoPage() {
             </h2>
             <ul className="flex list-disc flex-col gap-2 pl-5 text-small">
               {wydanie.points.map((punkt) => {
-                const czesci = rozbijPunkt(punkt)
-                if (!czesci) return <li key={punkt}>{punkt}</li>
+                const tekst = punkt[jezyk]
                 return (
-                  <li key={punkt}>
-                    <span className="font-medium">{czesci.co}</span>
+                  <li key={punkt.pl.co}>
+                    <span className="font-medium">{tekst.co}</span>
                     <span className="mt-0.5 block text-muted-foreground">
-                      {t("UI-CN-WPLYW")}: {czesci.wplyw}
+                      {t("UI-CN-WPLYW")}: {tekst.wplyw}
                     </span>
                     <span className="mt-0.5 block text-muted-foreground">
-                      {t("UI-CN-KIEDY")}: {czesci.kiedy}
+                      {t("UI-CN-KIEDY")}: {tekst.kiedy}
                     </span>
                   </li>
                 )

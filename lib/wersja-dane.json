@@ -1,52 +1,238 @@
 {
- "version": "4.0.4",
+ "version": "4.1.0",
  "releases": [
   {
-   "version": "4.0.4",
+   "version": "4.1.0",
    "date": "2026-12-26",
    "points": [
-    "W raporcie o łączach wpisano decyzję właściciela, że baza środowiskowa tylko podpowiada najniższą temperaturę, a użytkownik ją zatwierdza. Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy."
-   ]
-  },
-  {
-   "version": "4.0.3",
-   "date": "2026-12-26",
-   "points": [
-    "W raporcie o łączach wpisano ustaloną przez właściciela liczbę miejscowości offline na telefonie (do 5). Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy."
+    {
+     "pl": {
+      "co": "Lista „Co nowego” jest teraz po polsku, angielsku i rosyjsku, zgodnie z językiem aplikacji.",
+      "wplyw": "Każdy może przeczytać, co się zmieniło, we własnym języku.",
+      "kiedy": "od razu po aktualizacji aplikacji."
+     },
+     "en": {
+      "co": "The \"What's new\" list is now in Polish, English and Russian, matching the app language.",
+      "wplyw": "Everyone can read what changed in their own language.",
+      "kiedy": "right after the app is updated."
+     },
+     "ru": {
+      "co": "Список «Что нового» теперь на польском, английском и русском языках, в соответствии с языком приложения.",
+      "wplyw": "Каждый может прочитать, что изменилось, на своём языке.",
+      "kiedy": "сразу после обновления приложения."
+     }
+    },
+    {
+     "pl": {
+      "co": "Numer wersji rośnie spokojniej: po 4.0.0 nowe funkcje dają 4.1.0, 4.2.0 i dalej, a pierwsza liczba rośnie dopiero po 4.9 albo przy dużej nowości.",
+      "wplyw": "Numer lepiej pokazuje wielkość zmiany i nie skacze co każdą funkcję.",
+      "kiedy": "od razu po aktualizacji aplikacji."
+     },
+     "en": {
+      "co": "The version number now grows more calmly: after 4.0.0 new features give 4.1.0, 4.2.0 and so on, and the first number only grows after 4.9 or for a big novelty.",
+      "wplyw": "The number shows the size of a change better and no longer jumps with every feature.",
+      "kiedy": "right after the app is updated."
+     },
+     "ru": {
+      "co": "Номер версии теперь растёт спокойнее: после 4.0.0 новые функции дают 4.1.0, 4.2.0 и так далее, а первая цифра растёт только после 4.9 или при крупной новинке.",
+      "wplyw": "Номер лучше показывает масштаб изменения и больше не прыгает с каждой функцией.",
+      "kiedy": "сразу после обновления приложения."
+     }
+    }
    ]
   },
   {
    "version": "4.0.2",
    "date": "2026-12-26",
    "points": [
-    "Raport o łączach rozszerzony o paczki danych dla wybranych miejscowości (co w paczce, rozmiar, wersje, pobieranie, kilka miejscowości, praca bez internetu). Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy."
+    {
+     "pl": {
+      "co": "Do dokumentacji dołączono brakującą notatkę o normie PN-EN 1997-1 (Eurokod 7), na której opiera się liczenie przesuwu stelaża.",
+      "wplyw": "Działanie aplikacji i wyniki obliczeń bez zmian; wpis na liście zadań i komentarz w kodzie wskazują teraz istniejący plik.",
+      "kiedy": "bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu."
+     },
+     "en": {
+      "co": "A missing note on the PN-EN 1997-1 standard (Eurocode 7), on which the rack sliding calculation is based, was added to the documentation.",
+      "wplyw": "The app and calculation results are unchanged; the to-do list entry and the code comment now point to an existing file.",
+      "kiedy": "no effect on app screens, the change concerns only the project documentation."
+     },
+     "ru": {
+      "co": "В документацию добавлена недостающая заметка о стандарте PN-EN 1997-1 (Еврокод 7), на котором основан расчёт сдвига каркаса.",
+      "wplyw": "Работа приложения и результаты расчётов не изменились; запись в списке задач и комментарий в коде теперь указывают на существующий файл.",
+      "kiedy": "без влияния на экраны приложения, изменение касается только документации проекта."
+     }
+    }
    ]
   },
   {
    "version": "4.0.1",
    "date": "2026-12-26",
    "points": [
-    "Doszedł raport opisujący, jakich danych o budynku i o pogodzie Offgrid potrzebuje od Inżyniera Szkieletowego i z bazy Dane środowiskowe. Wpływ: Osoba budująca łącza dostaje gotową listę pól, jednostek i zasad wymiany danych, a liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców."
+    {
+     "pl": {
+      "co": "Lista zadań projektu została uporządkowana: zakończone wpisy trafiły do archiwum, a w liście zostały tylko otwarte sprawy i najnowsze zmiany.",
+      "wplyw": "Działanie aplikacji i wyniki obliczeń bez zmian; szybciej wczytuje się lista przy starcie pracy nad projektem.",
+      "kiedy": "bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu."
+     },
+     "en": {
+      "co": "The project's to-do list was tidied up: finished entries moved to the archive, and only open matters and the latest changes stayed in the list.",
+      "wplyw": "The app and calculation results are unchanged; the list loads faster when work on the project starts.",
+      "kiedy": "no effect on app screens, the change concerns only the project documentation."
+     },
+     "ru": {
+      "co": "Список задач проекта приведён в порядок: завершённые записи перенесены в архив, а в списке остались только открытые вопросы и последние изменения.",
+      "wplyw": "Работа приложения и результаты расчётов не изменились; список быстрее загружается при начале работы над проектом.",
+      "kiedy": "без влияния на экраны приложения, изменение касается только документации проекта."
+     }
+    }
    ]
   },
   {
    "version": "4.0.0",
    "date": "2026-12-26",
    "points": [
-    "W Ustawieniach, w sekcji „O aplikacji”, widać numer wersji, a po dotknięciu „Co nowego” otwiera się lista zmian, poprawek i nowych funkcji, najnowsze na górze. Wpływ: Zawsze wiesz, z której wersji korzystasz i co się zmieniło po ostatniej aktualizacji. Kiedy: od razu po aktualizacji aplikacji.",
-    "Aplikacja prowadzi numer wersji i listę zmian w jednym, stałym porządku, takim samym jak w innych aplikacjach właściciela. Wpływ: Każda przyszła zmiana dostanie własny numer i opis prostym językiem, a numer pierwszy rośnie szybciej niż dotąd. Kiedy: od razu po aktualizacji aplikacji."
+    {
+     "pl": {
+      "co": "W Ustawieniach, w sekcji „O aplikacji”, widać numer wersji, a po dotknięciu „Co nowego” otwiera się lista zmian, poprawek i nowych funkcji, najnowsze na górze.",
+      "wplyw": "Zawsze wiesz, z której wersji korzystasz i co się zmieniło po ostatniej aktualizacji.",
+      "kiedy": "od razu po aktualizacji aplikacji."
+     },
+     "en": {
+      "co": "In Settings, in the \"About the app\" section, you can see the version number, and tapping \"What's new\" opens the list of changes, fixes and new features, newest first.",
+      "wplyw": "You always know which version you are using and what changed since the last update.",
+      "kiedy": "right after the app is updated."
+     },
+     "ru": {
+      "co": "В Настройках, в разделе «О приложении», виден номер версии, а нажатие на «Что нового» открывает список изменений, исправлений и новых функций, сначала новые.",
+      "wplyw": "Вы всегда знаете, какой версией пользуетесь и что изменилось после последнего обновления.",
+      "kiedy": "сразу после обновления приложения."
+     }
+    },
+    {
+     "pl": {
+      "co": "Aplikacja prowadzi numer wersji i listę zmian w jednym, stałym porządku, takim samym jak w innych aplikacjach właściciela.",
+      "wplyw": "Każda przyszła zmiana dostanie własny numer i opis prostym językiem, a numer pierwszy rośnie szybciej niż dotąd.",
+      "kiedy": "od razu po aktualizacji aplikacji."
+     },
+     "en": {
+      "co": "The app keeps the version number and the change list in one fixed order, the same as in the owner's other apps.",
+      "wplyw": "Every future change gets its own number and a plain-language description, and the first number grows faster than before.",
+      "kiedy": "right after the app is updated."
+     },
+     "ru": {
+      "co": "Приложение ведёт номер версии и список изменений в одном постоянном порядке, таком же, как в других приложениях владельца.",
+      "wplyw": "Каждое будущее изменение получит свой номер и описание простым языком, а первая цифра будет расти быстрее, чем раньше.",
+      "kiedy": "сразу после обновления приложения."
+     }
+    }
    ]
   },
   {
    "version": "3.64.7",
    "date": "2026-12-26",
    "points": [
-    "Aplikacja ma kalkulatory do projektowania instalacji off-grid: panele, magazyn energii, kable i zabezpieczenia, ogrzewanie i bezpieczeństwo. Wpływ: Policzysz i sprawdzisz swój układ bez szukania wzorów i tabel. Kiedy: od razu po aktualizacji aplikacji.",
-    "Kreator „Twój system w 10 minut” prowadzi od zużycia prądu do wstępnego doboru całego układu. Wpływ: Dostajesz jedną stronę z werdyktem: pojemność magazynu, falownik, panele, bezpiecznik i kabel. Kiedy: gdy użyjesz kreatora z menu.",
-    "Aplikacja działa po polsku, angielsku i rosyjsku oraz po zainstalowaniu na telefonie działa bez internetu. Wpływ: Możesz liczyć w terenie bez zasięgu, a dane i szkice zapisują się u Ciebie. Kiedy: od razu po zainstalowaniu aplikacji.",
-    "Ustawienia pozwalają ułożyć pulpit, zmienić wygląd, język, walutę i dane obiektu. Wpływ: Aplikacja wygląda i liczy tak, jak Ci wygodnie. Kiedy: włączasz w Ustawieniach.",
-    "Na telefonie pulpit jest niższy, a przyciski i pola mają 44 px, więc łatwiej w nie trafić palcem. Wpływ: Mniej przewijania na pulpicie i rzadsze pomyłki przy dotykaniu. Kiedy: od razu po aktualizacji aplikacji.",
-    "Testy w serwerze sprawdzają teraz automatycznie dostępność ekranów (kontrast, czytniki ekranu). Wpływ: Nowe zmiany nie psują czytelności ani obsługi dla osób z trudnościami. Kiedy: przy każdej nowej wersji, bez Twojego udziału."
+    {
+     "pl": {
+      "co": "Aplikacja ma kalkulatory do projektowania instalacji off-grid: panele, magazyn energii, kable i zabezpieczenia, ogrzewanie i bezpieczeństwo.",
+      "wplyw": "Policzysz i sprawdzisz swój układ bez szukania wzorów i tabel.",
+      "kiedy": "od razu po aktualizacji aplikacji."
+     },
+     "en": {
+      "co": "The app has calculators for designing off-grid installations: panels, energy storage, cables and protection, heating and safety.",
+      "wplyw": "You can calculate and check your setup without hunting for formulas and tables.",
+      "kiedy": "right after the app is updated."
+     },
+     "ru": {
+      "co": "В приложении есть калькуляторы для проектирования автономных установок: панели, накопитель энергии, кабели и защита, отопление и безопасность.",
+      "wplyw": "Вы рассчитаете и проверите свою схему без поиска формул и таблиц.",
+      "kiedy": "сразу после обновления приложения."
+     }
+    },
+    {
+     "pl": {
+      "co": "Kreator „Twój system w 10 minut” prowadzi od zużycia prądu do wstępnego doboru całego układu.",
+      "wplyw": "Dostajesz jedną stronę z werdyktem: pojemność magazynu, falownik, panele, bezpiecznik i kabel.",
+      "kiedy": "gdy użyjesz kreatora z menu."
+     },
+     "en": {
+      "co": "The \"Your system in 10 minutes\" wizard leads from your electricity use to a first-pass sizing of the whole setup.",
+      "wplyw": "You get one page with a verdict: storage capacity, inverter, panels, fuse and cable.",
+      "kiedy": "when you use the wizard from the menu."
+     },
+     "ru": {
+      "co": "Мастер «Ваша система за 10 минут» ведёт от потребления электроэнергии к предварительному подбору всей схемы.",
+      "wplyw": "Вы получаете одну страницу с выводом: ёмкость накопителя, инвертор, панели, предохранитель и кабель.",
+      "kiedy": "когда вы запускаете мастер из меню."
+     }
+    },
+    {
+     "pl": {
+      "co": "Aplikacja działa po polsku, angielsku i rosyjsku oraz po zainstalowaniu na telefonie działa bez internetu.",
+      "wplyw": "Możesz liczyć w terenie bez zasięgu, a dane i szkice zapisują się u Ciebie.",
+      "kiedy": "od razu po zainstalowaniu aplikacji."
+     },
+     "en": {
+      "co": "The app works in Polish, English and Russian, and once installed on a phone it works without internet.",
+      "wplyw": "You can calculate in the field without signal, and your data and drafts are saved on your device.",
+      "kiedy": "right after you install the app."
+     },
+     "ru": {
+      "co": "Приложение работает на польском, английском и русском языках, а после установки на телефон работает без интернета.",
+      "wplyw": "Можно считать в поле без сети, а данные и черновики сохраняются у вас на устройстве.",
+      "kiedy": "сразу после установки приложения."
+     }
+    },
+    {
+     "pl": {
+      "co": "Ustawienia pozwalają ułożyć pulpit, zmienić wygląd, język, walutę i dane obiektu.",
+      "wplyw": "Aplikacja wygląda i liczy tak, jak Ci wygodnie.",
+      "kiedy": "włączasz w Ustawieniach."
+     },
+     "en": {
+      "co": "Settings let you arrange the dashboard and change the look, language, currency and site details.",
+      "wplyw": "The app looks and calculates the way you find convenient.",
+      "kiedy": "you turn it on in Settings."
+     },
+     "ru": {
+      "co": "Настройки позволяют расположить панель управления и изменить внешний вид, язык, валюту и данные объекта.",
+      "wplyw": "Приложение выглядит и считает так, как вам удобно.",
+      "kiedy": "включаете в Настройках."
+     }
+    },
+    {
+     "pl": {
+      "co": "Na telefonie pulpit jest niższy, a przyciski i pola mają 44 px, więc łatwiej w nie trafić palcem.",
+      "wplyw": "Mniej przewijania na pulpicie i rzadsze pomyłki przy dotykaniu.",
+      "kiedy": "od razu po aktualizacji aplikacji."
+     },
+     "en": {
+      "co": "On a phone the dashboard is shorter, and buttons and fields are 44 px, so they are easier to hit with a finger.",
+      "wplyw": "Less scrolling on the dashboard and fewer mis-taps.",
+      "kiedy": "right after the app is updated."
+     },
+     "ru": {
+      "co": "На телефоне панель управления ниже, а кнопки и поля имеют размер 44 пикселя, поэтому в них легче попасть пальцем.",
+      "wplyw": "Меньше прокрутки на панели управления и реже случайные нажатия.",
+      "kiedy": "сразу после обновления приложения."
+     }
+    },
+    {
+     "pl": {
+      "co": "Testy w serwerze sprawdzają teraz automatycznie dostępność ekranów (kontrast, czytniki ekranu).",
+      "wplyw": "Nowe zmiany nie psują czytelności ani obsługi dla osób z trudnościami.",
+      "kiedy": "przy każdej nowej wersji, bez Twojego udziału."
+     },
+     "en": {
+      "co": "The server tests now automatically check the accessibility of the screens (contrast, screen readers).",
+      "wplyw": "New changes do not break readability or use for people with difficulties.",
+      "kiedy": "with every new version, without any action from you."
+     },
+     "ru": {
+      "co": "Тесты на сервере теперь автоматически проверяют доступность экранов (контраст, программы чтения с экрана).",
+      "wplyw": "Новые изменения не ухудшают читаемость и удобство для людей с трудностями.",
+      "kiedy": "при каждой новой версии, без вашего участия."
+     }
+    }
    ]
   }
  ]

@@ -2,21 +2,20 @@
 
 Numer wersji jest w pliku `VERSION`. Każda zmiana scalona do gałęzi głównej podnosi numer i dopisuje tu sekcję na górze.
 Zasada numeru `A.B.C` (Semantic Versioning, semver.org): **C** to poprawki błędów, opisy i drobiazgi,
-**B** to nowa funkcja (0–9), **A** to duża nowość. Środkowa liczba kończy się na 9, więc co dziesiąta nowa funkcja też podnosi **A** (`1.9.3` → `2.0.0`).
-Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby zeruje niższe (`1.4.12` → `1.5.0`).
+**B** to nowa funkcja (0–9), **A** to duża nowość. Środkowa liczba kończy się na 9, więc po `4.9.x` następna nowa funkcja podnosi **A** (`1.9.3` → `2.0.0`).
+Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby zeruje niższe (`1.4.12` → `1.5.0`). Po `4.0.0` kolejne nowe funkcje dają `4.1.0`, `4.2.0` …
 Każdy punkt ma postać „Co doszło. Wpływ: … Kiedy: …” i dodaje się go przez `tools/wersja.py`.
+Każda zmiana ma trzy opisy: polski (ten plik), angielski (`CHANGELOG.en.md`) i rosyjski (`CHANGELOG.ru.md`), z tymi samymi numerami i taką samą liczbą punktów.
 
-## 4.0.4 — 2026-12-26
-- W raporcie o łączach wpisano decyzję właściciela, że baza środowiskowa tylko podpowiada najniższą temperaturę, a użytkownik ją zatwierdza. Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy.
-
-## 4.0.3 — 2026-12-26
-- W raporcie o łączach wpisano ustaloną przez właściciela liczbę miejscowości offline na telefonie (do 5). Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy.
+## 4.1.0 — 2026-12-26
+- Lista „Co nowego” jest teraz po polsku, angielsku i rosyjsku, zgodnie z językiem aplikacji. Wpływ: Każdy może przeczytać, co się zmieniło, we własnym języku. Kiedy: od razu po aktualizacji aplikacji.
+- Numer wersji rośnie spokojniej: po 4.0.0 nowe funkcje dają 4.1.0, 4.2.0 i dalej, a pierwsza liczba rośnie dopiero po 4.9 albo przy dużej nowości. Wpływ: Numer lepiej pokazuje wielkość zmiany i nie skacze co każdą funkcję. Kiedy: od razu po aktualizacji aplikacji.
 
 ## 4.0.2 — 2026-12-26
-- Raport o łączach rozszerzony o paczki danych dla wybranych miejscowości (co w paczce, rozmiar, wersje, pobieranie, kilka miejscowości, praca bez internetu). Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy.
+- Do dokumentacji dołączono brakującą notatkę o normie PN-EN 1997-1 (Eurokod 7), na której opiera się liczenie przesuwu stelaża. Wpływ: Działanie aplikacji i wyniki obliczeń bez zmian; wpis na liście zadań i komentarz w kodzie wskazują teraz istniejący plik. Kiedy: bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu.
 
 ## 4.0.1 — 2026-12-26
-- Doszedł raport opisujący, jakich danych o budynku i o pogodzie Offgrid potrzebuje od Inżyniera Szkieletowego i z bazy Dane środowiskowe. Wpływ: Osoba budująca łącza dostaje gotową listę pól, jednostek i zasad wymiany danych, a liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców.
+- Lista zadań projektu została uporządkowana: zakończone wpisy trafiły do archiwum, a w liście zostały tylko otwarte sprawy i najnowsze zmiany. Wpływ: Działanie aplikacji i wyniki obliczeń bez zmian; szybciej wczytuje się lista przy starcie pracy nad projektem. Kiedy: bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu.
 
 ## 4.0.0 — 2026-12-26
 - W Ustawieniach, w sekcji „O aplikacji”, widać numer wersji, a po dotknięciu „Co nowego” otwiera się lista zmian, poprawek i nowych funkcji, najnowsze na górze. Wpływ: Zawsze wiesz, z której wersji korzystasz i co się zmieniło po ostatniej aktualizacji. Kiedy: od razu po aktualizacji aplikacji.

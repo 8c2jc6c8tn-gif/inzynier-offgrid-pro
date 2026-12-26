@@ -21,3 +21,4 @@ certificates
 
 # Worker MapLibre GL kopiowany z node_modules przed dev/build (scripts/kopiuj-maplibre-worker.mjs)
 public/maplibre/
+__pycache__/
