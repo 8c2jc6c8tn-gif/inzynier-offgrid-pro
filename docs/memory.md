@@ -295,3 +295,9 @@ Pomiar: Playwright z `devices['iPhone 13']` (`pointer: coarse`), dla każdej tra
 ## Notatka o Eurokodzie 7 wniesiona do main (26.12.2026, wersja 4.0.2)
 
 Pułapka z archiwizacji listy zamknięta decyzją właściciela: `docs/zrodla/norma-PN-EN-1997-1-eurokod-7/00-INDEKS.md` (commit 85ff024c z gałęzi `claude/ec7-zrodlo`) wniesiona do `main` bez zmiany treści, z dopiskiem z 26.12.2026 o stanie kodu po 3.40.0 i decyzji D100. Wpis „Przesuw stelaża wg Eurokodu 7” na liście oraz komentarz w `lib/core/modules/pv/eurokod-7/przesuw.ts` wskazują teraz istniejący plik. **Lekcja:** wpis na liście „✅ … notatka w `docs/zrodla/…`” nie dowodzi, że plik jest w `main` — gałąź z notatką mogła nie zostać scalona; przy archiwizacji sprawdzaj istnienie ścieżek na `origin/main`. Gałąź `claude/ec7-zrodlo` zostaje do usunięcia przez właściciela (sesja nie może kasować gałęzi zdalnych).
+
+## Porównanie `docs/standards/` ze źródłem (26.12.2026, wersja 4.1.1, docs)
+
+- **Wynik:** `diff -rq` źródła (`new-app-standards`, main `b39cf33` z 10.12.2026) i `docs/standards/` = brak różnic; GOD BOOK v2_63 i `PROMPT_STARTOWY.md` identyczne (`cmp`); w `AKTUALIZACJE.md` nie ma wierszy nowszych niż 10.12.2026, więc nic do nadpisania.
+- **Sprostowanie liczby:** wpis „Synchronizacja ze standardem — Y.6/Y.9 (24.12.2026)” pisze „wszystkie 22 pliki `docs/standards/`”; poprawnie jest **23 pliki** (`00-INDEKS.md` + 22 rozdziały 00–21). Wpis zostaje bez zmian (nie przepisuję historii).
+- **Poprawiony drift (Y.2):** `01_Zasady_Pracy_i_Konwencje.md` §6 miał „≤7 dni” dla cyklu Y.6 (odpis sprzed 16.09.2026); teraz opisuje cykl adaptacyjny 12→48 h (D24). Reszta stanu cyklu bez zmian: `interwał_h` i licznik z wpisu z 24.12.2026.

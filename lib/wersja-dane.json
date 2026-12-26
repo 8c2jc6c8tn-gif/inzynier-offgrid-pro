@@ -1,6 +1,29 @@
 {
- "version": "4.1.0",
+ "version": "4.1.1",
  "releases": [
+  {
+   "version": "4.1.1",
+   "date": "2026-12-26",
+   "points": [
+    {
+     "pl": {
+      "co": "Poprawiony opis zasad pracy nad aplikacją: sprawdzanie zgodności ze wspólnym standardem opisuje teraz właściwy, zmienny rytm zamiast starego „raz na 7 dni”.",
+      "wplyw": "Dokumentacja jest spójna z regułą, według której naprawdę pracujemy; liczby w wynikach się nie zmieniają.",
+      "kiedy": "od razu po aktualizacji, dotyczy tylko dokumentów, nie działania kalkulatorów."
+     },
+     "en": {
+      "co": "Corrected the working rules of the app: checking compliance with the shared standard is now described with the real, variable rhythm instead of the old \"once every 7 days\".",
+      "wplyw": "The documentation matches the rule we actually follow; numbers in results do not change.",
+      "kiedy": "right after the update, affects documents only, not how the calculators work."
+     },
+     "ru": {
+      "co": "Исправлено описание правил работы над приложением: проверка соответствия общему стандарту теперь описана с реальным переменным ритмом вместо старого «раз в 7 дней».",
+      "wplyw": "Документация совпадает с правилом, по которому мы действительно работаем; числа в результатах не меняются.",
+      "kiedy": "сразу после обновления, касается только документов, а не работы калькуляторов."
+     }
+    }
+   ]
+  },
   {
    "version": "4.1.0",
    "date": "2026-12-26",

@@ -7,6 +7,9 @@ Fixes have no limit (`1.0.9` → `1.0.10`); raising a higher number resets the l
 Every point has the form "What changed. Impact: … When: …" and is added with `tools/wersja.py`.
 Every change has three descriptions: Polish (`CHANGELOG.md`), English (this file) and Russian (`CHANGELOG.ru.md`), with the same numbers and the same number of points.
 
+## 4.1.1 — 2026-12-26
+- Corrected the working rules of the app: checking compliance with the shared standard is now described with the real, variable rhythm instead of the old "once every 7 days". Impact: The documentation matches the rule we actually follow; numbers in results do not change. When: right after the update, affects documents only, not how the calculators work.
+
 ## 4.1.0 — 2026-12-26
 - The "What's new" list is now in Polish, English and Russian, matching the app language. Impact: Everyone can read what changed in their own language. When: right after the app is updated.
 - The version number now grows more calmly: after 4.0.0 new features give 4.1.0, 4.2.0 and so on, and the first number only grows after 4.9 or for a big novelty. Impact: The number shows the size of a change better and no longer jumps with every feature. When: right after the app is updated.

@@ -7,6 +7,9 @@ Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby z
 Każdy punkt ma postać „Co doszło. Wpływ: … Kiedy: …” i dodaje się go przez `tools/wersja.py`.
 Każda zmiana ma trzy opisy: polski (ten plik), angielski (`CHANGELOG.en.md`) i rosyjski (`CHANGELOG.ru.md`), z tymi samymi numerami i taką samą liczbą punktów.
 
+## 4.1.1 — 2026-12-26
+- Poprawiony opis zasad pracy nad aplikacją: sprawdzanie zgodności ze wspólnym standardem opisuje teraz właściwy, zmienny rytm zamiast starego „raz na 7 dni”. Wpływ: Dokumentacja jest spójna z regułą, według której naprawdę pracujemy; liczby w wynikach się nie zmieniają. Kiedy: od razu po aktualizacji, dotyczy tylko dokumentów, nie działania kalkulatorów.
+
 ## 4.1.0 — 2026-12-26
 - Lista „Co nowego” jest teraz po polsku, angielsku i rosyjsku, zgodnie z językiem aplikacji. Wpływ: Każdy może przeczytać, co się zmieniło, we własnym języku. Kiedy: od razu po aktualizacji aplikacji.
 - Numer wersji rośnie spokojniej: po 4.0.0 nowe funkcje dają 4.1.0, 4.2.0 i dalej, a pierwsza liczba rośnie dopiero po 4.9 albo przy dużej nowości. Wpływ: Numer lepiej pokazuje wielkość zmiany i nie skacze co każdą funkcję. Kiedy: od razu po aktualizacji aplikacji.
