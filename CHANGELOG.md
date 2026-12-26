@@ -6,6 +6,9 @@ Zasada numeru `A.B.C` (Semantic Versioning, semver.org): **C** to poprawki błę
 Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby zeruje niższe (`1.4.12` → `1.5.0`).
 Każdy punkt ma postać „Co doszło. Wpływ: … Kiedy: …” i dodaje się go przez `tools/wersja.py`.
 
+## 4.0.2 — 2026-12-26
+- Poprawiony opis zasad pracy nad aplikacją: sprawdzanie zgodności ze wspólnym standardem opisuje teraz właściwy, zmienny rytm zamiast starego „raz na 7 dni”. Wpływ: Dokumentacja jest spójna z regułą, według której naprawdę pracujemy; liczby w wynikach się nie zmieniają. Kiedy: od razu po aktualizacji, dotyczy tylko dokumentów, nie działania kalkulatorów.
+
 ## 4.0.1 — 2026-12-26
 - Lista zadań projektu została uporządkowana: zakończone wpisy trafiły do archiwum, a w liście zostały tylko otwarte sprawy i najnowsze zmiany. Wpływ: Działanie aplikacji i wyniki obliczeń bez zmian; szybciej wczytuje się lista przy starcie pracy nad projektem. Kiedy: bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu.
 

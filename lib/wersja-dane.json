@@ -1,6 +1,13 @@
 {
- "version": "4.0.1",
+ "version": "4.0.2",
  "releases": [
+  {
+   "version": "4.0.2",
+   "date": "2026-12-26",
+   "points": [
+    "Poprawiony opis zasad pracy nad aplikacją: sprawdzanie zgodności ze wspólnym standardem opisuje teraz właściwy, zmienny rytm zamiast starego „raz na 7 dni”. Wpływ: Dokumentacja jest spójna z regułą, według której naprawdę pracujemy; liczby w wynikach się nie zmieniają. Kiedy: od razu po aktualizacji, dotyczy tylko dokumentów, nie działania kalkulatorów."
+   ]
+  },
   {
    "version": "4.0.1",
    "date": "2026-12-26",
