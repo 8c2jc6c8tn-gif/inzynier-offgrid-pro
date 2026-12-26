@@ -48,6 +48,7 @@ jobs:
       - run: pnpm check:pomoc-guard
       - run: pnpm check:ai-tools-guard
       - run: pnpm check:stopy-guard
+      - run: pnpm check:diagnostyka-guard
       - run: pnpm test
       - run: pnpm build
 

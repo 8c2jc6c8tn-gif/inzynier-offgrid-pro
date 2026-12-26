@@ -1,6 +1,6 @@
 {
   "name": "my-project",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "private": true,
   "packageManager": "pnpm@10.33.0",
   "scripts": {
@@ -24,6 +24,8 @@
     "test:e2e": "node --test --test-concurrency=1 \"e2e/*.test.mjs\"",
     "audit:gate": "node scripts/audit-gate.mjs",
     "audit:n1": "node scripts/audit-n1-rejestr.mjs",
+    "diagnostyka:napraw": "node scripts/generuj-katalog-ekranow.mjs --write",
+    "check:diagnostyka-guard": "node scripts/generuj-katalog-ekranow.mjs && node --test docs/przyklady/diagnostyka/sprawdz-raport.test.mjs",
     "rejestr:licz": "node scripts/policz-rejestr.mjs"
   },
   "dependencies": {
@@ -60,6 +62,7 @@
     "axe-core": "4.14.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.5",
+    "fake-indexeddb": "^6.2.9",
     "jsdom": "^30.0.1",
     "playwright": "^1.63.0",
     "postcss": "^8.5.28",

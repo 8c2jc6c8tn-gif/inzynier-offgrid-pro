@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import { Caveat, Inter, JetBrains_Mono, Lato, Roboto, Source_Sans_3, Source_Serif_4 } from 'next/font/google'
 import { AsystentAi } from '@/components/asystent-ai'
+import { DiagnostykaStart } from '@/components/diagnostyka/diagnostyka-start'
 import { BazaWersjaListener } from '@/components/pwa/baza-wersja-listener'
 import { Powiadomienia } from '@/components/pwa/powiadomienia'
 import { PasekProjektu } from '@/components/projekt/pasek-projektu'
@@ -204,6 +205,7 @@ export default async function RootLayout({
           <BazaWersjaListener />
           {/* Service worker (D59): registers itself in production only and offers updates as a toast. */}
           <SwRejestracja />
+          <DiagnostykaStart />
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </LanguageProvider>
       </body>

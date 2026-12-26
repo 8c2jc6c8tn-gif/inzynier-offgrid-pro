@@ -1,6 +1,29 @@
 {
- "version": "4.1.1",
+ "version": "4.2.0",
  "releases": [
+  {
+   "version": "4.2.0",
+   "date": "2026-12-26",
+   "points": [
+    {
+     "pl": {
+      "co": "Aplikacja zapisuje na urządzeniu krótką historię technicznych zdarzeń i po prawdziwym błędzie tworzy raport techniczny, bez żadnych danych osobowych; do tego powstał plan wysyłki raportów na serwer.",
+      "wplyw": "raport leży tylko na urządzeniu, nic nie jest jeszcze wysyłane, a ekrany i liczby w wynikach się nie zmieniają.",
+      "kiedy": "od razu po aktualizacji aplikacji, gdy wystąpi błąd."
+     },
+     "en": {
+      "co": "The app keeps a short technical history on the device and, after a real error, creates a technical report with no personal data; a plan for sending reports to a server is added too.",
+      "wplyw": "The report stays on the device only and nothing is sent yet; screens and numbers in results do not change.",
+      "kiedy": "right after the app update, when an error occurs."
+     },
+     "ru": {
+      "co": "Приложение хранит на устройстве короткую техническую историю и после настоящей ошибки создаёт технический отчёт без личных данных; также добавлен план отправки отчётов на сервер.",
+      "wplyw": "Отчёт остаётся только на устройстве, пока ничего не отправляется; экраны и числа в результатах не меняются.",
+      "kiedy": "сразу после обновления приложения, когда возникает ошибка."
+     }
+    }
+   ]
+  },
   {
    "version": "4.1.1",
    "date": "2026-12-26",

@@ -1,0 +1,9 @@
+{
+  "$comment": "Katalog SYNTETYCZNEJ aplikacji przykładowej (standard 21.3). Każdy projekt prowadzi własny katalog: zamknięta lista stałych identyfikatorów. Nowy identyfikator = zmiana w repo projektu z przeglądem, nigdy wartość tworzona w czasie działania.",
+  "appId": "przyklad-kalkulator",
+  "screens": ["start", "kalkulator.strop", "ustawienia", "wydruk.podglad", "odzyskanie-pracy"],
+  "actions": ["oblicz.strop", "zapisz.projekt", "drukuj.raport", "eksportuj.plik"],
+  "endpoints": ["api.normy.lista", "api.projekty.zapisz", "api.diagnostyka.raport"],
+  "prints": ["raport.strop"],
+  "errorCodes": ["kernel.nieoczekiwany-stan", "storage.quota-exceeded", "net.timeout", "print.render-failed", "app.niezlapany-wyjatek"]
+}

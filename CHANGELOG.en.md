@@ -7,6 +7,9 @@ Fixes have no limit (`1.0.9` → `1.0.10`); raising a higher number resets the l
 Every point has the form "What changed. Impact: … When: …" and is added with `tools/wersja.py`.
 Every change has three descriptions: Polish (`CHANGELOG.md`), English (this file) and Russian (`CHANGELOG.ru.md`), with the same numbers and the same number of points.
 
+## 4.2.0 — 2026-12-26
+- The app keeps a short technical history on the device and, after a real error, creates a technical report with no personal data; a plan for sending reports to a server is added too. Impact: The report stays on the device only and nothing is sent yet; screens and numbers in results do not change. When: right after the app update, when an error occurs.
+
 ## 4.1.1 — 2026-12-26
 - Corrected the working rules of the app: checking compliance with the shared standard is now described with the real, variable rhythm instead of the old "once every 7 days". Impact: The documentation matches the rule we actually follow; numbers in results do not change. When: right after the update, affects documents only, not how the calculators work.
 

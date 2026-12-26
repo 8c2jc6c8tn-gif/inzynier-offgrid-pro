@@ -1,0 +1,64 @@
+{
+  "$comment": "Rejestr dozwolonych zdarzeń historii diagnostycznej i ich pól (standard 21.3), wersja 1. Zamknięta lista: zdarzenie spoza rejestru nie jest zapisywane lokalnie ani wysyłane. Testy sprawdzają zgodność rejestru ze schematem raport-bledu.v1.schema.json. Zmiana rejestru = nowa wersja schematu.",
+  "wersja": 1,
+  "polaWspolne": {
+    "seq": "numer kolejny zdarzenia w sesji, rosnący",
+    "tMs": "czas względny w ms od chwili błędu (0 = błąd, ujemne = wcześniej), okno 15 minut",
+    "type": "typ zdarzenia z tej listy"
+  },
+  "zdarzenia": {
+    "screen.open": {
+      "opis": "Otwarcie ekranu.",
+      "pola": { "screenId": "stały identyfikator ekranu z katalogu projektu (screens)" }
+    },
+    "action.start": {
+      "opis": "Rozpoczęcie czynności użytkownika, np. obliczenia lub zapisu.",
+      "pola": { "actionId": "stały identyfikator czynności z katalogu (actions)" }
+    },
+    "action.end": {
+      "opis": "Zakończenie czynności.",
+      "pola": { "actionId": "jak wyżej", "outcome": "success | cancelled" }
+    },
+    "action.error": {
+      "opis": "Błąd czynności.",
+      "pola": { "actionId": "jak wyżej", "errorCode": "stały kod błędu z katalogu (errorCodes); nigdy error.message" }
+    },
+    "network.change": {
+      "opis": "Zmiana stanu online/offline.",
+      "pola": { "online": "true | false" }
+    },
+    "request.result": {
+      "opis": "Wynik żądania sieciowego aplikacji.",
+      "pola": {
+        "endpointId": "stała nazwa endpointu z katalogu (endpoints); nigdy URL, ścieżka z parametrami ani query",
+        "httpStatus": "status HTTP 100–599; 0 = brak odpowiedzi",
+        "durationMs": "czas trwania w ms, 0–600000"
+      }
+    },
+    "print.start": {
+      "opis": "Rozpoczęcie generowania wydruku. Bez treści wydruku i bez nazwy pliku.",
+      "pola": { "printId": "stały identyfikator rodzaju wydruku z katalogu (prints)" }
+    },
+    "print.error": {
+      "opis": "Błąd generowania wydruku. Bez treści.",
+      "pola": { "printId": "jak wyżej", "errorCode": "stały kod błędu z katalogu (errorCodes)" }
+    },
+    "app.versions": {
+      "opis": "Wersja aplikacji i Service Workera (przy starcie sesji i po aktualizacji).",
+      "pola": { "appVersion": "wersja semver aplikacji", "swVersion": "identyfikator wersji Service Workera | none | unknown" }
+    }
+  },
+  "nigdyNieRejestrowane": [
+    "imię, nazwisko, e-mail i inne dane osobowe",
+    "wartości formularzy, wyniki obliczeń, zawartość projektów",
+    "dokumenty, zdjęcia, pliki, nazwy plików użytkownika, zawartość wydruków",
+    "hasła, tokeny, cookies, nagłówki autoryzacji",
+    "treści żądań i odpowiedzi",
+    "pełne URL, query string, fragmenty",
+    "zrzuty i nagrania ekranu",
+    "lokalizacja, numery seryjne, trwałe identyfikatory urządzenia, identyfikator konta i instalacji",
+    "historia przeglądania i działania w innych aplikacjach",
+    "surowe error.message, pełny User-Agent, dokładny model urządzenia",
+    "automatycznie przechwycona konsola, DOM, stan aplikacji, klikana treść, ruch sieciowy"
+  ]
+}
