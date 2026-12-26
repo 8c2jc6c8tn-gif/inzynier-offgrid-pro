@@ -1,6 +1,6 @@
 # Rejestr decyzji — Inżynier Offgrid Pro
 
-**Wersja:** 1.89 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 24.12.2026 | **Status:** Stabilny (rosnący)
+**Wersja:** 1.90 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 24.12.2026 | **Status:** Stabilny (rosnący)
 **Powiązane dokumenty:** `00_Biblia.md`, `docs/memory.md`, `USTALENIA.md` (historyczny, Część II)
 
 TL;DR: D1, D2, D3… — decyzje **strategiczne/fundamentalne** (blokujące wiele innych rzeczy naraz, Krok 4 GOD BOOK), ponumerowane, nigdy nie kasowane, tylko unieważniane jawnie (F.5). **Nie duplikuje `docs/memory.md`**: tam żyje pełna, szczegółowa historia każdej sesji (setki drobnych decyzji implementacyjnych per ekran) — tu tylko decyzje, które zmieniły kierunek/regułę obowiązującą cały projekt. Gdy wpis niżej odsyła do `docs/memory.md`, tam jest pełne uzasadnienie i przykłady.
@@ -469,6 +469,8 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 
 **D113 (24.12.2026) — Naprawy po audycie Y.11 (B1–B5) i limity asystenta AI.** Koszt cofnięcia: niski. Właściciel na przedstawione opcje (naprawa teraz albo przy Supabase; limit 30 albo 10 pytań na godzinę) odpowiedział „Kontynuuj” — przyjęte jako zgoda na rekomendacje, do korekty na jego życzenie: naprawa teraz, 30 pytań na godzinę z adresu, 200 na dobę w całej aplikacji, osobno od odczytu kart (`lib/ai/limit-asystenta.ts`). Limit 2000 znaków pytania to wartość techniczna przyjęta przez AI. Kontrola pochodzenia `/api/*` porównuje `Origin` z hostem (ta sama zasada co wbudowana w akcje serwerowe Next.js); jawny token CSRF z 18.5 dojdzie razem z kontami. Wersja programu 3.63.3.
 
+**D114 (24.12.2026) — Diagnostyka awarii (standard 21) od razu w pełnym zakresie, baza raportów na własnym serwerze VPS.** Koszt cofnięcia: średni (magazyn za interfejsem; przeprowadzka to przeniesienie danych i ustawień). Decyzja właściciela: „Wybieram B” (całość z automatyczną wysyłką zamiast samej części w aplikacji) i „Mamy już działający serwer vps”. Dotyczy tylko raportów błędów; konta i logowanie na własnym serwerze nie są rozstrzygnięte. Otwarte: dane o serwerze, miejsce działania aplikacji, kopie zapasowe, odbiorca alertów, właściciel procesu. Szczegóły i kolejność prac: `docs/przekazanie-diagnostyka-awarii.md`.
+
 ## Założenia robocze (F.7 GOD BOOK)
 
 **Z1 (04.09.2026) — przyjęto:** ID modułów (H.2 GOD BOOK, M#) odpowiadają wprost numeracji "Moduł N" już używanej w całym projekcie (1–13), nie nowej, niezależnej numeracji. **Powód:** ta numeracja jest już stabilna, używana w kodzie, dokumentacji i UI od 29.08.2026 — wprowadzenie równoległej numeracji M# byłoby duplikatem, nie nowym bytem. **Na czym się opiera:** cała struktura `docs/rejestr-pokrycia.md`, `lib/pulpit/registry.ts`, `docs/pulpit-i-nawigacja.md`.
@@ -573,3 +575,4 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 | 23.12.2026 | Dodano D111 (prąd zwarciowy baterii z napięcia pełnego naładowania, nowa liczba projektu) — odpowiedź właściciela na karcie. Wersja 1.86→1.87. |
 | 24.12.2026 | Dodano D112 (narzut na kursie zawsze podnosi kwotę) — odpowiedź właściciela. Wersja 1.87→1.88. |
 | 24.12.2026 | Dodano D113 (naprawy po audycie Y.11, limity asystenta AI). Wersja 1.88→1.89. |
+| 24.12.2026 | Dodano D114 (diagnostyka awarii w pełnym zakresie, baza na własnym VPS). Wersja 1.89→1.90. |

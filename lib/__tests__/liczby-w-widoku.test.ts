@@ -2,7 +2,8 @@
 /**
  * Standard 17.13 (pkt 3): liczby i daty na ekranie idą za językiem interfejsu, a nie za stałym locale.
  * Skan źródeł po drzewie składni (nie wyrażeniem regularnym):
- *  1. `toLocale(Date|Time)?String("…")` i `Intl.(Number|DateTime)Format("…")` z literałem locale są zabronione
+ *  1. `toLocale(Date|Time)?String("…")` z literałem locale oraz `toLocale…String()` bez argumentu (locale przeglądarki,
+ *     nie języka UI) i `Intl.(Number|DateTime)Format("…")` z literałem są zabronione
  *     w `app/`, `components/` i `lib/` (wyjątki: moduł formatujący `lib/i18n/liczby.ts` i jawna lista niżej);
  *  2. `x.toFixed(n)` wypisane wprost jako treść JSX (dziecko elementu) są zabronione — w polskim interfejsie
  *     dawały „12.5 W” zamiast „12,5 W”; używaj `fx(x, n)` z `useFormaty()`. `toFixed` w parametrach `t()`,
@@ -59,6 +60,8 @@ describe("liczby i daty zgodnie z językiem interfejsu (17.13)", () => {
         if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && TOLOCALE.has(n.expression.name.text)) {
           const a = n.arguments[0]
           if (a && ts.isStringLiteralLike(a)) naruszenia.push(`${pozycja(sf, n)} ${n.expression.name.text}("${a.text}")`)
+          // Bez argumentu = locale przeglądarki, nie języka interfejsu (znacznik czasu po polsku w EN i odwrotnie).
+          if (!a) naruszenia.push(`${pozycja(sf, n)} ${n.expression.name.text}() bez locale`)
         }
         if (ts.isNewExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.expression.getText(sf) === "Intl" && INTL.has(n.expression.name.text)) {
           const a = n.arguments?.[0]

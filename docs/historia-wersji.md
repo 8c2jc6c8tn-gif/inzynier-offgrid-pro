@@ -2,11 +2,52 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
-## [3.63.5] — 24.12.2026
+## [3.64.5] — 24.12.2026
 
 Interfejs na telefonie, trzecia partia. (1) **Nagłówek pulpitu** na telefonie (poniżej 640 px) zajmuje 82 px zamiast 190: nazwa programu i jeden rząd ikon (lokalizacja, tryb Live, perspektywy, ustawienia, dzwonek, motyw); podpisy ikon zostają dla czytników ekranu i w podpowiedziach, a nazwa projektu jest w karcie „Mój projekt” tuż pod spodem (na szerszych ekranach nagłówek bez zmian). Karta projektu i odstępy pulpitu są niższe; pierwszy rząd kafli zaczyna się o ok. 190 px wyżej. (2) **Cele dotyku 44 px** na ekranie dotykowym (`pointer: coarse`) w całej aplikacji, wg pomiaru w emulacji iPhone’a 13 na ok. 320 ekranach: wszystkie rozmiary przycisku `Button` (też szerokość), okruszki nad ekranami (były 28 px), linki „zobacz też” i „→” pod wynikami, pola w tabelach i formularzach (były 32–40 px), podsumowania rozwijanych sekcji, zaznaczanie grup kolorów w Ustawieniach, pole wyboru w `PoleCheckbox`. Strażnik w `lib/__tests__/cele-dotyku.test.tsx` pilnuje, żeby nowe pole z `min-h-8/9/10` miało też minimum dla dotyku. Pominięte celowo: moduły pogodowe, pliki zmieniane w otwartych PR #372 i #373, linki w środku zdania (wyjątek WCAG 2.5.8) i przyciski mapy (biblioteka MapLibre).
 
 Wpływ na liczby: brak. Zmiany tylko w wyglądzie i układzie na telefonie.
+
+## [3.64.4] — 25.12.2026
+
+Limit czasu jednego testu: 60 s zamiast domyślnych 5 s (`testTimeout` w `vitest.config.mts`). Nexus uruchamia `pnpm test` z limitem 2 procesorów i tam test `liczby-w-widoku` przekraczał 5 s, więc nowa wersja nie weszłaby na serwer. Treść testów bez zmian. Przy limicie 2 procesorów przeszły wszystkie (4426, ok. 11 min; limit Nexusa to 20 min).
+
+Wpływ na liczby: brak.
+
+## [3.64.3] — 24.12.2026
+
+`nexus.json`: przed każdą nową wersją Nexus (od 1.60.0) uruchamia `pnpm test` na osobnej kopii bez internetu, haseł i bazy; bez wyniku pozytywnego wersja nie wchodzi. Po podmianie adres `/` musi odpowiedzieć 200, inaczej serwer wraca do poprzedniej wersji. Testy muszą więc działać bez internetu i ustawień. Plik celowo nie opisuje budowania ani startu: te dane dla tego projektu trzyma Nexus. Sprawdzone lokalnie w piaskownicy systemd Nexusa (limit 2 GB, bez internetu), nie na serwerze.
+
+Wpływ na liczby: brak.
+
+## [3.64.2] — 24.12.2026
+
+Archiwizacja `docs/memory.md` (GOD BOOK W.7, standard 14.6): 171 sekcji z okresu 25.09–26.11.2026 przeniesionych 1:1 do `docs/memory-archiwum/09…15`, plik aktywny zmniejszony z 431 KB do ok. 61 KB, do Skrótu aktywnego dopisany punkt 10 (pułapki i zasady z archiwizowanego okresu), `INDEKS.md` z listą numerów D# per plik. Dowód bezstratności: rekonstrukcja identyczna co do bajta z oryginałem. Tylko dokumentacja, kod bez zmian.
+
+Wpływ na liczby: brak.
+
+## [3.64.1] — 24.12.2026
+
+Data i godzina zgodnie z językiem interfejsu (standard 17.13). Cztery miejsca wypisywały znacznik czasu przez `toLocaleString()` albo `toLocaleTimeString()` bez podanego locale, więc format szedł za ustawieniami przeglądarki, a nie za językiem aplikacji: „Pobrano” przy kursach walut (`waluta-wybor`), czas zdarzeń w historii (`historia-zdarzen`) oraz czas próbki i alarmu w „Pomiarach na żywo”. Dodane `formatujDateICzas` i `formatujCzas` w `lib/i18n/liczby.ts` oraz hak `useFormatCzasu()`; test `liczby-w-widoku` zabrania teraz także wywołań `toLocale…String()` bez locale. Przy okazji usunięty jednorazowy skrypt `scripts/migracja-i18n-ui.mjs` (lista zapadkowa tekstów interfejsu jest pusta) i zweryfikowana z kodem lista zadań (14 wpisów oznaczonych jako zrobione).
+
+Wpływ na liczby: brak. Zmienia się tylko zapis daty i godziny (np. „18.10.2026, 14:05:09” w polskim, „18/10/2026, 14:05:09” w angielskim interfejsie).
+
+## [3.64.0] — 24.12.2026
+
+Nowy ekran **„Twój system w 10 minut” (kreator)** — jedna ścieżka od zużycia do wstępnego doboru całego układu, z jedną stroną werdyktu (analiza rynkowa 04.11.2026, poz. 2). Cztery kroki (zużycie, magazyn, panele PV, instalacja) i krok „Werdykt”: pojemność magazynu (znamionowa i w Ah), napięcie układu, moc falownika, bezpiecznik DC z rozłącznikiem, liczba paneli i moc PV, nadwyżka PV i czas doładowania po dobach autonomii, przekrój kabla DC ze spadkiem napięcia. Kreator **nie ma własnej fizyki** — łączy istniejące silniki („Dobór pojemności”, „Dobór mocy falownika”, „Napięcie systemowe”, „Dobór bezpiecznika i rozłącznika”, „Dobór przekroju kabla”); kabel liczony na prąd najmniejszego bezpiecznika. Zużycie i moc szczytowa można wstawić z listy odbiorników; wyniki trafiają do projektu (pojemność znamionowa, napięcie, falownik, panele, moc PV, przekrój). Strona werdyktu ma druk (PDF z przeglądarki). Uzysk PV (kWh/kWp na dobę miesiąca projektowego) wpisuje użytkownik — kreator nie zgaduje go bez danych pogodowych. Narzędzie AI `policz_twoj_system`. Wyeksportowano funkcję `rekomendujNapiecieV` z silnika „Napięcie systemowe” (ta sama reguła progów 1000/3000 W).
+
+Wpływ na liczby: żaden istniejący ekran nie zmienia wyniku (wyeksportowanie `rekomendujNapiecieV` bez zmiany zachowania). Nowy silnik `kreator/twoj-system` 1.0.0. Przy prądzie DC powyżej ok. 150 A tabela kabli (do 35 mm² Cu) nie ma przekroju — kreator pokazuje wtedy podpowiedź wyższego napięcia zamiast liczby.
+
+## [3.63.6] — 24.12.2026
+
+Przegląd dostępności całej aplikacji (automatyczny audyt axe-core 4.14 na 310 trasach, telefon 390 px, motyw jasny i ciemny; przed poprawkami 26 uwag w jasnym motywie, po poprawkach 0 na ekranach użytkownika i 0 w ciemnym). Poprawione: (1) **kontrast wzoru pod wynikiem** (`opacity-70` dawało 3,4–4,4:1, teraz `opacity-85`, powyżej 4,5:1) na ok. 20 ekranach; (2) **kolor „destructive”** (przycisk usuwania konta i ostrzeżenia) ciemniejszy w motywie jasnym, kontrast 4,0 → ok. 4,7:1; (3) **czerwony tekst twardego stopu w motywie ciemnym** („Obwód pre-charge”, „Przechowywanie i recykling ołowiu”) używa tokenu tekstowego zamiast koloru obramowania; (4) **hover przycisku-linku**: rozjaśnianie (kontrast 3,45:1) zastąpione przyciemnieniem; (5) **ikona dzwonka bez powiadomień** dostała rolę `img` (aria-label na samym `span` był niedozwolony); (6) **przewijana tabela porównawcza** jest dostępna z klawiatury (fokus + pierścień).
+
+Wpływ na liczby: brak, zmiany tylko w wyglądzie i atrybutach dostępności. Zmiana barw: przycisk „Usuń konto” i niektóre ostrzeżenia czerwone są o ton ciemniejsze w motywie jasnym.
+## [3.63.5] — 24.12.2026
+
+Tylko dokumentacja: decyzja D114 (raporty błędów w pełnym zakresie, baza na własnym serwerze VPS) i przekazanie prac kolejnej sesji w `docs/przekazanie-diagnostyka-awarii.md`. W działaniu aplikacji nic się nie zmienia; diagnostyka nie jest jeszcze wdrożona.
+
+Wpływ na liczby: brak.
 
 ## [3.63.4] — 24.12.2026
 

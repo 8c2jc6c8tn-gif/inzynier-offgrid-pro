@@ -1368,3 +1368,24 @@ Status: 🔎 nowe
 Dlaczego warto zgłosić do new-app-standards: szkielet i zero-waste mają ten sam układ (hak formatujący + `t()` z parametrami), więc ta sama pułapka z liczeniem grepem; gotowy test (ok. 100 linii, zależność: `typescript`) można dołączyć do `docs/przyklady/i18n/` jako przykład referencyjny.
 
 Status: 🔎 nowe
+
+
+## [24.12.2026] 17.13 pkt 3: wywołanie `toLocale…String()` bez argumentu też łamie regułę; test powinien to zabraniać, nie tylko literał locale
+
+**Problem:** reguła 17.13 zabrania stałego locale (`toLocaleString("pl-PL")`), a test-strażnik tego projektu pilnował wyłącznie literałów. Wywołanie bez argumentu (`new Date(ms).toLocaleString()`, `toLocaleTimeString()`) przechodziło, choć używa locale przeglądarki: w interfejsie angielskim na polskiej przeglądarce data była po polsku i odwrotnie. Znalazły to dopiero ręczne przejście listy zadań z kodem (4 miejsca: kursy walut, historia zdarzeń, pomiary na żywo).
+**Rozwiązanie:** w teście na drzewie składni dodać gałąź `if (!n.arguments[0])` dla `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` (wyjątek tylko moduł formatujący); formattery `formatujDateICzas` i `formatujCzas` obok `formatujDate` oraz hak zwracający je związane z językiem UI.
+Dlaczego warto zgłosić do new-app-standards: każda aplikacja rodziny z wielojęzycznym UI ma ten sam test i ten sam wyłom; poprawka to dwie linie w teście przykładowym (`docs/przyklady/i18n/`) i jedno zdanie w 17.13 pkt 3 („także bez argumentu”).
+
+## [24.12.2026] W.7: wyzwalacz „plik powyżej ok. 150 KB” nie odpala sam — `memory.md` urósł do 431 KB w 11 tygodni, mimo że reguła i procedura istniały
+
+**Problem:** W.7 podaje wyzwalacz (plik aktywny powyżej orientacyjnie 150 KB albo pełny audyt Y.9), ale nic go nie sprawdza. W tym projekcie pierwszy przebieg (02.10.2026) zapowiedział następny „ok. 09.10.2026”, a kolejny odbył się dopiero 24.12.2026, przy 431 KB (3 razy powyżej progu); przez ten czas każda sesja czytała Skrót sprzed trzech miesięcy i nowe pułapki (np. `stopy-guard-wyjatki.json` a kody z prefiksem modułu, powtarzana kilkakrotnie) wracały jako „nowe odkrycia”. Dodatkowo: zapowiedziana data następnego przebiegu w dzienniku archiwizacji to plan bez właściciela, nie wyzwalacz.
+**Rozwiązanie (pomysł):** (1) test albo krok startowy sesji (Część Y.4 / „Zanim zaczniesz”) mierzy rozmiar trzech plików roboczych i przy przekroczeniu orientacyjnego progu wypisuje jawny komunikat „plik X ma N KB, W.7 wymaga przebiegu”; nie jako twarda bramka CI, tylko sygnał dla sesji i właściciela. (2) W.7 pkt 3: dopisać, że kryterium NAJPÓŹNIEJSZEJ daty da się policzyć skryptem (regex dat po całej treści sekcji) — tu 171 z 182 sekcji zakwalifikowało się automatycznie, a sekcję starszą z dopiskiem z ostatnich 7 dni skrypt słusznie zostawił w pliku aktywnym. (3) Dowód bezstratności wygodnie robić podwójnie: multizbiór linii oraz rekonstrukcja przez wstawienie sekcji na pierwotne pozycje — drugi dowód łapie przestawienie kolejności, którego multizbiór nie widzi.
+**Uwaga:** jedna z sekcji miała ok. 50 KB (wpis dopisywany przez miesiąc pod jednym nagłówkiem), więc plik archiwum wyszedł powyżej zalecanych 40–75 KB; cięcie tylko na granicach sekcji (1:1) wygrywa z rozmiarem pliku. Zasada „jeden temat — jedna sekcja z datą w nagłówku” ułatwiłaby następne przebiegi.
+Dlaczego warto zgłosić do new-app-standards: ten sam mechanizm (append-only + próg bez wyzwalacza) dotyczy każdego projektu rodziny; krok „zmierz rozmiar na starcie” kosztuje kilka linii.
+
+Status: 🔎 nowe
+
+[25.12.2026] KATEGORIA: testy / wdrożenie — PUŁAPKA — Limit czasu testu dobieraj do serwera, nie do komputera programisty
+Szczegóły: Nexus uruchamia testy projektu przed wdrożeniem z limitem 2 procesorów. W Szkieletowym i Offgrid po jednym teście przeglądającym dużą siatkę lub wszystkie pliki źródłowe przekroczyło tam domyślne 5 s Vitest, choć lokalnie przechodziło. Pomogło `testTimeout: 60_000` w konfiguracji, bez zmiany asercji.
+Dlaczego warto zgłosić do new-app-standards: ten sam domyślny limit ma każda aplikacja rodziny z Vitest, a błąd wychodzi dopiero przy wdrożeniu.
+Status: 🔎 nowe
