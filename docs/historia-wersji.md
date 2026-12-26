@@ -8,6 +8,9 @@ Interfejs na telefonie, trzecia partia. (1) **Nagłówek pulpitu** na telefonie 
 
 Wpływ na liczby: brak. Zmiany tylko w wyglądzie i układzie na telefonie.
 
+Audyt dostępności w CI. Nowy test `e2e/dostepnosc.test.mjs` (część `pnpm test:e2e`, job „E2E Service Worker”) sprawdza regułami axe-core wszystkie ekrany aplikacji na buildzie produkcyjnym, w motywie jasnym i ciemnym, na telefonie 390 px; każda nowa uwaga wywala test z listą „ekran: reguła (liczba) element”. Pominięta jest tylko strona deweloperska `/wzornik` (pokazuje stan hover przez stałą klasę). `axe-core` 4.14.0 dodany do `devDependencies` (do tej pory tylko zależność pośrednia). Negatywnie sprawdzone: po włączeniu `/wzornik` test pada na znanym kontraście.
+
+Wpływ na liczby: brak, zmiana tylko w testach i zależnościach deweloperskich (aplikacja dla użytkownika bez zmian).
 ## [3.64.5] — 26.12.2026
 
 Domknięcie punktu B12 audytu Y.11 (przebieg 5): usunięte puste listy zapadkowe `scripts/i18n-ui-guard-baseline.json` i `scripts/stopy-guard-baseline.json` razem z obsługą listy w strażnikach `check-i18n-ui-guard` i `check-stopy-guard` (11.9: pusta lista = strażnik w pełni ostry, plik do usunięcia) oraz jednorazowym narzędziem `scripts/migracja-i18n-ui.mjs`, które bez listy nie ma już czego migrować. Strażniki działają tak samo ostro jak przed zmianą (każdy nowy tekst wpisany wprost albo twardy stop bez wpisu w rejestrze dalej zatrzymuje CI). Dopisana kontrola różnicowa przebiegu 5 dla zmian z 3.62.6 i 3.63.3.
