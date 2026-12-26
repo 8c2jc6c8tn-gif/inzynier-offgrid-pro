@@ -53,7 +53,6 @@ export const ru: Record<Klucz, string> = {
   "UI-CN-USTAWIENIA": "← Настройки",
   "UI-CN-TYTUL": "Что нового",
   "UI-CN-OPIS": "История изменений, исправлений и новых функций приложения, сначала новые.",
-  "UI-CN-TYLKO-PL": "Описания изменений ведутся на польском языке.",
   "UI-CN-WERSJA": "Версия {wersja}",
   "UI-UST-O-APLIKACJI": "О приложении",
   "UI-UST-WERSJA-APLIKACJI": "Версия {wersja}",

@@ -1,6 +1,6 @@
 # Rejestr decyzji — Inżynier Offgrid Pro
 
-**Wersja:** 1.91 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 25.12.2026 | **Status:** Stabilny (rosnący)
+**Wersja:** 1.92 | **Filar:** C | **Data utworzenia:** 04.09.2026 | **Ostatnia aktualizacja:** 26.12.2026 | **Status:** Stabilny (rosnący)
 **Powiązane dokumenty:** `00_Biblia.md`, `docs/memory.md`, `USTALENIA.md` (historyczny, Część II)
 
 TL;DR: D1, D2, D3… — decyzje **strategiczne/fundamentalne** (blokujące wiele innych rzeczy naraz, Krok 4 GOD BOOK), ponumerowane, nigdy nie kasowane, tylko unieważniane jawnie (F.5). **Nie duplikuje `docs/memory.md`**: tam żyje pełna, szczegółowa historia każdej sesji (setki drobnych decyzji implementacyjnych per ekran) — tu tylko decyzje, które zmieniły kierunek/regułę obowiązującą cały projekt. Gdy wpis niżej odsyła do `docs/memory.md`, tam jest pełne uzasadnienie i przykłady.
@@ -473,6 +473,8 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 
 **D115 (25.12.2026) — Numer wersji i „Co nowego” jak w Nexusie: plik `VERSION`, `CHANGELOG.md` prostym językiem, polecenie `tools/wersja.py`, widoczne w Ustawieniach.** Koszt cofnięcia: tani (pliki i jeden ekran). Polecenie właściciela („każda jego aplikacja prowadzi wersje tak samo”; numer i historia zmian, poprawek i funkcji dostępne w ustawieniach). Zastępuje zasady podbijania z D82 i plik `docs/historia-wersji.md` (przeniesiony bez zmian do `docs/STARA-LISTA-ZMIAN.md`); numeracja ciągła od 3.64.7. Skutek: ponieważ środkowa liczba jest już większa niż 9, program przy każdej nowej funkcji podnosi pierwszą liczbę (3.64.7 → 4.0.0, potem 5.0.0…); to wprost wynika z reguły właściciela „co dziesiąta funkcja”, więc pierwsza liczba będzie rosła szybko. Test `pnpm test` zaczyna się od `python3 tools/wersja.py sprawdz`, więc serwer testowy Nexusa musi mieć `python3`.
 
+**D116 (26.12.2026) — Numeracja wersji: środkowa liczba liczy się od zera po każdym podniesieniu pierwszej; „Co nowego” w trzech językach.** Koszt cofnięcia: tani (jedna funkcja w `tools/wersja.py`, trzy pliki listy zmian). Dwie odpowiedzi właściciela na kartach. **(1) Numeracja:** po 4.0.0 następne nowe funkcje dają 4.1.0, 4.2.0 … 4.9.x, a pierwsza liczba rośnie dopiero po 4.9.x (5.0.0) albo przy dużej nowości (`duza`); poprawki zostają w trzeciej cyfrze. To **zastępuje fragment skutku z D115** („potem 5.0.0…”): skok 3.64.7 → 4.0.0 był jednorazowy (środkowa liczba była już większa niż 9), a po nim reguła działa tak, jak opisano w „Numer wersji” w `CLAUDE.md`; kod `bump` już tak liczył, błędny był opis w D115 i w `docs/memory.md`. Zabezpieczył to test w `lib/__tests__/wersja.test.ts`. **(2) Trzy języki:** każda zmiana ma trzy opisy: polski (`CHANGELOG.md`), angielski (`CHANGELOG.en.md`) i rosyjski (`CHANGELOG.ru.md`), z tymi samymi numerami, datami i liczbą punktów; `python3 tools/wersja.py` przyjmuje je razem (`--en`, `--ru`) i odmawia, gdy któregoś brakuje. Ekran „Co nowego” pokazuje język aplikacji (dane punktów w `lib/wersja-dane.json` zapisane już rozbite na „co / wpływ / kiedy”, bez rozcinania tekstu w ekranie). Wpisy z 4.0.0 i 3.64.7 przetłumaczone, polskie brzmienie bez zmian.
+
 ## Założenia robocze (F.7 GOD BOOK)
 
 **Z1 (04.09.2026) — przyjęto:** ID modułów (H.2 GOD BOOK, M#) odpowiadają wprost numeracji "Moduł N" już używanej w całym projekcie (1–13), nie nowej, niezależnej numeracji. **Powód:** ta numeracja jest już stabilna, używana w kodzie, dokumentacji i UI od 29.08.2026 — wprowadzenie równoległej numeracji M# byłoby duplikatem, nie nowym bytem. **Na czym się opiera:** cała struktura `docs/rejestr-pokrycia.md`, `lib/pulpit/registry.ts`, `docs/pulpit-i-nawigacja.md`.
@@ -579,3 +581,4 @@ Obie sprawy należą do decyzji o modelu freemium (rozdz. 12 standardu), która 
 | 24.12.2026 | Dodano D113 (naprawy po audycie Y.11, limity asystenta AI). Wersja 1.88→1.89. |
 | 24.12.2026 | Dodano D114 (diagnostyka awarii w pełnym zakresie, baza na własnym VPS). Wersja 1.89→1.90. |
 | 25.12.2026 | Dodano D115 (numer wersji i „Co nowego” jak w Nexusie: VERSION, CHANGELOG.md, tools/wersja.py; zastępuje zasady podbijania z D82). Wersja 1.90→1.91. |
+| 26.12.2026 | Dodano D116 (numeracja: środkowa liczba od zera po każdym podniesieniu pierwszej, „Co nowego” w trzech językach; poprawia opis skutku w D115). Wersja 1.91→1.92. |

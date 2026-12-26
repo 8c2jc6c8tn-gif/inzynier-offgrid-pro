@@ -260,9 +260,15 @@ Nowy ekran `/kalkulatory/twoj-system`, silnik `lib/core/modules/kreator/twoj-sys
 ## Numer wersji i „Co nowego” jak w Nexusie (D115, 25.12.2026)
 
 - **Co:** polecenie właściciela, żeby każda jego aplikacja prowadziła wersje tak samo. Numer w pliku `VERSION`, lista zmian prostym językiem w `CHANGELOG.md` (punkt = „Co doszło. Wpływ: … Kiedy: …”), oba tylko poleceniem `python3 tools/wersja.py poprawka|funkcja|duza "…|…|…"`; `python3 tools/wersja.py sprawdz` jest pierwszą częścią `pnpm test` (Nexus uruchamia ten test, więc serwer musi mieć `python3`). Program sam przepisuje numer do `package.json` i zapisuje `lib/wersja-dane.json` (dane ekranu „Co nowego”, nie edytować ręcznie).
-- **Numeracja ciągła:** start `3.64.7` (ostatni numer z `docs/STARA-LISTA-ZMIAN.md`, dawniej `docs/historia-wersji.md`, przeniesionej bez zmian). Pułapka: środkowa liczba jest już większa niż 9, więc każda nowa `funkcja` podnosi pierwszą liczbę (3.64.7 → 4.0.0 → 5.0.0…). To skutek reguły właściciela, nie błąd programu; `poprawka` zostaje w trzeciej cyfrze.
+- **Numeracja ciągła:** start `3.64.7` (ostatni numer z `docs/STARA-LISTA-ZMIAN.md`, dawniej `docs/historia-wersji.md`, przeniesionej bez zmian). Skok 3.64.7 → 4.0.0 był jednorazowy (środkowa liczba była już większa niż 9). **Korekta 26.12.2026 (D116):** wcześniejszy zapis „potem 5.0.0…” był błędny; po 4.0.0 `funkcja` daje 4.1.0, 4.2.0 … 4.9.x, a pierwsza liczba rośnie dopiero po 4.9.x albo przy `duza` (kod `bump` liczył tak od początku, test pilnuje). `poprawka` zostaje w trzeciej cyfrze.
 - **Gdzie widać:** Ustawienia → „O aplikacji” (numer z `VERSION` przez `next.config.mjs`) → link „Co nowego” (`/co-nowego`, lista wydań z danych programu, opisy tylko po polsku, reszta ekranu PL/EN/RU). Numer wersji wchodzi też do skrótu cache Service Workera (`app/sw.js/route.ts`).
 - **Dawne zasady D82** (trzy cyfry według wpływu na liczby, linia „Wpływ na liczby”) zastąpione; opis zostaje w `docs/wersjonowanie.md` z adnotacją. Test `lib/__tests__/wersja.test.ts` sprawdza teraz zgodność `VERSION`, `package.json` i danych ekranu.
+
+## „Co nowego” w trzech językach i korekta opisu numeracji (D116, 26.12.2026, 4.1.0)
+
+- **Co:** dwie odpowiedzi właściciela na kartach. Lista zmian jest po polsku (`CHANGELOG.md`), angielsku (`CHANGELOG.en.md`) i rosyjsku (`CHANGELOG.ru.md`), a `python3 tools/wersja.py` przyjmuje trzy opisy naraz (`--en`, `--ru`, tyle samo punktów) i odmawia, gdy brakuje któregoś. `lib/wersja-dane.json` niesie punkty rozbite na „co / wpływ / kiedy” w trzech językach; ekran `/co-nowego` wybiera język aplikacji i nie rozcina tekstu. Klucz `UI-CN-TYLKO-PL` usunięty.
+- **Pułapka:** opis numeracji w D115 i w tym pliku („potem 5.0.0…”) był błędny, kod `bump` od początku liczył dobrze (4.0.0 → 4.1.0). Poprawiono opis, nie kod; test `numbering rule` w `lib/__tests__/wersja.test.ts` pilnuje reguły przez wywołanie `bump` z Pythona.
+- **Pułapka przy migracji formatu danych:** po zmianie formatu `lib/wersja-dane.json` polecenie `tools/wersja.py` odmawia (sprawdza zgodność przed zapisem); jednorazowo trzeba było przeliczyć plik wywołaniem `write()` na niezmienionej wersji.
 
 ## Y.11 przebieg 5 — domknięcie B12 (3.64.5, 26.12.2026)
 
