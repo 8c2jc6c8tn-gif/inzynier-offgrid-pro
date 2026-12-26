@@ -6,6 +6,9 @@ Zasada numeru `A.B.C` (Semantic Versioning, semver.org): **C** to poprawki błę
 Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby zeruje niższe (`1.4.12` → `1.5.0`).
 Każdy punkt ma postać „Co doszło. Wpływ: … Kiedy: …” i dodaje się go przez `tools/wersja.py`.
 
+## 4.0.4 — 2026-12-26
+- W raporcie o łączach wpisano decyzję właściciela, że baza środowiskowa tylko podpowiada najniższą temperaturę, a użytkownik ją zatwierdza. Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy.
+
 ## 4.0.3 — 2026-12-26
 - W raporcie o łączach wpisano ustaloną przez właściciela liczbę miejscowości offline na telefonie (do 5). Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy.
 

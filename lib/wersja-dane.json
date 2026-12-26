@@ -1,6 +1,13 @@
 {
- "version": "4.0.3",
+ "version": "4.0.4",
  "releases": [
+  {
+   "version": "4.0.4",
+   "date": "2026-12-26",
+   "points": [
+    "W raporcie o łączach wpisano decyzję właściciela, że baza środowiskowa tylko podpowiada najniższą temperaturę, a użytkownik ją zatwierdza. Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy."
+   ]
+  },
   {
    "version": "4.0.3",
    "date": "2026-12-26",
