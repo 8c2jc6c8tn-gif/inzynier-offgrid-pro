@@ -22,8 +22,9 @@ Stan na 26.12.2026 (wersja programu 4.0.0). Autor: sesja nad Offgrid Pro, na pol
 5. **Dane pogodowe, które Offgrid realnie zużywa dziś:** godzinowy rok typowy (promieniowanie GHI, DNI, DHI w W/m² i temperatura 2 m w °C, 8760 godzin), wieloletnie sumy dobowe promieniowania na płaszczyznę modułów (2005–2023), oraz — wpisywane dziś ręcznie — strefa śniegowa 1–5, strefa wiatrowa 1–3, strefa klimatyczna 1–5 (temperatura obliczeniowa), wysokość n.p.m., najniższa temperatura, głębokość przemarzania. ✅
 6. **Brakuje w Offgrid i trzeba zbudować po jego stronie:** stopniodni (HDD) — dziś ich w kodzie nie ma; ogrzewanie liczy z miesięcznych średnich temperatur, Szkieletowy z HDD. To dwie różne metody, więc wyniki dla tego samego domu będą się różnić, jeśli tego nie ujednolicimy (część A.6). ✅ 📄
 7. **Jak często:** rok typowy, strefy i klimat miesięczny pobiera się **raz na lokalizację projektu** i trzyma lokalnie (aplikacja działa offline). Odświeżenie tylko wtedy, gdy zmieni się `wersjaDanych` albo lokalizacja, i **tylko za zgodą użytkownika**, bo nowe dane zmieniają wyniki. Dane godzinowe „na żywo” i prognozy **nie są dziś potrzebne żadnemu ekranowi**. ✅ 📄
-8. **Kontrakt (część C):** przeglądarka woła wyłącznie serwer Offgrid, serwer Offgrid woła serwer „Dane środowiskowe”. Cztery zapytania: profil punktu (strefy, klimat, ekstrema, wysokość), rok typowy godzinowy, historia dobowa, wersja danych. Wersjonowanie `/v1`, kody błędów zgodne z dzisiejszym UI, `null` zamiast zera, odpowiedź zawsze z `wersjaDanych` i atrybucją.
-9. **Decyzje czekają na Ciebie** (siedem w części D; cztery najważniejsze): (a) co z użytkownikami poza Polską, bo baza pokrywa dziś tylko Polskę, a Offgrid pozwala wybrać 30 krajów; (b) czy zmiana źródła danych (PVGIS → baza rodziny) jest „zmianą wyników” i wymaga Twojej zgody, bo liczby się przesuną; (c) czy serwer Offgrid może trzymać własną kopię odpowiedzi (standard 19.15 zabrania własnej bazy referencyjnej); (d) czy najniższą temperaturę baza może tylko **podpowiadać**, a wpisuje i zatwierdza użytkownik (tak jest dziś, „nie zgaduj”).
+8. **Kontrakt (część C):** przeglądarka woła wyłącznie serwer Offgrid, serwer Offgrid woła serwer „Dane środowiskowe”. Cztery zapytania (a po założeniu o paczkach także manifest i części paczki, część B2.7): profil punktu (strefy, klimat, ekstrema, wysokość), rok typowy godzinowy, historia dobowa, wersja danych. Wersjonowanie `/v1`, kody błędów zgodne z dzisiejszym UI, `null` zamiast zera, odpowiedź zawsze z `wersjaDanych` i atrybucją.
+9. **Założenie architektury od właściciela (26.12.2026, po pierwszej wersji raportu):** telefon trzyma offline **tylko paczkę dla wybranej miejscowości** (czasem kilku, do porównań), bo cała baza to ponad 10 GB. Duże obliczenia i korekty robi serwer i przygotowuje gotowe paczki. Opis w nowej części **B2**: zawartość paczki, szacunek rozmiaru (kilkadziesiąt do ok. 200 KB po kompresji zamiast dzisiejszych 1,3 MB), wersjonowanie, pobieranie, wiele miejscowości, tryb offline, korekty serwera.
+10. **Decyzje czekają na Ciebie** (dziesięć w części D, D8–D10 dodane po założeniu o paczkach; cztery najważniejsze): (a) co z użytkownikami poza Polską, bo baza pokrywa dziś tylko Polskę, a Offgrid pozwala wybrać 30 krajów; (b) czy zmiana źródła danych (PVGIS → baza rodziny) jest „zmianą wyników” i wymaga Twojej zgody, bo liczby się przesuną; (c) czy serwer Offgrid może trzymać własną kopię odpowiedzi (standard 19.15 zabrania własnej bazy referencyjnej); (d) czy najniższą temperaturę baza może tylko **podpowiadać**, a wpisuje i zatwierdza użytkownik (tak jest dziś, „nie zgaduj”).
 
 ---
 
@@ -258,9 +259,89 @@ Wymagania:
 | Historia dobowa | **na żądanie** (klik użytkownika, jak dziś); cache 24 h w przeglądarce; nowe lata z kolejnymi wydaniami | archiwum nie zmienia się w ciągu dnia (✅ `Cache-Control: private, max-age=86400`) |
 | Sprawdzenie, czy jest nowsza `wersjaDanych` | **przy starcie aplikacji online, najwyżej raz na dobę** (zapytanie lekkie, `GET /v1/wersja` albo `If-None-Match`) | wystarczy, bo aktualizacje są rzadkie (rytm tygodniowy po stronie repo danych 📄, rytm dla konsumentów otwarty 🔎) |
 | Nowa wersja danych w zapisanym projekcie | **nigdy po cichu**: komunikat „dostępne nowsze dane, mogą zmienić wyniki” i decyzja użytkownika; wyniki z poprzednią wersją pozostają w zapisie z jej numerem | 19.4: zmiana wartości zmieniająca wyniki istniejących projektów wymaga świadomej aktualizacji |
+| Paczka miejscowości (część B2) | pobranie **raz na wybraną miejscowość**; sprawdzenie manifestu najwyżej raz na dobę online; wymiana tylko za zgodą | zgodne z założeniem właściciela: telefon trzyma tylko wybrane dane |
 | Prognoza i dane żywe | **nie potrzebujemy** | żaden ekran Offgrid nie pracuje na prognozie; wspólna usługa pogodowa rodziny (19.15 pkt 6) powstanie, gdy któraś apka zażąda; telemetria z ESP32 pozostaje lokalna ✅ 📄 |
 
 **Liczba zapytań:** nie mam pomiaru. Cache po komórce (nie po surowych współrzędnych, C.6) sprawia, że kolejne zapytania o ten sam punkt nie powinny obciążać bazy 🔎.
+
+---
+
+# CZĘŚĆ B2. Paczka miejscowości: telefon trzyma tylko to, co wybrał (dodane 26.12.2026)
+
+**Założenie właściciela** (wiadomość z 26.12.2026, 13:41): na telefonie jest tylko to, co dotyczy wybranej miejscowości, bo całość to ponad 10 GB i nie ma sensu jej pobierać. Telefon pobiera wyłącznie wybrane dane i trzyma je offline do obliczeń, może kilka miejscowości do porównań. **Duże obliczenia i korekty robi serwer**, a potem przygotowuje paczki dla miejscowości.
+
+To zmienia sposób dostarczania z części C: **głównym kanałem jest gotowa paczka**, a pojedyncze zapytania z C.3 stają się „częściami paczki” (te same pola, ten sam schemat). Poniżej, co z tego wynika dla Offgrid. Zgodne z 19.14 (kafelki: klient pobiera tylko komórki wokół swojej lokalizacji) i z 19.13 pkt 8 (docelowo serwer rodziny wystawia pliki w tym samym układzie i z tym samym manifestem). 📄
+
+## B2.1 Co jest w paczce miejscowości i ile to waży
+
+Rozmiary to **szacunek na danych syntetycznych** (moje wyliczenie 26.12.2026: 8760 godzin × 4 wielkości, zapis kolumnowy JSON, gzip poziom 9), nie pomiar na prawdziwej paczce 🔎. Dla porównania **dziś** jeden rok typowy z PVGIS to ok. 1,3 MB JSON (✅ komentarz `PVGIS_TIMEOUT_MS`), a Offgrid trzyma go jako jeden rekord.
+
+| Część paczki | Zawartość | Obowiązkowa | Szacunek po gzip | Kto zużywa |
+|---|---|---|---|---|
+| `rdzen` | punkt i komórka, wysokość n.p.m., strefy normowe, klimat miesięczny (temperatura, HDD A i B, opady), ekstrema, atrybucje, metadane źródła | **tak** | ok. 3–10 KB | M6, Eurokod 1, wszystkie ekrany z lokalizacją |
+| `tmy` | rok typowy godzinowy (`ghiWm2`, `dniWm2`, `dhiWm2`, `temp2mC`, czas) | **tak** (rdzeń PV) | ok. 35–60 KB (bez znaczników czasu 33 KB, z nimi 56 KB) | cały PV, porównywarka, M7, kreator |
+| `historia` | sumy dobowe 2005–2023 na płaszczyznę, dla **zestawu płaszczyzn** | nie | ok. 16–40 KB **na płaszczyznę** | `deficyty-miesieczne` |
+| `uzyski` (opcja serwera) | gotowe miesięczne napromieniowanie na płaszczyznę dla siatki kątów i azymutów (odpowiednik `TabelaNapromieniowania`), gotowe uzyski zestawu na 1 kWp | nie | ok. 5–20 KB 🔎 | `kat-i-azymut`, `liczba-paneli`, kreator, M14 |
+| `horyzont` (opcja) | horyzont terenu z modelu terenu, 360 wartości | nie | < 2 KB | wstępne wypełnienie „Horyzontu ze zdjęcia” |
+
+**Razem: rdzeń + rok typowy to ok. 40–70 KB, z historią dla 3–5 standardowych płaszczyzn ok. 100–250 KB** na miejscowość. Pięć miejscowości to rząd 0,5–1,5 MB. To mieści się w IndexedDB bez kłopotu, więc **limit „kilka miejscowości” wynika z wygody użytkownika, nie z miejsca** 🔎 (do potwierdzenia pomiarem na prawdziwej paczce).
+
+**Problem płaszczyzn historii.** Dziś użytkownik wpisuje dowolne nachylenie i azymut (✅ `deficyty-miesieczne/page.tsx`: pola `pvgisNach`, `pvgisAzym`). W paczce da się zmieścić tylko skończony zestaw. Propozycja: serwer dołącza kilka standardowych płaszczyzn (np. poziomo, 35° na południe, 90° na południe, 30° na wschód i zachód) i oznacza je w manifeście; **dowolna inna płaszczyzna** idzie osobnym zapytaniem `GET /v1/historia-dobowa` (online, potem zapis lokalny jak dziś) ⛔ (D8). Zalecenie: pozostawić to zapytanie jako część kontraktu, nawet gdy paczka jest głównym kanałem.
+
+## B2.2 Adresowanie: miejscowość, komórka czy punkt
+
+Offgrid dziś pracuje na **dowolnych współrzędnych** (GPS, mapa, działka z ULDiK, wpis ręczny; ✅ `use-lokalizacja-projektu.ts`), a nie na liście miejscowości. Dopasowanie zapisu ma tolerancję 0,01° (≈1 km, ✅ `TOLERANCJA_ZAPISU_DEG`).
+
+Proponuję trzy poziomy, z których użytkownik widzi tylko pierwszy:
+
+1. **Wybór przez użytkownika:** nazwa miejscowości (wyszukiwanie) **albo** „użyj mojej lokalizacji”/współrzędne.
+2. **Rozwiązanie po stronie serwera:** nazwa lub współrzędne → **komórka siatki** (`komorkaId`) + korekta na wysokość punktu. Wyszukiwarka nazw (zbiór PRNG ma ok. 3,4 MB, 1,3 MB gz, 📄 19.13 pkt 7a) **zostaje na serwerze** i nie jedzie na telefon: zapytanie `GET /v1/miejscowosci?q=…`. Bez sieci wybiera się wcześniej pobraną miejscowość z listy lokalnej albo wpisuje współrzędne.
+3. **Paczka adresowana komórką:** `idPaczki = <komorkaId>`; miejscowość jest tylko nazwą wskazującą komórkę.
+
+**Granica dopasowania:** punkt użytkownika może leżeć w tej samej komórce co miejscowość, ale na innej wysokości (góry). Paczka niesie `wysokoscKomorkiM` i `wysokoscPunktuM` oraz informację, czy korekta temperatury na wysokość jest już w danych (B2.4). Offgrid pokazuje „dane dla <miejscowość>, odległość X km, różnica wysokości Y m”, gdy któraś wartość przekracza próg ustalony przez serwer ⛔ (D9: próg odległości i wysokości, powyżej którego serwer przygotowuje paczkę dla punktu, a nie dla miejscowości).
+
+## B2.3 Wersjonowanie, pobieranie, aktualizacja
+
+- **Manifest paczki** (lekki, ok. 1 KB): `idPaczki`, `komorkaId`, `nazwaMiejscowosci`, `wersjaSchematu`, `wersjaDanych`, `rewizjaPaczki` (podbijana, gdy serwer przebuduje paczkę z poprawką bez zmiany wersji danych), `czesci[]` (`nazwa`, `rozmiarBajt`, `rozmiarPoGzipBajt`, `sha256`), `zbudowano` (ISO 8601), `korekty[]` (B2.4), `atrybucje`, `statusLicencji`.
+- **Pobieranie:** klient najpierw bierze manifest, pokazuje rozmiar („około 120 KB”), pobiera `rdzen` i `tmy`, a `historia` i `uzyski` dopiero, gdy użytkownik wejdzie na ekran, który ich potrzebuje (albo zaznaczy „pobierz wszystko do offline”). Każda część jest weryfikowana SHA-256 (WebCrypto) przed zapisem; niezgodność = odrzucenie, nie zapis.
+- **Zapis lokalny:** IndexedDB, **osobny store** na paczki w tej samej bazie (standard 5.3: nowe klasy danych dostają osobny store w tym samym `onupgradeneeded`; ✅ baza `offgrid-storage`, `DB_VERSION = 2`, store `kv` i `telemetria-probki`). Klucz `paczka:<idPaczki>`, rekord: manifest, części, `pobrano`, `przypieta` (bool). Trwały magazyn jest już proszony przy zapisie (✅ `trwaly-magazyn.ts`, standard 5.10), co chroni paczki przed wyrzuceniem przez przeglądarkę.
+- **Aktualizacja:** sprawdzenie manifestu najwyżej raz na dobę online (zapytanie warunkowe `If-None-Match`). Zmiana `wersjaDanych` albo `rewizjaPaczki` pokazuje komunikat „dostępne nowsze dane dla <miejscowość>” i **decyzję użytkownika**. Stara paczka zostaje do czasu zatwierdzenia, a **projekt zapisuje, z której wersji liczył** (`idPaczki` + `wersjaDanych` + `rewizjaPaczki`), żeby wynik dało się odtworzyć i opisać na wydruku (✅ wydruk już niesie „Wersję obliczeń i danych”, spec 29). Zmiana wartości zmieniająca wyniki to klasa „wpływ na wyniki” (19.4).
+- **Starsze wersje na serwerze:** serwer przechowuje poprzednie wersje paczek przez ustalony czas (⛔ D10, np. 12 miesięcy), żeby projekt zapisany na starej wersji mógł ją pobrać ponownie na nowym telefonie.
+
+## B2.4 Co robi serwer, a czego Offgrid nie powtarza
+
+„Duże obliczenia i korekty” po stronie serwera. Z kodu wynika, które z nich mają sens i **muszą być jawne w manifeście** (`korekty[]`: `nazwa`, `metoda`, `parametr`, `zrodlo`), bo standard wymaga pochodzenia pola `wyliczone: <wzór>` i zakazuje cichych podmian (19.5, 19.11):
+
+| Korekta/obliczenie | Po co | Uwagi |
+|---|---|---|
+| Złożenie roku typowego z surowych danych, zastosowanie przesunięcia czasu (offset PVGIS) | czas rekordu = rzeczywista chwila | dziś robi to adapter Offgrid (✅ `tmy.ts`); po zmianie serwer i Offgrid **nie mogą zrobić tego dwa razy** (B.3.1 pkt 1) |
+| Korekta temperatury na wysokość punktu względem komórki | góry, doliny | metoda i gradient w `korekty[]`; 🔎 Offgrid tego dziś nie robi |
+| Wariant z horyzontem terenu i bez | uniknięcie podwójnego liczenia z horyzontem użytkownika (B.3.1 pkt 5) | pole `horyzontTerenuUwzgledniony` |
+| Dopełnienie luk | `null` zamiast zera; luki nie są wypełniane po cichu | zasada „brak ≠ 0” |
+| Wyliczenie stopniodni miesięcznych (A i B) | M6, zima w porównywarce | 19.8 |
+| `uzyski` na siatce płaszczyzn | `kat-i-azymut`, kreator | **tylko jako podpowiedź i szybki start**; silnik Offgrid (Muneer, `lib/core`) liczy z godzinowego `tmy` i zostaje źródłem prawdy dla ekranów PV, żeby nie mieć dwóch różnych odpowiedzi na to samo pytanie (3, jądro) |
+
+**Czego serwer nie powinien robić za Offgrid:** wyników projektu użytkownika (uzysk konkretnego zestawu z jego zacienieniem, bilans z baterią), bo to dane wejściowe użytkownika i silnik w `lib/core` (reguła 2 z 18.15 w wersji dla danych środowiskowych).
+
+## B2.5 Wiele miejscowości i porównania
+
+Dziś Offgrid trzyma **jeden** zapis roku typowego (ostatnia lokalizacja, `KLUCZ_TMY`) i **jedną** lokalizację projektu (✅). Wiele miejscowości to **nowa zdolność**, nie rozszerzenie:
+
+- **Zestaw lokalizacji:** lista przypiętych paczek (limit ustalany ⛔ D10, propozycja 5) z nazwą, datą pobrania i rozmiarem; zarządzanie (usuń, odśwież) w Ustawieniach. Usuwanie paczki używanej przez projekt wymaga potwierdzenia.
+- **Lokalizacja projektu a lokalizacje porównawcze:** projekt ma **jedną** lokalizację podstawową (z niej liczą wszystkie ekrany) i opcjonalnie wskazuje inne paczki „do porównania”. Porównanie to nowy ekran (np. ten sam zestaw PV w kilku miejscowościach: uzysk zimowy, deficyty, strefy), którego dziś nie ma 🔎; trzeba go zamówić osobno.
+- **Kolejka obliczeń:** `obliczenia.worker.ts` i `use-obliczenia-w-tle.ts` liczą dziś jedną lokalizację (✅). Porównanie N miejscowości to N razy ciężki przebieg Muneera (8760 godzin × płaszczyzny); trzeba je liczyć kolejno i buforować wyniki per `idPaczki` + `rewizjaPaczki`.
+
+## B2.6 Tryb offline
+
+- **Normalnie bez sieci:** wszystkie ekrany pracują na zapisanej paczce. W nagłówku danych widać „<miejscowość>, dane z <data pobrania>, wersja <wersjaDanych>”. Brak sieci nie jest błędem (19.7).
+- **Bez paczki i bez sieci:** jak dziś: ręczne wpisanie miesięcznych sum GHI i temperatur (✅ `nadpisanie-nasloneczenia.ts`), ręczne strefy, ręczny uzysk w kreatorze (C.5).
+- **Wybór nowej miejscowości offline:** niemożliwy z listy serwerowej; dostępne są tylko pobrane wcześniej miejscowości i wpis współrzędnych, dla którego nie ma paczki (czeka na sieć). Aplikacja mówi to wprost i nie sięga po dane z innego źródła (19.15 pkt 1).
+- **Service worker** nie obsługuje `/api/**` (✅ `sw-rdzen.js`, linia z `indexOf('/api/') === 0`), więc pobieranie paczek robi kod aplikacji (nie SW) i zapisuje do IndexedDB; paczki nie wchodzą do precache aplikacji. Aplikacja mobilna (Capacitor/natywna) użyje tego samego `StorageAdapter` ✅ (architektura przygotowana na przeniesienie).
+- **Limity przeglądarki:** magazyn na iPhonie bywa ograniczony, a przeglądarka może go wyczyścić, jeśli trwały magazyn nie zostanie przyznany (✅ `trwaly-magazyn.ts` opisuje 7-dniowe czyszczenie ITP Safari). Przy kilkuset KB na paczkę to małe ryzyko, ale **bez trwałego magazynu użytkownik może nagle stracić paczki**, więc aplikacja po utracie paczki pokazuje „pobierz ponownie”, a projekt zachowuje swoje wpisy.
+
+## B2.7 Wpływ na część C (kontrakt)
+
+Dodać do C.3 punkty: `GET /v1/paczki/{idPaczki}/manifest`, `GET /v1/paczki/{idPaczki}/{czesc}`, `GET /v1/miejscowosci?q=` (wyszukiwanie nazw, wynik: `idPaczki`, `nazwa`, `komorkaId`, `szerokoscGeoDeg`, `dlugoscGeoDeg`, `wysokoscNpmM`) i `GET /v1/paczki/rozwiaz?lat=&lon=` (współrzędne → `idPaczki` + odległość + różnica wysokości). Istniejące `/v1/profil`, `/v1/tmy`, `/v1/historia-dobowa` mają zwracać **te same obiekty**, co części paczki (`rdzen`, `tmy`, `historia`), więc jest jedna walidacja schematem po stronie Offgrid. Cache i prywatność z C.6 bez zmian; paczki są niezmienne dla pary (`idPaczki`, `wersjaDanych`, `rewizjaPaczki`) i mogą być `public, immutable` w CDN.
 
 ---
 
@@ -421,6 +502,9 @@ Dzisiejsze komunikaty i klucze tłumaczeń (PL/EN/RU) zostają: ✅ `KLUCZ_BLEDU
 | D5 | Dwie metody ogrzewania (średnie miesięczne vs stopniodni) obok siebie czy jedna | Obok siebie z oznaczeniem, do czasu testu na kilku budynkach | Gdy test krzyżowy pokaże zgodność <5 %, wybrać jedną |
 | D6 | Stała `ρ·cp/3600` 0,335 vs 0,34 | Zostawić 0,335 (z fizyki), w teście krzyżowym tolerancja 2 % | uzgodnić ze Szkieletowym wspólną stałą |
 | D7 | Wprowadzić pole `azymutBudynkuDeg` i wymiary połaci do koperty (jeśli Szkieletowy je ma) | Tak, to najcenniejsze pole dla PV | jeśli Szkieletowy nie przechowuje orientacji, nie dodawać |
+| D8 | Historia dobowa jest na **płaszczyznę** (nachylenie, azymut), a paczka może pomieścić skończony zestaw. Które płaszczyzny dołączać, a resztę pobierać na żądanie? | 3–5 standardowych płaszczyzn w paczce, dowolna inna na żądanie online | jeśli użytkownicy zwykle wpisują własne kąty, dołączyć gęstszą siatkę kosztem rozmiaru |
+| D9 | Kiedy paczka „dla miejscowości” jest za daleko od punktu użytkownika (odległość i różnica wysokości)? | Próg ustala serwer; powyżej progu przygotowuje paczkę dla punktu | — |
+| D10 | Ile miejscowości na telefonie i jak długo serwer trzyma stare wersje paczek? | Do 5 przypiętych; starsze wersje 12 miesięcy | jeśli pomiar rozmiaru pokaże, że paczki są duże, zmniejszyć limit |
 
 ## D.2 Pytania do sesji budującej łącze (rzeczy, których nie da się sprawdzić w tym repo)
 
@@ -441,6 +525,9 @@ Dzisiejsze komunikaty i klucze tłumaczeń (PL/EN/RU) zostają: ✅ `KLUCZ_BLEDU
 6. Rytm wydań dla konsumentów (19.15 pkt 3: otwarte) i polityka zgodności wstecznej `/v1`.
 7. Uwierzytelnianie aplikacji wobec serwera i limity zapytań (C.2).
 8. Zasięg geograficzny i polityka dla punktów poza zasięgiem (D1).
+9. **Paczki miejscowości (B2):** czy serwer zbuduje paczki z częściami `rdzen`, `tmy`, `historia`, opcjonalnie `uzyski` i `horyzont`; jak adresuje paczkę (komórka, miejscowość, punkt); jaki jest realny rozmiar po kompresji (potwierdzenie szacunku z B2.1)?
+10. Czy manifest może niesieć `rewizjaPaczki`, `korekty[]` z metodą i źródłem oraz SHA-256 każdej części, i czy serwer przechowuje stare wersje paczek (D10)?
+11. Czy wyszukiwanie nazw miejscowości (`/v1/miejscowosci?q=`) i rozwiązywanie współrzędnych na paczkę będą po stronie serwera, tak by telefon nie pobierał całego zbioru PRNG?
 
 ---
 

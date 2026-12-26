@@ -6,6 +6,9 @@ Zasada numeru `A.B.C` (Semantic Versioning, semver.org): **C** to poprawki błę
 Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby zeruje niższe (`1.4.12` → `1.5.0`).
 Każdy punkt ma postać „Co doszło. Wpływ: … Kiedy: …” i dodaje się go przez `tools/wersja.py`.
 
+## 4.0.2 — 2026-12-26
+- Raport o łączach rozszerzony o paczki danych dla wybranych miejscowości (co w paczce, rozmiar, wersje, pobieranie, kilka miejscowości, praca bez internetu). Wpływ: tylko dokument dla twórców, liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców łączy.
+
 ## 4.0.1 — 2026-12-26
 - Doszedł raport opisujący, jakich danych o budynku i o pogodzie Offgrid potrzebuje od Inżyniera Szkieletowego i z bazy Dane środowiskowe. Wpływ: Osoba budująca łącza dostaje gotową listę pól, jednostek i zasad wymiany danych, a liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców.
 
