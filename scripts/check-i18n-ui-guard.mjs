@@ -16,10 +16,8 @@
  * Known gap: a Polish word without Polish letters outside JSX and outside TEXT_NAMES („Styropian” in a
  * bare array) is not detected.
  *
- * Ratchet (11.9): `scripts/i18n-ui-guard-baseline.json` maps each old file to its count of such
- * strings, recorded once when the guard was introduced (29.09.2026). A file not on the list must have
- * none; a listed file must not exceed its number, and the number must be lowered as soon as the file
- * has fewer (the list only shrinks — never add a file or raise a number). A file at zero leaves the list.
+ * Ratchet (11.9): the one-off baseline list of old files (29.09.2026) was emptied and removed — the
+ * guard is fully strict: every file under `app/**` and `components/**` must have zero such strings.
  */
 import ts from "typescript"
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs"
@@ -27,7 +25,6 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const ROOTS = ["app", "components"]
-const BASELINE_PATH = "scripts/i18n-ui-guard-baseline.json"
 
 const POLISH = /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/
 const UNITS = new Set(["kWh", "kWp", "kVA", "mAh", "Wh", "kWh/m²", "MWh", "rpm", "kVAr", "Hz", "kHz", "mm²", "cos", "min", "max"])
@@ -172,28 +169,15 @@ function main() {
     console.log(JSON.stringify(counts, null, 2))
     return
   }
-  const baseline = existsSync(BASELINE_PATH) ? JSON.parse(readFileSync(BASELINE_PATH, "utf8")) : {}
   const problems = []
-  for (const [file, n] of Object.entries(counts)) {
-    const allowed = baseline[file] ?? 0
-    if (n > allowed) {
-      problems.push(
-        allowed === 0
-          ? `${file}: ${n} tekst(ów) wpisanych wprost — użyj t("KLUCZ") i dopisz PL/EN/RU (pokaż: node ${BASELINE_PATH.replace("i18n-ui-guard-baseline.json", "check-i18n-ui-guard.mjs")} --pokaz ${file})`
-          : `${file}: ${n} tekstów wpisanych wprost, lista zapadkowa pozwala na ${allowed} — nowy tekst przez t("KLUCZ"), nigdy przez podniesienie liczby`,
-      )
-    } else if (n < allowed) problems.push(`${file}: zostało ${n} (lista zapadkowa: ${allowed}) — obniż liczbę w ${BASELINE_PATH}`)
-  }
-  for (const file of Object.keys(baseline)) {
-    if (!(file in counts)) problems.push(`${file}: brak tekstów wpisanych wprost albo brak pliku — usuń go z ${BASELINE_PATH}`)
-  }
+  for (const [file, n] of Object.entries(counts))
+    problems.push(`${file}: ${n} tekst(ów) wpisanych wprost — użyj t("KLUCZ") i dopisz PL/EN/RU (pokaż: node scripts/check-i18n-ui-guard.mjs --pokaz ${file})`)
   if (problems.length > 0) {
     console.error(`check:i18n-ui-guard — ${problems.length} problem(ów) (standard 17.1a, 11.9):`)
     for (const p of problems) console.error(`  ${p}`)
     process.exit(1)
   }
-  const pozostalo = Object.values(baseline).reduce((a, b) => a + b, 0)
-  console.log(`check:i18n-ui-guard OK — nowe teksty UI przez t(); lista zapadkowa: ${Object.keys(baseline).length} plików, ${pozostalo} tekstów do migracji.`)
+  console.log("check:i18n-ui-guard OK — nowe teksty UI przez t(); brak listy zapadkowej (0 tekstów do migracji).")
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main()

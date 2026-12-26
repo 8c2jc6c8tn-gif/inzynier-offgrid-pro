@@ -2,6 +2,12 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
+## [3.64.5] — 26.12.2026
+
+Domknięcie punktu B12 audytu Y.11 (przebieg 5): usunięte puste listy zapadkowe `scripts/i18n-ui-guard-baseline.json` i `scripts/stopy-guard-baseline.json` razem z obsługą listy w strażnikach `check-i18n-ui-guard` i `check-stopy-guard` (11.9: pusta lista = strażnik w pełni ostry, plik do usunięcia) oraz jednorazowym narzędziem `scripts/migracja-i18n-ui.mjs`, które bez listy nie ma już czego migrować. Strażniki działają tak samo ostro jak przed zmianą (każdy nowy tekst wpisany wprost albo twardy stop bez wpisu w rejestrze dalej zatrzymuje CI). Dopisana kontrola różnicowa przebiegu 5 dla zmian z 3.62.6 i 3.63.3.
+
+Wpływ na liczby: brak. Zmiany tylko w skryptach kontrolnych i dokumentacji.
+
 ## [3.64.4] — 25.12.2026
 
 Limit czasu jednego testu: 60 s zamiast domyślnych 5 s (`testTimeout` w `vitest.config.mts`). Nexus uruchamia `pnpm test` z limitem 2 procesorów i tam test `liczby-w-widoku` przekraczał 5 s, więc nowa wersja nie weszłaby na serwer. Treść testów bez zmian. Przy limicie 2 procesorów przeszły wszystkie (4426, ok. 11 min; limit Nexusa to 20 min).
