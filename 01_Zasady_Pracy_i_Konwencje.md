@@ -82,7 +82,7 @@ Ten projekt korzysta z `docs/standards/` (21 rozdziałów, `new-app-standards`) 
 - **Dryf kodu od już ustalonej reguły Standardu, bez świadomej decyzji** — naprawiaj od razu, zapisz w `docs/memory.md` (Część Y.2).
 - **Świadomy, jawny konflikt** (Standard mówi X, ta Biblia świadomie mówi Y z uzasadnieniem) — zgłoś właścicielowi projektu, nigdy nie rozstrzygaj sam.
 
-Synchronizacja ze Standardem: cyklicznie, ≤7 dni, sprawdzając `AKTUALIZACJE.md` w `new-app-standards` — status i data ostatniego sprawdzenia: `docs/memory.md`, sekcja "Synchronizacja ze standardem".
+Synchronizacja ze Standardem: cyklicznie, **adaptacyjnie** (start 12 h; po sprawdzeniu bez nowej treści ×1,5, pułap 48 h; po znalezieniu nowej treści reset do 12 h — GOD BOOK Y.6, decyzja D24), sprawdzając `AKTUALIZACJE.md` w `new-app-standards` [26.12.2026, było: „≤7 dni” — odpis sprzed zmiany Y.6 z 16.09.2026, nigdy nie poprawiony] — status i data ostatniego sprawdzenia: `docs/memory.md`, sekcja "Synchronizacja ze standardem".
 
 ## §7 Szablon modułu (Część H.1 GOD BOOK, bez zmian)
 

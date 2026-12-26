@@ -1398,3 +1398,8 @@ Status: 🔎 nowe
 Dlaczego warto zgłosić do new-app-standards: każdy projekt rodziny kopiuje ten walidator 1:1; błąd odcina z diagnostyki całą kategorię urządzeń bez żadnego sygnału.
 
 Status: 🔎 nowe
+
+[26.12.2026] KATEGORIA: proces / wersjonowanie — PUŁAPKA — Opis skutku reguły w decyzji nie sprawdzony wywołaniem kodu
+Szczegóły: w decyzji D115 zapisano „potem 5.0.0…”, choć funkcja `bump` w `tools/wersja.py` od początku liczyła poprawnie (4.0.0 → 4.1.0); błąd był w opisie, a nie w kodzie, i dopiero właściciel zauważył rozbieżność z własną regułą. Pomogło: tabela przypadków (`4.0.0 + funkcja → 4.1.0`, `4.9.x + funkcja → 5.0.0`, `duza`, `poprawka`) jako test, który wywołuje kod, oraz decyzja D116 zamiast przepisywania D115. Przy okazji: lista zmian w trzech językach (PL/EN/RU) działa dobrze, gdy polecenie przyjmuje je razem i odmawia przy braku któregoś, a dane dla ekranu zapisuje już rozbite na części (co / wpływ / kiedy), więc ekran niczego nie rozcina regexem.
+Dlaczego warto zgłosić do new-app-standards: ten sam wspólny program `wersja.py` jest w kilku aplikacjach rodziny; opis liczb w decyzji warto potwierdzić uruchomieniem kodu, a opcja trzech języków może być częścią wspólnego narzędzia.
+Status: 🔎 nowe

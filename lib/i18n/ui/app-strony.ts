@@ -52,7 +52,6 @@ export const pl = {
   "UI-CN-USTAWIENIA": "← Ustawienia",
   "UI-CN-TYTUL": "Co nowego",
   "UI-CN-OPIS": "Historia zmian, poprawek i nowych funkcji aplikacji, najnowsze na górze.",
-  "UI-CN-TYLKO-PL": "Opisy zmian są prowadzone po polsku.",
   "UI-CN-WERSJA": "Wersja {wersja}",
   "UI-UST-O-APLIKACJI": "O aplikacji",
   "UI-UST-WERSJA-APLIKACJI": "Wersja {wersja}",
