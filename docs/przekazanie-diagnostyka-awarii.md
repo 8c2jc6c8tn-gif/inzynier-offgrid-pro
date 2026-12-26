@@ -2,6 +2,8 @@
 
 **Utworzono:** 24.12.2026 | **Status wdrożenia (21.11):** `niewdrożone` | **Decyzja:** D114 | **Kod:** nic jeszcze nie powstało
 
+**26.12.2026:** powstała specyfikacja wdrożenia `docs/diagnostyka-awarii-specyfikacja.md` (co klient wysyła, endpoint, alerty, zgoda, offline, limity). Czytaj ją razem z tym plikiem; kolejność etapów poniżej zostaje, tam jest też tabela kroków 0–6.
+
 Ten plik wystarcza, żeby zacząć bez czytania wcześniejszej rozmowy. Nie zastępuje reguł: te są w `docs/standards/21-diagnostyka-awarii.md`.
 
 ## 1. Co zdecydował właściciel (24.12.2026)

@@ -1,6 +1,13 @@
 {
- "version": "4.0.0",
+ "version": "4.0.1",
  "releases": [
+  {
+   "version": "4.0.1",
+   "date": "2026-12-26",
+   "points": [
+    "Plan diagnostyki awarii: dokument opisujący, co aplikacja będzie wysyłać po błędzie (bez danych osobowych), jak raporty trafią na serwer, kto dostanie alert i jak to działa bez internetu. Wpływ: to tylko plan, aplikacja działa jak dotąd i niczego jeszcze nie wysyła, liczby w wynikach bez zmian. Kiedy: na razie bez zmian w działaniu aplikacji, plan dotyczy kolejnych wersji."
+   ]
+  },
   {
    "version": "4.0.0",
    "date": "2026-12-26",

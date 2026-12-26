@@ -6,6 +6,9 @@ Zasada numeru `A.B.C` (Semantic Versioning, semver.org): **C** to poprawki błę
 Poprawki nie mają limitu (`1.0.9` → `1.0.10`); podniesienie wyższej liczby zeruje niższe (`1.4.12` → `1.5.0`).
 Każdy punkt ma postać „Co doszło. Wpływ: … Kiedy: …” i dodaje się go przez `tools/wersja.py`.
 
+## 4.0.1 — 2026-12-26
+- Plan diagnostyki awarii: dokument opisujący, co aplikacja będzie wysyłać po błędzie (bez danych osobowych), jak raporty trafią na serwer, kto dostanie alert i jak to działa bez internetu. Wpływ: to tylko plan, aplikacja działa jak dotąd i niczego jeszcze nie wysyła, liczby w wynikach bez zmian. Kiedy: na razie bez zmian w działaniu aplikacji, plan dotyczy kolejnych wersji.
+
 ## 4.0.0 — 2026-12-26
 - W Ustawieniach, w sekcji „O aplikacji”, widać numer wersji, a po dotknięciu „Co nowego” otwiera się lista zmian, poprawek i nowych funkcji, najnowsze na górze. Wpływ: Zawsze wiesz, z której wersji korzystasz i co się zmieniło po ostatniej aktualizacji. Kiedy: od razu po aktualizacji aplikacji.
 - Aplikacja prowadzi numer wersji i listę zmian w jednym, stałym porządku, takim samym jak w innych aplikacjach właściciela. Wpływ: Każda przyszła zmiana dostanie własny numer i opis prostym językiem, a numer pierwszy rośnie szybciej niż dotąd. Kiedy: od razu po aktualizacji aplikacji.
