@@ -1,6 +1,13 @@
 {
- "version": "4.0.0",
+ "version": "4.0.1",
  "releases": [
+  {
+   "version": "4.0.1",
+   "date": "2026-12-26",
+   "points": [
+    "Lista zadań projektu została uporządkowana: zakończone wpisy trafiły do archiwum, a w liście zostały tylko otwarte sprawy i najnowsze zmiany. Wpływ: Działanie aplikacji i wyniki obliczeń bez zmian; szybciej wczytuje się lista przy starcie pracy nad projektem. Kiedy: bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu."
+   ]
+  },
   {
    "version": "4.0.0",
    "date": "2026-12-26",
