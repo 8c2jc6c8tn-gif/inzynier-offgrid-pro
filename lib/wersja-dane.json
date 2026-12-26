@@ -42,6 +42,52 @@
    ]
   },
   {
+   "version": "4.0.2",
+   "date": "2026-12-26",
+   "points": [
+    {
+     "pl": {
+      "co": "Do dokumentacji dołączono brakującą notatkę o normie PN-EN 1997-1 (Eurokod 7), na której opiera się liczenie przesuwu stelaża.",
+      "wplyw": "Działanie aplikacji i wyniki obliczeń bez zmian; wpis na liście zadań i komentarz w kodzie wskazują teraz istniejący plik.",
+      "kiedy": "bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu."
+     },
+     "en": {
+      "co": "A missing note on the PN-EN 1997-1 standard (Eurocode 7), on which the rack sliding calculation is based, was added to the documentation.",
+      "wplyw": "The app and calculation results are unchanged; the to-do list entry and the code comment now point to an existing file.",
+      "kiedy": "no effect on app screens, the change concerns only the project documentation."
+     },
+     "ru": {
+      "co": "В документацию добавлена недостающая заметка о стандарте PN-EN 1997-1 (Еврокод 7), на котором основан расчёт сдвига каркаса.",
+      "wplyw": "Работа приложения и результаты расчётов не изменились; запись в списке задач и комментарий в коде теперь указывают на существующий файл.",
+      "kiedy": "без влияния на экраны приложения, изменение касается только документации проекта."
+     }
+    }
+   ]
+  },
+  {
+   "version": "4.0.1",
+   "date": "2026-12-26",
+   "points": [
+    {
+     "pl": {
+      "co": "Lista zadań projektu została uporządkowana: zakończone wpisy trafiły do archiwum, a w liście zostały tylko otwarte sprawy i najnowsze zmiany.",
+      "wplyw": "Działanie aplikacji i wyniki obliczeń bez zmian; szybciej wczytuje się lista przy starcie pracy nad projektem.",
+      "kiedy": "bez wpływu na ekrany aplikacji, zmiana dotyczy tylko dokumentacji projektu."
+     },
+     "en": {
+      "co": "The project's to-do list was tidied up: finished entries moved to the archive, and only open matters and the latest changes stayed in the list.",
+      "wplyw": "The app and calculation results are unchanged; the list loads faster when work on the project starts.",
+      "kiedy": "no effect on app screens, the change concerns only the project documentation."
+     },
+     "ru": {
+      "co": "Список задач проекта приведён в порядок: завершённые записи перенесены в архив, а в списке остались только открытые вопросы и последние изменения.",
+      "wplyw": "Работа приложения и результаты расчётов не изменились; список быстрее загружается при начале работы над проектом.",
+      "kiedy": "без влияния на экраны приложения, изменение касается только документации проекта."
+     }
+    }
+   ]
+  },
+  {
    "version": "4.0.0",
    "date": "2026-12-26",
    "points": [

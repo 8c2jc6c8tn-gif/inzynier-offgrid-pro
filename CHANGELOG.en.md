@@ -11,6 +11,12 @@ Every change has three descriptions: Polish (`CHANGELOG.md`), English (this file
 - The "What's new" list is now in Polish, English and Russian, matching the app language. Impact: Everyone can read what changed in their own language. When: right after the app is updated.
 - The version number now grows more calmly: after 4.0.0 new features give 4.1.0, 4.2.0 and so on, and the first number only grows after 4.9 or for a big novelty. Impact: The number shows the size of a change better and no longer jumps with every feature. When: right after the app is updated.
 
+## 4.0.2 — 2026-12-26
+- A missing note on the PN-EN 1997-1 standard (Eurocode 7), on which the rack sliding calculation is based, was added to the documentation. Impact: The app and calculation results are unchanged; the to-do list entry and the code comment now point to an existing file. When: no effect on app screens, the change concerns only the project documentation.
+
+## 4.0.1 — 2026-12-26
+- The project's to-do list was tidied up: finished entries moved to the archive, and only open matters and the latest changes stayed in the list. Impact: The app and calculation results are unchanged; the list loads faster when work on the project starts. When: no effect on app screens, the change concerns only the project documentation.
+
 ## 4.0.0 — 2026-12-26
 - In Settings, in the "About the app" section, you can see the version number, and tapping "What's new" opens the list of changes, fixes and new features, newest first. Impact: You always know which version you are using and what changed since the last update. When: right after the app is updated.
 - The app keeps the version number and the change list in one fixed order, the same as in the owner's other apps. Impact: Every future change gets its own number and a plain-language description, and the first number grows faster than before. When: right after the app is updated.
