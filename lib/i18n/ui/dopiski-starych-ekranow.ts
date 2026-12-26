@@ -1,8 +1,7 @@
 /**
- * Text added after 29.09.2026 to screens that are still on the ratchet list of
- * `scripts/i18n-ui-guard-baseline.json` (their older text is not migrated yet). New text on such a
- * screen goes through `t()` from day one; when the whole screen is migrated, move its keys to the
- * screen's own file. Also the shared generator-safety block (D48), used by M2/E17, M7/E8 and M14/D11.
+ * Text added after 29.09.2026 to screens whose older text was migrated from JSX in bulk (the ratchet
+ * list `scripts/i18n-ui-guard-baseline.json` is now removed — 11.9). New text on such a screen goes
+ * through `t()` from day one; when the whole screen is migrated, move its keys to the screen's own file. Also the shared generator-safety block (D48), used by M2/E17, M7/E8 and M14/D11.
  */
 // English: ./dopiski-starych-ekranow.en.ts, Russian: ./dopiski-starych-ekranow.ru.ts (one language per file, so each is its own lazy chunk — lib/i18n/rejestr-slownikow.ts).
 export const pl = {

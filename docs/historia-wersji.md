@@ -2,11 +2,17 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
-## [3.64.5] — 24.12.2026
+## [3.64.6] — 24.12.2026
 
 Interfejs na telefonie, trzecia partia. (1) **Nagłówek pulpitu** na telefonie (poniżej 640 px) zajmuje 82 px zamiast 190: nazwa programu i jeden rząd ikon (lokalizacja, tryb Live, perspektywy, ustawienia, dzwonek, motyw); podpisy ikon zostają dla czytników ekranu i w podpowiedziach, a nazwa projektu jest w karcie „Mój projekt” tuż pod spodem (na szerszych ekranach nagłówek bez zmian). Karta projektu i odstępy pulpitu są niższe; pierwszy rząd kafli zaczyna się o ok. 190 px wyżej. (2) **Cele dotyku 44 px** na ekranie dotykowym (`pointer: coarse`) w całej aplikacji, wg pomiaru w emulacji iPhone’a 13 na ok. 320 ekranach: wszystkie rozmiary przycisku `Button` (też szerokość), okruszki nad ekranami (były 28 px), linki „zobacz też” i „→” pod wynikami, pola w tabelach i formularzach (były 32–40 px), podsumowania rozwijanych sekcji, zaznaczanie grup kolorów w Ustawieniach, pole wyboru w `PoleCheckbox`. Strażnik w `lib/__tests__/cele-dotyku.test.tsx` pilnuje, żeby nowe pole z `min-h-8/9/10` miało też minimum dla dotyku. Pominięte celowo: moduły pogodowe, pliki zmieniane w otwartych PR #372 i #373, linki w środku zdania (wyjątek WCAG 2.5.8) i przyciski mapy (biblioteka MapLibre).
 
 Wpływ na liczby: brak. Zmiany tylko w wyglądzie i układzie na telefonie.
+
+## [3.64.5] — 26.12.2026
+
+Domknięcie punktu B12 audytu Y.11 (przebieg 5): usunięte puste listy zapadkowe `scripts/i18n-ui-guard-baseline.json` i `scripts/stopy-guard-baseline.json` razem z obsługą listy w strażnikach `check-i18n-ui-guard` i `check-stopy-guard` (11.9: pusta lista = strażnik w pełni ostry, plik do usunięcia) oraz jednorazowym narzędziem `scripts/migracja-i18n-ui.mjs`, które bez listy nie ma już czego migrować. Strażniki działają tak samo ostro jak przed zmianą (każdy nowy tekst wpisany wprost albo twardy stop bez wpisu w rejestrze dalej zatrzymuje CI). Dopisana kontrola różnicowa przebiegu 5 dla zmian z 3.62.6 i 3.63.3.
+
+Wpływ na liczby: brak. Zmiany tylko w skryptach kontrolnych i dokumentacji.
 
 ## [3.64.4] — 25.12.2026
 

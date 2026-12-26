@@ -8,9 +8,7 @@
  * anywhere in `lib/core/**` must be either
  *   (a) named in the registry as `CODE` (backticks), or
  *   (b) a declared exception in `scripts/stopy-guard-wyjatki.json` — input validation or
- *       "outside the model/source range", i.e. not an engineering fact about the installation, or
- *   (c) on the ratchet list `scripts/stopy-guard-baseline.json` (old code, one-off snapshot; the list
- *       only shrinks — standard 11.9).
+ *       "outside the model/source range", i.e. not an engineering fact about the installation.
  *
  * How a critical warning is found (AST, not regex — 17.11):
  *   - an object literal with a `level` property that is "critical", a conditional with a "critical"
@@ -25,13 +23,12 @@
  * both JSON lists.
  */
 import ts from "typescript"
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import { readFileSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 
 const CORE_DIR = "lib/core"
 const REGISTRY = "docs/rejestr-twardych-stopow.md"
 const EXCEPTIONS_PATH = "scripts/stopy-guard-wyjatki.json"
-const BASELINE_PATH = "scripts/stopy-guard-baseline.json"
 const CODE_SHAPE = /^[A-Z0-9]+(?:-[A-Z0-9*]+)+$|^\*-[A-Z0-9-]+$/
 
 function walk(dir) {
@@ -120,7 +117,6 @@ export function registryCodes(markdown) {
 function main() {
   const problems = []
   const exceptions = JSON.parse(readFileSync(EXCEPTIONS_PATH, "utf8"))
-  const baseline = new Set(existsSync(BASELINE_PATH) ? JSON.parse(readFileSync(BASELINE_PATH, "utf8")) : [])
   const registry = registryCodes(readFileSync(REGISTRY, "utf8"))
 
   const excepted = new Map() // code -> category
@@ -157,16 +153,10 @@ function main() {
     const inRegistry = registry.has(code)
     if (inRegistry && excepted.has(code))
       problems.push(`${code}: jest i w rejestrze, i w wyjątkach (${excepted.get(code)}) — wybierz jedno`)
-    if (inRegistry || excepted.has(code)) {
-      if (baseline.has(code)) problems.push(`${code}: już obsłużony — usuń z ${BASELINE_PATH} (lista tylko maleje, 11.9)`)
-      continue
-    }
-    if (!baseline.has(code))
-      problems.push(`${code} (${where}): twardy stop 🔴 bez wpisu w ${REGISTRY} — dopisz go (albo, jeśli to walidacja danych, do ${EXCEPTIONS_PATH})`)
+    if (inRegistry || excepted.has(code)) continue
+    problems.push(`${code} (${where}): twardy stop 🔴 bez wpisu w ${REGISTRY} — dopisz go (albo, jeśli to walidacja danych, do ${EXCEPTIONS_PATH})`)
   }
 
-  for (const code of baseline)
-    if (!codes.has(code)) problems.push(`${code}: na ${BASELINE_PATH}, ale nie ma już takiego stopu 🔴 w kodzie — usuń z listy`)
   for (const code of excepted.keys())
     if (!codes.has(code)) problems.push(`${code}: w ${EXCEPTIONS_PATH}, ale nie ma już takiego kodu 🔴 — usuń wpis`)
   for (const code of registry)
@@ -179,7 +169,7 @@ function main() {
   }
   const inReg = [...codes.keys()].filter((c) => registry.has(c)).length
   console.log(
-    `check:stopy-guard OK — ${codes.size} kodów 🔴: ${inReg} w rejestrze, ${excepted.size} wyjątków (walidacja/zakres), lista zapadkowa: ${baseline.size} do uzupełnienia.`,
+    `check:stopy-guard OK — ${codes.size} kodów 🔴: ${inReg} w rejestrze, ${excepted.size} wyjątków (walidacja/zakres), brak listy zapadkowej.`,
   )
 }
 
