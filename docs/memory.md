@@ -257,6 +257,13 @@ Nowy ekran `/kalkulatory/twoj-system`, silnik `lib/core/modules/kreator/twoj-sys
 - **Zaktualizowano:** nagłówek „Jak czytać”, tytuł i punkty Skrótu z odsyłaczami „niżej” (gałęzie zdalne, SW, worktree), tabelę indeksu archiwum, `docs/memory-archiwum/INDEKS.md`. Niczego nie usunięto ani nie skrócono.
 - **Następny przebieg:** gdy plik aktywny przekroczy ok. 150 KB (przy obecnym tempie ok. 6–8 tygodni) albo przy pełnym audycie Y.9; sekcje z 23–24.12.2026 przekroczą próg 7 dni po 31.12.2026.
 
+## Numer wersji i „Co nowego” jak w Nexusie (D115, 25.12.2026)
+
+- **Co:** polecenie właściciela, żeby każda jego aplikacja prowadziła wersje tak samo. Numer w pliku `VERSION`, lista zmian prostym językiem w `CHANGELOG.md` (punkt = „Co doszło. Wpływ: … Kiedy: …”), oba tylko poleceniem `python3 tools/wersja.py poprawka|funkcja|duza "…|…|…"`; `python3 tools/wersja.py sprawdz` jest pierwszą częścią `pnpm test` (Nexus uruchamia ten test, więc serwer musi mieć `python3`). Program sam przepisuje numer do `package.json` i zapisuje `lib/wersja-dane.json` (dane ekranu „Co nowego”, nie edytować ręcznie).
+- **Numeracja ciągła:** start `3.64.7` (ostatni numer z `docs/STARA-LISTA-ZMIAN.md`, dawniej `docs/historia-wersji.md`, przeniesionej bez zmian). Pułapka: środkowa liczba jest już większa niż 9, więc każda nowa `funkcja` podnosi pierwszą liczbę (3.64.7 → 4.0.0 → 5.0.0…). To skutek reguły właściciela, nie błąd programu; `poprawka` zostaje w trzeciej cyfrze.
+- **Gdzie widać:** Ustawienia → „O aplikacji” (numer z `VERSION` przez `next.config.mjs`) → link „Co nowego” (`/co-nowego`, lista wydań z danych programu, opisy tylko po polsku, reszta ekranu PL/EN/RU). Numer wersji wchodzi też do skrótu cache Service Workera (`app/sw.js/route.ts`).
+- **Dawne zasady D82** (trzy cyfry według wpływu na liczby, linia „Wpływ na liczby”) zastąpione; opis zostaje w `docs/wersjonowanie.md` z adnotacją. Test `lib/__tests__/wersja.test.ts` sprawdza teraz zgodność `VERSION`, `package.json` i danych ekranu.
+
 ## Y.11 przebieg 5 — domknięcie B12 (3.64.5, 26.12.2026)
 
 Puste listy zapadkowe (11.9) usunięte razem z logiką listy w `check-i18n-ui-guard.mjs` i `check-stopy-guard.mjs` oraz narzędziem `migracja-i18n-ui.mjs`. **Pułapka przy takim sprzątaniu:** `existsSync` w `check-i18n-ui-guard.mjs` służy też do listowania katalogów, więc import zostaje (wyszło dopiero przy uruchomieniu strażnika). Pełny audyt Y.11 po tym samym dniu jest zbędny: przebieg 5 objął cały rejestr, a po nim zmieniło się 33 pliki, sprawdzone różnicowo (raport, dopisek 2).
