@@ -6,12 +6,14 @@ type Klucz = keyof typeof pl
 export const en: Record<Klucz, string> = {
   "UI-UMI-SCHEMAT-ARIA":
     "Fault loop diagram: inverter with an N–PE bond, 30 mA RCD, socket with an appliance, protective conductor PE connecting the appliance enclosure, the chassis and the N–PE point in the inverter",
+  "UI-UMI-SCHEMAT-ARIA-J": "Fault loop diagram: inverter with an N–PE bond, 30 mA RCD, socket with an appliance, protective conductor PE connecting the appliance enclosure, the yacht's common PE bus and the N–PE point in the inverter",
   "UI-UMI-SCH-FALOWNIK": "Inverter 230 V",
   "UI-UMI-SCH-ODBIORNIK": "Load",
   "UI-UMI-SCH-GNIAZDO": "(socket + appliance)",
   "UI-UMI-SCH-ZWARCIE": "fault to enclosure",
   "UI-UMI-SCH-PE": "protective conductor PE",
   "UI-UMI-SCH-PODWOZIE": "chassis / vehicle ground",
+  "UI-UMI-SCH-PODWOZIE-J": "yacht's common PE bus",
   "UI-UMI-SCH-PRAD": "Fault current: enclosure → PE → N–PE → inverter.",
   "UI-UMI-SCH-DUZY": "High current — the fuse or RCD disconnects the circuit.",
   "UI-UMI-M-GARAZ": "Garage",
@@ -66,11 +68,13 @@ export const en: Record<Klucz, string> = {
     "Protection does not need earth — it needs a closed fault loop back to the source. With a fault to the enclosure the current flows: enclosure → protective conductor (PE) → N–PE bond point in the inverter → back to the inverter. A large current then flows, so the fuse or the residual current device (RCD) disconnects the circuit. There are three conditions:",
   "UI-UMI-OCHRONA-1":
     "all enclosures, the sockets' protective contacts and the chassis connected by one PE conductor (equipotential bonding);",
+  "UI-UMI-OCHRONA-1-J": "all enclosures, the sockets' protective contacts and the yacht's common PE bus connected by one PE conductor (equipotential bonding);",
   "UI-UMI-OCHRONA-2":
     "the inverter has an N–PE bond, but only if the manufacturer allows it — many inverters with a transfer switch do this automatically with a relay when there is no external supply;",
   "UI-UMI-OCHRONA-3": "after this bond there is a 30 mA RCD.",
   "UI-UMI-PRET":
     "Neither a rod driven into the ground nor a wire or chain hanging under the camper will replace this loop.",
+  "UI-UMI-PRET-J": "A connection to the water alone (hull, grounding plate) will not replace this loop.",
   "UI-UMI-Z-P1-S-J": "On shore power",
   "UI-UMI-Z-P1-S-K": "On a hook-up post supply",
   "UI-UMI-Z-P1-J":

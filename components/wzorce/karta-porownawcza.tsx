@@ -22,7 +22,7 @@ export function KartaPorownawcza<T extends { id: string | number }>({
   minWidth?: number
 }) {
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div tabIndex={0} className="overflow-x-auto rounded-lg border focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none">
       <table className="w-full text-small" style={{ minWidth }}>
         <thead>
           <tr className="border-b bg-muted/50 text-left">

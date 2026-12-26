@@ -353,6 +353,7 @@ export const KAFLE: KafelEntry[] = [
     opis: "Proste przeliczniki bez pełnego procesu projektowego.",
     ikona: "📱",
     ekrany: [
+      { href: "/kalkulatory/twoj-system", label: "Twój system w 10 minut (kreator)" },
       { href: "/kalkulatory/tryb-uproszczony", label: "Tryb uproszczony — dobór akumulatora" },
       { href: "/kalkulatory/dobor-regulatora-pwm-mppt", label: "Dobór regulatora PWM vs MPPT" },
       { href: "/kalkulatory/ladowanie-z-regulatora", label: "Ładowanie akumulatora z regulatora (prąd, ograniczenia, czas)" },

@@ -2,11 +2,58 @@
 
 Zasady numeracji: `docs/wersjonowanie.md`. Najnowszy wpis na górze; jego numer musi zgadzać się z `package.json` (pilnuje tego test). Każdy wpis ma linię „Wpływ na liczby”.
 
-## [3.63.4] — 24.12.2026
+## [3.64.5] — 26.12.2026
 
 Domknięcie punktu B12 audytu Y.11 (przebieg 5): usunięte puste listy zapadkowe `scripts/i18n-ui-guard-baseline.json` i `scripts/stopy-guard-baseline.json` razem z obsługą listy w strażnikach `check-i18n-ui-guard` i `check-stopy-guard` (11.9: pusta lista = strażnik w pełni ostry, plik do usunięcia) oraz jednorazowym narzędziem `scripts/migracja-i18n-ui.mjs`, które bez listy nie ma już czego migrować. Strażniki działają tak samo ostro jak przed zmianą (każdy nowy tekst wpisany wprost albo twardy stop bez wpisu w rejestrze dalej zatrzymuje CI). Dopisana kontrola różnicowa przebiegu 5 dla zmian z 3.62.6 i 3.63.3.
 
 Wpływ na liczby: brak. Zmiany tylko w skryptach kontrolnych i dokumentacji.
+
+## [3.64.4] — 25.12.2026
+
+Limit czasu jednego testu: 60 s zamiast domyślnych 5 s (`testTimeout` w `vitest.config.mts`). Nexus uruchamia `pnpm test` z limitem 2 procesorów i tam test `liczby-w-widoku` przekraczał 5 s, więc nowa wersja nie weszłaby na serwer. Treść testów bez zmian. Przy limicie 2 procesorów przeszły wszystkie (4426, ok. 11 min; limit Nexusa to 20 min).
+
+Wpływ na liczby: brak.
+
+## [3.64.3] — 24.12.2026
+
+`nexus.json`: przed każdą nową wersją Nexus (od 1.60.0) uruchamia `pnpm test` na osobnej kopii bez internetu, haseł i bazy; bez wyniku pozytywnego wersja nie wchodzi. Po podmianie adres `/` musi odpowiedzieć 200, inaczej serwer wraca do poprzedniej wersji. Testy muszą więc działać bez internetu i ustawień. Plik celowo nie opisuje budowania ani startu: te dane dla tego projektu trzyma Nexus. Sprawdzone lokalnie w piaskownicy systemd Nexusa (limit 2 GB, bez internetu), nie na serwerze.
+
+Wpływ na liczby: brak.
+
+## [3.64.2] — 24.12.2026
+
+Archiwizacja `docs/memory.md` (GOD BOOK W.7, standard 14.6): 171 sekcji z okresu 25.09–26.11.2026 przeniesionych 1:1 do `docs/memory-archiwum/09…15`, plik aktywny zmniejszony z 431 KB do ok. 61 KB, do Skrótu aktywnego dopisany punkt 10 (pułapki i zasady z archiwizowanego okresu), `INDEKS.md` z listą numerów D# per plik. Dowód bezstratności: rekonstrukcja identyczna co do bajta z oryginałem. Tylko dokumentacja, kod bez zmian.
+
+Wpływ na liczby: brak.
+
+## [3.64.1] — 24.12.2026
+
+Data i godzina zgodnie z językiem interfejsu (standard 17.13). Cztery miejsca wypisywały znacznik czasu przez `toLocaleString()` albo `toLocaleTimeString()` bez podanego locale, więc format szedł za ustawieniami przeglądarki, a nie za językiem aplikacji: „Pobrano” przy kursach walut (`waluta-wybor`), czas zdarzeń w historii (`historia-zdarzen`) oraz czas próbki i alarmu w „Pomiarach na żywo”. Dodane `formatujDateICzas` i `formatujCzas` w `lib/i18n/liczby.ts` oraz hak `useFormatCzasu()`; test `liczby-w-widoku` zabrania teraz także wywołań `toLocale…String()` bez locale. Przy okazji usunięty jednorazowy skrypt `scripts/migracja-i18n-ui.mjs` (lista zapadkowa tekstów interfejsu jest pusta) i zweryfikowana z kodem lista zadań (14 wpisów oznaczonych jako zrobione).
+
+Wpływ na liczby: brak. Zmienia się tylko zapis daty i godziny (np. „18.10.2026, 14:05:09” w polskim, „18/10/2026, 14:05:09” w angielskim interfejsie).
+
+## [3.64.0] — 24.12.2026
+
+Nowy ekran **„Twój system w 10 minut” (kreator)** — jedna ścieżka od zużycia do wstępnego doboru całego układu, z jedną stroną werdyktu (analiza rynkowa 04.11.2026, poz. 2). Cztery kroki (zużycie, magazyn, panele PV, instalacja) i krok „Werdykt”: pojemność magazynu (znamionowa i w Ah), napięcie układu, moc falownika, bezpiecznik DC z rozłącznikiem, liczba paneli i moc PV, nadwyżka PV i czas doładowania po dobach autonomii, przekrój kabla DC ze spadkiem napięcia. Kreator **nie ma własnej fizyki** — łączy istniejące silniki („Dobór pojemności”, „Dobór mocy falownika”, „Napięcie systemowe”, „Dobór bezpiecznika i rozłącznika”, „Dobór przekroju kabla”); kabel liczony na prąd najmniejszego bezpiecznika. Zużycie i moc szczytowa można wstawić z listy odbiorników; wyniki trafiają do projektu (pojemność znamionowa, napięcie, falownik, panele, moc PV, przekrój). Strona werdyktu ma druk (PDF z przeglądarki). Uzysk PV (kWh/kWp na dobę miesiąca projektowego) wpisuje użytkownik — kreator nie zgaduje go bez danych pogodowych. Narzędzie AI `policz_twoj_system`. Wyeksportowano funkcję `rekomendujNapiecieV` z silnika „Napięcie systemowe” (ta sama reguła progów 1000/3000 W).
+
+Wpływ na liczby: żaden istniejący ekran nie zmienia wyniku (wyeksportowanie `rekomendujNapiecieV` bez zmiany zachowania). Nowy silnik `kreator/twoj-system` 1.0.0. Przy prądzie DC powyżej ok. 150 A tabela kabli (do 35 mm² Cu) nie ma przekroju — kreator pokazuje wtedy podpowiedź wyższego napięcia zamiast liczby.
+
+## [3.63.6] — 24.12.2026
+
+Przegląd dostępności całej aplikacji (automatyczny audyt axe-core 4.14 na 310 trasach, telefon 390 px, motyw jasny i ciemny; przed poprawkami 26 uwag w jasnym motywie, po poprawkach 0 na ekranach użytkownika i 0 w ciemnym). Poprawione: (1) **kontrast wzoru pod wynikiem** (`opacity-70` dawało 3,4–4,4:1, teraz `opacity-85`, powyżej 4,5:1) na ok. 20 ekranach; (2) **kolor „destructive”** (przycisk usuwania konta i ostrzeżenia) ciemniejszy w motywie jasnym, kontrast 4,0 → ok. 4,7:1; (3) **czerwony tekst twardego stopu w motywie ciemnym** („Obwód pre-charge”, „Przechowywanie i recykling ołowiu”) używa tokenu tekstowego zamiast koloru obramowania; (4) **hover przycisku-linku**: rozjaśnianie (kontrast 3,45:1) zastąpione przyciemnieniem; (5) **ikona dzwonka bez powiadomień** dostała rolę `img` (aria-label na samym `span` był niedozwolony); (6) **przewijana tabela porównawcza** jest dostępna z klawiatury (fokus + pierścień).
+
+Wpływ na liczby: brak, zmiany tylko w wyglądzie i atrybutach dostępności. Zmiana barw: przycisk „Usuń konto” i niektóre ostrzeżenia czerwone są o ton ciemniejsze w motywie jasnym.
+## [3.63.5] — 24.12.2026
+
+Tylko dokumentacja: decyzja D114 (raporty błędów w pełnym zakresie, baza na własnym serwerze VPS) i przekazanie prac kolejnej sesji w `docs/przekazanie-diagnostyka-awarii.md`. W działaniu aplikacji nic się nie zmienia; diagnostyka nie jest jeszcze wdrożona.
+
+Wpływ na liczby: brak.
+
+## [3.63.4] — 24.12.2026
+
+Ekran „Uziemienie małej instalacji” (M12/E38) mówi do właściciela jachtu właściwymi słowami. Krytyczne ostrzeżenie o podwójnym połączeniu N–PE ma osobny tekst dla jachtu (keja, kadłub, metalowe części jachtu) zamiast słupka, kampera, podwozia i karoserii; tekst dla kampera nie wspomina już o jachcie. Tak samo dopasowane: opis pętli zwarcia, schemat i zdanie o samym połączeniu z ziemią (na jachcie: z wodą). PL/EN/RU. Kody i poziomy ostrzeżeń bez zmian; kalkulator 1.3.1.
+
+Wpływ na liczby: brak.
 
 ## [3.63.3] — 24.12.2026
 

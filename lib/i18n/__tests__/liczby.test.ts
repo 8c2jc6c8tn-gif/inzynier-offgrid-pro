@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { formatujDate, formatujLiczbe } from "../liczby"
+import { formatujCzas, formatujDate, formatujDateICzas, formatujLiczbe } from "../liczby"
 
 describe("formatujLiczbe", () => {
   it("uses the decimal separator of the UI language", () => {
@@ -21,6 +21,16 @@ describe("formatujDate", () => {
     const d = new Date(2026, 9, 18)
     expect(formatujDate(d, "pl")).toBe("18.10.2026")
     expect(formatujDate(d, "en")).toBe("18/10/2026")
+  })
+})
+
+describe("formatujDateICzas i formatujCzas", () => {
+  const d = new Date(2026, 9, 18, 14, 5, 9)
+  it("follow the UI language, not the browser settings", () => {
+    expect(formatujDateICzas(d, "pl")).toBe("18.10.2026, 14:05:09")
+    expect(formatujDateICzas(d, "en")).toBe("18/10/2026, 14:05:09")
+    expect(formatujCzas(d, "pl")).toBe("14:05:09")
+    expect(formatujCzas(d, "ru")).toBe("14:05:09")
   })
 })
 

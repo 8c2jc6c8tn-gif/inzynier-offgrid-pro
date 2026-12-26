@@ -24,14 +24,14 @@ import { useTranslate } from "@/lib/i18n/language-context"
  * drogi obudowa → PE → punkt N–PE w falowniku → falownik; RCD 30 mA za tym punktem. Źródło (Biblia §12.53): obudowa
  * falownika i styk ochronny gniazd podłączone do uziemienia pojazdu — tu jako wspólna szyna PE z podwoziem.
  */
-function SchematPetliZwarcia() {
+function SchematPetliZwarcia({ jacht }: { jacht: boolean }) {
   const t = useTranslate()
   return (
     <svg
       viewBox="0 0 400 262"
       className="w-full rounded-lg border bg-muted/30 text-foreground"
       role="img"
-      aria-label={t("UI-UMI-SCHEMAT-ARIA")}
+      aria-label={t(jacht ? "UI-UMI-SCHEMAT-ARIA-J" : "UI-UMI-SCHEMAT-ARIA")}
     >
       <rect x="15" y="20" width="120" height="110" rx="4" className="fill-indigo-400/60 stroke-current" />
       <text x="75" y="40" textAnchor="middle" className="fill-current text-[10px] font-semibold">
@@ -93,7 +93,7 @@ function SchematPetliZwarcia() {
       </text>
       <rect x="140" y="205" width="120" height="18" rx="4" className="fill-green-600/30 stroke-current" />
       <text x="200" y="218" textAnchor="middle" className="fill-current text-[9px] font-semibold">
-        {t("UI-UMI-SCH-PODWOZIE")}
+        {t(jacht ? "UI-UMI-SCH-PODWOZIE-J" : "UI-UMI-SCH-PODWOZIE")}
       </text>
 
       <text x="200" y="240" textAnchor="middle" className="fill-muted-foreground text-[9px]">
@@ -191,7 +191,8 @@ export default function UziemienieMaleInstalacjePage() {
   const namiotPlywajace = namiot && npe !== "tak"
   const zeSlupka = pytajOZasilanie && zasilanie === "tak"
   // Variant of the external-supply texts: J = yacht (shore power), K = camper (hook-up post).
-  const w = stan.miejsce === "jacht" ? "J" : "K"
+  const jacht = stan.miejsce === "jacht"
+  const w = jacht ? "J" : "K"
 
   /** `klucz` is the translation key of the question label. */
   const pytanie = (pole: PoleOdpowiedzi, klucz: string) => (
@@ -330,11 +331,11 @@ export default function UziemienieMaleInstalacjePage() {
           <h2 className="text-small font-semibold">{t("UI-UMI-OCHRONA-H")}</h2>
           <p className="text-small text-muted-foreground">{t("UI-UMI-OCHRONA-OPIS")}</p>
           <ul className="list-disc pl-5 text-small text-muted-foreground">
-            <li>{t("UI-UMI-OCHRONA-1")}</li>
+            <li>{t(jacht ? "UI-UMI-OCHRONA-1-J" : "UI-UMI-OCHRONA-1")}</li>
             <li>{t("UI-UMI-OCHRONA-2")}</li>
             <li>{t("UI-UMI-OCHRONA-3")}</li>
           </ul>
-          <p className="text-small text-muted-foreground">{t("UI-UMI-PRET")}</p>
+          <p className="text-small text-muted-foreground">{t(jacht ? "UI-UMI-PRET-J" : "UI-UMI-PRET")}</p>
           {zeSlupka && (
             <>
               <p className="text-small text-muted-foreground">
@@ -351,7 +352,7 @@ export default function UziemienieMaleInstalacjePage() {
                 <li>
                   <strong>{t("UI-UMI-Z-L3-S")}</strong> {t(`UI-UMI-Z-L3-${w}`)}
                 </li>
-                {stan.miejsce === "jacht" && (
+                {jacht && (
                   <li>
                     <strong>{t("UI-UMI-Z-L4-S")}</strong> {t("UI-UMI-Z-L4")}
                   </li>
@@ -365,7 +366,7 @@ export default function UziemienieMaleInstalacjePage() {
               <strong>{t("UI-UMI-POSTOJ-S")}</strong> {t("UI-UMI-POSTOJ")}
             </p>
           )}
-          <SchematPetliZwarcia />
+          <SchematPetliZwarcia jacht={jacht} />
         </section>
       )}
 

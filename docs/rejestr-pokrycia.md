@@ -717,3 +717,5 @@ tylko w trybie „moje dane z faktury” (D36). Ekrany wspólne Dom/Firma to jed
 
 
 | M3-OGR | D103, polecenie właściciela 19.10.2026 | Ogrodzenie z paneli PV (układ, wiatr, słupek i rygiel, fundament w gruncie, szacunek `ESTIMATE`) | **done** (19.10.2026, 3.44.0) | `lib/core/modules/pv/ogrodzenie-pv/` (13 testów) + `/kalkulatory/ogrodzenie-pv` + narzędzie AI `policz_ogrodzenie_z_paneli_pv`; stal, wzór Bromsa i przemarzanie „do potwierdzenia” (lista zadań). |
+
+| — | M12-KREATOR | Kreator „Twój system w 10 minut” (analiza `co-brakuje-do-przewagi-rynkowej-2026-11-04.md`, poz. 2) | **done** (24.12.2026, 3.64.0) | `lib/core/modules/kreator/twoj-system/` (silnik 1.0.0, 18 testów; łączy silniki doboru pojemności, falownika, napięcia, bezpiecznika, kabla) + `/kalkulatory/twoj-system` + narzędzie AI `policz_twoj_system` (3 testy). Uzysk PV wpisywany ręcznie do czasu dostarczenia danych pogodowych; koszt/BOM poza zakresem (brak cennika). |

@@ -258,6 +258,7 @@ export const ru: Record<keyof typeof pl, string> = {
   "UI-EKRAN-11-PRZECHOWYWANIE-RECYKLING-OLOW": "Хранение / переработка / инструменты (свинцово-кислотная)",
   "UI-KAFEL-12-NAZWA": "Быстрый калькулятор / мобильный режим",
   "UI-KAFEL-12-OPIS": "Простые расчёты без полного процесса проектирования.",
+  "UI-EKRAN-12-TWOJ-SYSTEM": "Ваша система за 10 минут (мастер)",
   "UI-EKRAN-12-TRYB-UPROSZCZONY": "Упрощённый режим — выбор аккумулятора",
   "UI-EKRAN-12-DOBOR-REGULATORA-PWM-MPPT": "Выбор контроллера PWM или MPPT",
   "UI-EKRAN-12-LADOWANIE-Z-REGULATORA": "Зарядка аккумулятора от контроллера (ток, ограничения, время)",
