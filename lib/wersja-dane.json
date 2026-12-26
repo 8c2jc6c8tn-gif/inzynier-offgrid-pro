@@ -1,6 +1,13 @@
 {
- "version": "4.0.0",
+ "version": "4.0.1",
  "releases": [
+  {
+   "version": "4.0.1",
+   "date": "2026-12-26",
+   "points": [
+    "Doszedł raport opisujący, jakich danych o budynku i o pogodzie Offgrid potrzebuje od Inżyniera Szkieletowego i z bazy Dane środowiskowe. Wpływ: Osoba budująca łącza dostaje gotową listę pól, jednostek i zasad wymiany danych, a liczby w wynikach się nie zmieniają. Kiedy: bez wpływu na działanie aplikacji, bo to tylko dokument dla twórców."
+   ]
+  },
   {
    "version": "4.0.0",
    "date": "2026-12-26",

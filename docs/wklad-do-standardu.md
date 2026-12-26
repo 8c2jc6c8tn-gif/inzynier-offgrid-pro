@@ -1389,3 +1389,9 @@ Status: 🔎 nowe
 Szczegóły: Nexus uruchamia testy projektu przed wdrożeniem z limitem 2 procesorów. W Szkieletowym i Offgrid po jednym teście przeglądającym dużą siatkę lub wszystkie pliki źródłowe przekroczyło tam domyślne 5 s Vitest, choć lokalnie przechodziło. Pomogło `testTimeout: 60_000` w konfiguracji, bez zmiany asercji.
 Dlaczego warto zgłosić do new-app-standards: ten sam domyślny limit ma każda aplikacja rodziny z Vitest, a błąd wychodzi dopiero przy wdrożeniu.
 Status: 🔎 nowe
+
+
+[26.12.2026] KATEGORIA: kontrakt między aplikacjami — PUŁAPKA — każde pole koperty i odpowiedzi serwera ma jednostkę ORAZ konwencję w nazwie, a test krzyżowy ma jawną tolerancję
+Szczegóły: przy opisie danych budynku ze Szkieletowego i danych środowiskowych dla Offgrid (raport `docs/lacze-szkieletowy-i-dane-srodowiskowe-raport-2026-12-26.md`) wyszły cztery rozjazdy, które kod po obu stronach zaakceptowałby bez błędu: sprawność odzysku jako ułamek 0–1 kontra procent 0–100; azymut N=0 (Offgrid) kontra S=0 (PVGIS); stała ρ·cp/3600 = 0,335 kontra 0,34 (1,5 % w stratach wentylacji); metoda ciepła ze średnich miesięcznych temperatur kontra ze stopniodni. Żaden z nich nie zrobi błędu typu, a każdy przesuwa wynik. Dodatkowo: metadane znacznika czasu i horyzontu (`irradiance_time_offset`, `use_horizon`) mogą być zapisane, a nigdzie nie użyte.
+Dlaczego warto zgłosić do new-app-standards: 18.16 pkt 2 mówi „jednostka w nazwie klucza”, ale nie mówi o konwencji (kierunek odniesienia, ułamek/procent) ani o tym, że test krzyżowy dwóch aplikacji musi mieć jawną tolerancję i listę znanych, uzasadnionych różnic. Propozycja: do schematu koperty dodać pole „konwencje” albo wymóg opisu w schemacie, a do testu kontraktowego listę „znane różnice metod”.
+Status: 🔎 nowe
